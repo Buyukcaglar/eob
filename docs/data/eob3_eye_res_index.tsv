@@ -1,0 +1,2451 @@
+# source=EYE.RES signature='AESOP/16 V1.00' file_size=6845522 lost_space=0 FOB=36 created=1993-04-13 19:08:00 modified=1993-07-06 15:11:52 dir_blocks=20
+index	name	type	size	data_offset	attrib	timestamp	source_file(RDEP)
+0	ROED	special_roed	58800	692	MT(0x0)	1993-06-25 23:43:30	
+1	RDES	special_rdes	27981	59504	MT(0x0)	1993-07-06 15:11:52	
+2	RDEP	special_rdep	25722	87497	MT(0x0)	1993-07-06 15:11:52	
+3	CRFD	special_crfd	4995	6840527	MT(0x0)	2006-09-27 16:03:52	
+4	MSGD	special_msgd	11938	118221	MT(0x0)	1993-04-13 19:11:58	
+5	Mausoleum 1	map	1024	130171	MT(0x0)	1993-04-13 19:08:02	art\maps\mauslvl1.lbm
+6	Mausoleum 2	map	1024	131207	MT(0x0)	1993-04-13 19:08:02	art\maps\mauslvl2.lbm
+7	Graveyard	map	1024	132243	MT(0x0)	1993-04-13 19:08:04	art\maps\graveyrd.lbm
+8	Forest Trail	map	1024	133279	MT(0x0)	1993-04-13 19:08:04	art\maps\frstrail.lbm
+9	Guild Hall Quarter	map	1024	134315	MT(0x0)	1993-04-13 19:08:04	art\maps\ghqrtr.lbm
+10	Mages' Guild 1	map	1024	135351	MT(0x0)	1993-04-13 19:08:04	art\maps\magelvl1.lbm
+11	Mages' Guild 2	map	1024	136387	MT(0x0)	1993-04-13 19:08:06	art\maps\magelvl2.lbm
+12	Mages' Guild 3	map	1024	137423	MT(0x0)	1993-04-13 19:08:06	art\maps\magelvl3.lbm
+13	Mages' Guild 4	map	1024	138459	MT(0x0)	1993-04-13 19:08:06	art\maps\magelvl4.lbm
+14	Temple Quarter	map	1024	139495	MT(0x0)	1993-04-13 19:08:06	art\maps\tmplqrtr.lbm
+15	Temple of Lathander 1	map	1024	140531	MT(0x0)	1993-04-13 19:08:08	art\maps\templvl1.lbm
+16	Temple of Lathander 2	map	1024	141567	MT(0x0)	1993-04-13 19:08:08	art\maps\templvl2.lbm
+17	Temple of Lathander 3	map	1024	142603	MT(0x0)	1993-04-13 19:08:08	art\maps\templvl3.lbm
+18	Temple of Lathander 4	map	1024	143639	MT(0x0)	1993-04-13 19:08:10	art\maps\templvl4.lbm
+19	Portrait 0	file/bitmap	824	4406524	MD(0x10)	1993-04-13 19:08:10	art\faces\p0.bmp
+20	Portrait 1	file/bitmap	979	4407360	MD(0x10)	1993-04-13 19:08:10	art\faces\p1.bmp
+21	Portrait 2	file/bitmap	1013	4408351	MD(0x10)	1993-04-13 19:08:10	art\faces\p2.bmp
+22	Portrait 3	file/bitmap	838	4409376	MD(0x10)	1993-04-13 19:08:10	art\faces\p3.bmp
+23	Portrait 4	file/bitmap	897	4410226	MD(0x10)	1993-04-13 19:08:10	art\faces\p4.bmp
+24	Portrait 5	file/bitmap	897	4411135	MD(0x10)	1993-04-13 19:08:10	art\faces\p5.bmp
+25	Portrait 6	file/bitmap	882	4412044	MD(0x10)	1993-04-13 19:08:10	art\faces\p6.bmp
+26	Portrait 7	file/bitmap	958	4412938	MD(0x10)	1993-04-13 19:08:10	art\faces\p7.bmp
+27	Portrait 8	file/bitmap	950	4413908	MD(0x10)	1993-04-13 19:08:10	art\faces\p8.bmp
+28	Portrait 9	file/bitmap	964	4414870	MD(0x10)	1993-04-13 19:08:10	art\faces\p9.bmp
+29	Portrait 10	file/bitmap	946	4415846	MD(0x10)	1993-04-13 19:08:10	art\faces\p10.bmp
+30	Portrait 11	file/bitmap	905	4416804	MD(0x10)	1993-04-13 19:08:12	art\faces\p11.bmp
+31	Portrait 12	file/bitmap	901	4417721	MD(0x10)	1993-04-13 19:08:12	art\faces\p12.bmp
+32	Portrait 13	file/bitmap	1023	4418634	MD(0x10)	1993-04-13 19:08:12	art\faces\p13.bmp
+33	Portrait 14	file/bitmap	843	4419669	MD(0x10)	1993-04-13 19:08:12	art\faces\p14.bmp
+34	Portrait 15	file/bitmap	938	4420524	MD(0x10)	1993-04-13 19:08:12	art\faces\p15.bmp
+35	Portrait 16	file/bitmap	1002	4421474	MD(0x10)	1993-04-13 19:08:12	art\faces\p16.bmp
+36	Portrait 17	file/bitmap	959	4422488	MD(0x10)	1993-04-13 19:08:12	art\faces\p17.bmp
+37	Portrait 18	file/bitmap	1031	4423459	MD(0x10)	1993-04-13 19:08:12	art\faces\p18.bmp
+38	Portrait 19	file/bitmap	918	4424502	MD(0x10)	1993-04-13 19:08:12	art\faces\p19.bmp
+39	Portrait 20	file/bitmap	989	4425432	MD(0x10)	1993-04-13 19:08:12	art\faces\p20.bmp
+40	Portrait 21	file/bitmap	746	4426433	MD(0x10)	1993-04-13 19:08:12	art\faces\p21.bmp
+41	Portrait 22	file/bitmap	998	4427191	MD(0x10)	1993-04-13 19:08:12	art\faces\p22.bmp
+42	Portrait 23	file/bitmap	836	4428201	MD(0x10)	1993-04-13 19:08:12	art\faces\p23.bmp
+43	Portrait 24	file/bitmap	846	4429049	MD(0x10)	1993-04-13 19:08:14	art\faces\p24.bmp
+44	Portrait 25	file/bitmap	886	4429907	MD(0x10)	1993-04-13 19:08:14	art\faces\p25.bmp
+45	Portrait 26	file/bitmap	928	4430805	MD(0x10)	1993-04-13 19:08:14	art\faces\p26.bmp
+46	Portrait 27	file/bitmap	791	4431745	MD(0x10)	1993-04-13 19:08:14	art\faces\p27.bmp
+47	Portrait 28	file/bitmap	906	4432548	MD(0x10)	1993-04-13 19:08:14	art\faces\p28.bmp
+48	Portrait 29	file/bitmap	1039	4433466	MD(0x10)	1993-04-13 19:08:14	art\faces\p29.bmp
+49	Portrait 30	file/bitmap	1042	4434517	MD(0x10)	1993-04-13 19:08:14	art\faces\p30.bmp
+50	Portrait 31	file/bitmap	1030	4435571	MD(0x10)	1993-04-13 19:08:14	art\faces\p31.bmp
+51	Portrait 32	file/bitmap	760	4436613	MD(0x10)	1993-04-13 19:08:14	art\faces\p32.bmp
+52	Portrait 33	file/bitmap	955	4437385	MD(0x10)	1993-04-13 19:08:14	art\faces\p33.bmp
+53	Portrait 34	file/bitmap	881	4438352	MD(0x10)	1993-04-13 19:08:14	art\faces\p34.bmp
+54	Portrait 35	file/bitmap	1058	4439245	MD(0x10)	1993-04-13 19:08:14	art\faces\p35.bmp
+55	Portrait 36	file/bitmap	906	4440315	MD(0x10)	1993-04-13 19:08:14	art\faces\p36.bmp
+56	Portrait 37	file/bitmap	928	4441233	MD(0x10)	1993-04-13 19:08:14	art\faces\p37.bmp
+57	Portrait 38	file/bitmap	985	4442173	MD(0x10)	1993-04-13 19:08:16	art\faces\p38.bmp
+58	Portrait 39	file/bitmap	1014	4443170	MD(0x10)	1993-04-13 19:08:16	art\faces\p39.bmp
+59	Portrait 40	file/bitmap	943	4444196	MD(0x10)	1993-04-13 19:08:16	art\faces\p40.bmp
+60	Portrait 41	file/bitmap	1002	4445151	MD(0x10)	1993-04-13 19:08:16	art\faces\p41.bmp
+61	Portrait 42	file/bitmap	1004	4446165	MD(0x10)	1993-04-13 19:08:16	art\faces\p42.bmp
+62	Portrait 43	file/bitmap	1015	4447181	MD(0x10)	1993-04-13 19:08:16	art\faces\p43.bmp
+63	Portrait 44	file/bitmap	907	4448208	MD(0x10)	1993-04-13 19:08:16	art\faces\p44.bmp
+64	Portrait 45	file/bitmap	983	4449127	MD(0x10)	1993-04-13 19:08:16	art\faces\p45.bmp
+65	Portrait 46	file/bitmap	908	4450122	MD(0x10)	1993-04-13 19:08:16	art\faces\p46.bmp
+66	Portrait 47	file/bitmap	1018	4451042	MD(0x10)	1993-04-13 19:08:16	art\faces\p47.bmp
+67	Portrait 48	file/bitmap	895	4452072	MD(0x10)	1993-04-13 19:08:16	art\faces\p48.bmp
+68	Portrait 49	file/bitmap	890	4452979	MD(0x10)	1993-04-13 19:08:16	art\faces\p49.bmp
+69	Portrait 50	file/bitmap	1019	4453881	MD(0x10)	1993-04-13 19:08:16	art\faces\p50.bmp
+70	Portrait 51	file/bitmap	950	4454912	MD(0x10)	1993-04-13 19:08:18	art\faces\p51.bmp
+71	Portrait 52	file/bitmap	929	4455874	MD(0x10)	1993-04-13 19:08:18	art\faces\p52.bmp
+72	Portrait 53	file/bitmap	958	4456815	MD(0x10)	1993-04-13 19:08:18	art\faces\p53.bmp
+73	Portrait 54	file/bitmap	982	4457785	MD(0x10)	1993-04-13 19:08:18	art\faces\p54.bmp
+74	Portrait 55	file/bitmap	957	4458779	MD(0x10)	1993-04-13 19:08:18	art\faces\p55.bmp
+75	Portrait 56	file/bitmap	939	4459748	MD(0x10)	1993-04-13 19:08:18	art\faces\p56.bmp
+76	Portrait 57	file/bitmap	838	4460699	MD(0x10)	1993-04-13 19:08:18	art\faces\p57.bmp
+77	Portrait 58	file/bitmap	968	4461549	MD(0x10)	1993-04-13 19:08:18	art\faces\p58.bmp
+78	Portrait 59	file/bitmap	1010	4462529	MD(0x10)	1993-04-13 19:08:18	art\faces\p59.bmp
+79	Portrait 60	file/bitmap	1056	4463551	MD(0x10)	1993-04-13 19:08:18	art\faces\p60.bmp
+80	Portrait 61	file/bitmap	802	4464619	MD(0x10)	1993-04-13 19:08:18	art\faces\p61.bmp
+81	Portrait 62	file/bitmap	917	4465433	MD(0x10)	1993-04-13 19:08:18	art\faces\p62.bmp
+82	Portrait 63	file/bitmap	879	4466362	MD(0x10)	1993-04-13 19:08:18	art\faces\p63.bmp
+83	Portrait 64	file/bitmap	948	4467253	MD(0x10)	1993-04-13 19:08:18	art\faces\p64.bmp
+84	Portrait 65	file/bitmap	821	4468213	MD(0x10)	1993-04-13 19:08:20	art\faces\p65.bmp
+85	Portrait 66	file/bitmap	979	4469046	MD(0x10)	1993-04-13 19:08:20	art\faces\p66.bmp
+86	Portrait 67	file/bitmap	1002	4470037	MD(0x10)	1993-04-13 19:08:20	art\faces\p67.bmp
+87	Portrait 68	file/bitmap	1055	4471051	MD(0x10)	1993-04-13 19:08:20	art\faces\p68.bmp
+88	Portrait 69	file/bitmap	930	4472118	MD(0x10)	1993-04-13 19:08:20	art\faces\p69.bmp
+89	Portrait 70	file/bitmap	1002	4473060	MD(0x10)	1993-04-13 19:08:20	art\faces\p70.bmp
+90	Portrait 71	file/bitmap	848	4474074	MD(0x10)	1993-04-13 19:08:20	art\faces\p71.bmp
+91	Portrait 72	file/bitmap	908	4474934	MD(0x10)	1993-04-13 19:08:20	art\faces\p72.bmp
+92	Portrait 73	file/bitmap	955	4475854	MD(0x10)	1993-04-13 19:08:20	art\faces\p73.bmp
+93	Portrait 74	file/bitmap	983	4476821	MD(0x10)	1993-04-13 19:08:20	art\faces\p74.bmp
+94	Portrait 75	file/bitmap	1002	4477816	MD(0x10)	1993-04-13 19:08:20	art\faces\p75.bmp
+95	Portrait 76	file/bitmap	957	4478830	MD(0x10)	1993-04-13 19:08:20	art\faces\p76.bmp
+96	Portrait 77	file/bitmap	974	4479799	MD(0x10)	1993-04-13 19:08:20	art\faces\p77.bmp
+97	Portrait 78	file/bitmap	964	4480785	MD(0x10)	1993-04-13 19:08:20	art\faces\p78.bmp
+98	Portrait 79	file/bitmap	975	4481761	MD(0x10)	1993-04-13 19:08:22	art\faces\p79.bmp
+99	Portrait 80	file/bitmap	882	4482748	MD(0x10)	1993-04-13 19:08:22	art\faces\p80.bmp
+100	Portrait 81	file/bitmap	969	4483642	MD(0x10)	1993-04-13 19:08:22	art\faces\p81.bmp
+101	Floor shape 0	file/bitmap	214	4484623	MD(0x10)	1993-04-13 19:08:22	art\items\itmflr00.bmp
+102	Floor shape 1	file/bitmap	417	4484849	MD(0x10)	1993-04-13 19:08:22	art\items\itmflr01.bmp
+103	Floor shape 2	file/bitmap	368	4485278	MD(0x10)	1993-04-13 19:08:22	art\items\itmflr02.bmp
+104	Floor shape 3	file/bitmap	241	4485658	MD(0x10)	1993-04-13 19:08:22	art\items\itmflr03.bmp
+105	Floor shape 4	file/bitmap	478	4485911	MD(0x10)	1993-04-13 19:08:22	art\items\itmflr04.bmp
+106	Floor shape 5	file/bitmap	440	4486401	MD(0x10)	1993-04-13 19:08:22	art\items\itmflr05.bmp
+107	Floor shape 6	file/bitmap	492	4486853	MD(0x10)	1993-04-13 19:08:22	art\items\itmflr06.bmp
+108	Floor shape 7	file/bitmap	536	4487357	MD(0x10)	1993-04-13 19:08:22	art\items\itmflr07.bmp
+109	Floor shape 10	file/bitmap	410	4487905	MD(0x10)	1993-04-13 19:08:22	art\items\itmflr10.bmp
+110	Floor shape 11	file/bitmap	151	4488327	MD(0x10)	1993-04-13 19:08:22	art\items\itmflr11.bmp
+111	Floor shape 12	file/bitmap	138	4488490	MD(0x10)	1993-04-13 19:08:22	art\items\itmflr12.bmp
+112	Floor shape 13	file/bitmap	190	4488640	MD(0x10)	1993-04-13 19:08:22	art\items\itmflr13.bmp
+113	Floor shape 14	file/bitmap	279	4488842	MD(0x10)	1993-04-13 19:08:22	art\items\itmflr14.bmp
+114	Floor shape 15	file/bitmap	180	4489133	MD(0x10)	1993-04-13 19:08:24	art\items\itmflr15.bmp
+115	Floor shape 16	file/bitmap	231	4489325	MD(0x10)	1993-04-13 19:08:24	art\items\itmflr16.bmp
+116	Floor shape 17	file/bitmap	436	4489568	MD(0x10)	1993-04-13 19:08:24	art\items\itmflr17.bmp
+117	Floor shape 18	file/bitmap	564	4490016	MD(0x10)	1993-04-13 19:08:24	art\items\itmflr18.bmp
+118	Floor shape 19	file/bitmap	319	4490592	MD(0x10)	1993-04-13 19:08:24	art\items\itmflr19.bmp
+119	Floor shape 20	file/bitmap	731	4490923	MD(0x10)	1993-04-13 19:08:24	art\items\itmflr20.bmp
+120	Floor shape 21	file/bitmap	881	4491666	MD(0x10)	1993-04-13 19:08:24	art\items\itmflr21.bmp
+121	Floor shape 22	file/bitmap	896	4492559	MD(0x10)	1993-04-13 19:08:24	art\items\itmflr22.bmp
+122	Floor shape 23	file/bitmap	180	4493467	MD(0x10)	1993-04-13 19:08:24	art\items\itmflr23.bmp
+123	Floor shape 24	file/bitmap	222	4493659	MD(0x10)	1993-04-13 19:08:24	art\items\itmflr24.bmp
+124	Floor shape 25	file/bitmap	302	4493893	MD(0x10)	1993-04-13 19:08:24	art\items\itmflr25.bmp
+125	Floor shape 26	file/bitmap	345	4494207	MD(0x10)	1993-04-13 19:08:24	art\items\itmflr26.bmp
+126	Floor shape 27	file/bitmap	293	4494564	MD(0x10)	1993-04-13 19:08:24	art\items\itmflr27.bmp
+127	Floor shape 28	file/bitmap	347	4494869	MD(0x10)	1993-04-13 19:08:24	art\items\itmflr28.bmp
+128	Floor shape 29	file/bitmap	372	4495228	MD(0x10)	1993-04-13 19:08:24	art\items\itmflr29.bmp
+129	Floor shape 30	file/bitmap	268	4495612	MD(0x10)	1993-04-13 19:08:24	art\items\itmflr30.bmp
+130	Floor shape 31	file/bitmap	147	4495892	MD(0x10)	1993-04-13 19:08:24	art\items\itmflr31.bmp
+131	Floor shape 32	file/bitmap	184	4496051	MD(0x10)	1993-04-13 19:08:24	art\items\itmflr32.bmp
+132	Floor shape 33	file/bitmap	262	4496247	MD(0x10)	1993-04-13 19:08:24	art\items\itmflr33.bmp
+133	Floor shape 34	file/bitmap	179	4496521	MD(0x10)	1993-04-13 19:08:24	art\items\itmflr34.bmp
+134	Floor shape 35	file/bitmap	277	4496712	MD(0x10)	1993-04-13 19:08:24	art\items\itmflr35.bmp
+135	Floor shape 36	file/bitmap	484	4497001	MD(0x10)	1993-04-13 19:08:24	art\items\itmflr36.bmp
+136	Floor shape 37	file/bitmap	273	4497497	MD(0x10)	1993-04-13 19:08:24	art\items\itmflr37.bmp
+137	Floor shape 38	file/bitmap	300	4497782	MD(0x10)	1993-04-13 19:08:24	art\items\itmflr38.bmp
+138	Floor shape 39	file/bitmap	274	4498094	MD(0x10)	1993-04-13 19:08:26	art\items\itmflr39.bmp
+139	Floor shape 40	file/bitmap	141	4498380	MD(0x10)	1993-04-13 19:08:26	art\items\itmflr40.bmp
+140	Floor shape 44	file/bitmap	111	4498533	MD(0x10)	1993-04-13 19:08:26	art\items\itmflr44.bmp
+141	Floor shape 45	file/bitmap	327	4498656	MD(0x10)	1993-04-13 19:08:26	art\items\itmflr45.bmp
+142	Floor shape 47	file/bitmap	326	4498995	MD(0x10)	1993-04-13 19:08:26	art\items\itmflr47.bmp
+143	Floor shape 48	file/bitmap	348	4499333	MD(0x10)	1993-04-13 19:08:26	art\items\itmflr48.bmp
+144	Floor shape 49	file/bitmap	169	4499693	MD(0x10)	1993-04-13 19:08:26	art\items\itmflr49.bmp
+145	Floor shape 50	file/bitmap	456	4499874	MD(0x10)	1993-04-13 19:08:26	art\items\itmflr50.bmp
+146	Floor shape 51	file/bitmap	890	4500342	MD(0x10)	1993-04-13 19:08:26	art\items\itmflr51.bmp
+147	Floor shape 53	file/bitmap	293	4501244	MD(0x10)	1993-04-13 19:08:26	art\items\itmflr53.bmp
+148	Floor shape 54	file/bitmap	366	4501549	MD(0x10)	1993-04-13 19:08:26	art\items\itmflr54.bmp
+149	Floor shape 56	file/bitmap	436	4501927	MD(0x10)	1993-04-13 19:08:26	art\items\itmflr56.bmp
+150	Floor shape 57	file/bitmap	82	4502375	MD(0x10)	1993-04-13 19:08:26	art\items\itmflr57.bmp
+151	Floor shape 58	file/bitmap	331	4502469	MD(0x10)	1993-04-13 19:08:26	art\items\itmflr58.bmp
+152	Floor shape 59	file/bitmap	250	4502812	MD(0x10)	1993-04-13 19:08:26	art\items\itmflr59.bmp
+153	Floor shape 60	file/bitmap	483	4503074	MD(0x10)	1993-04-13 19:08:26	art\items\itmflr60.bmp
+154	Floor shape 61	file/bitmap	579	4503569	MD(0x10)	1993-04-13 19:08:26	art\items\itmflr61.bmp
+155	Spell shape 0	file/bitmap	1350	4504160	MD(0x10)	1993-04-13 19:08:26	art\spells\spell00.bmp
+156	Spell shape 1	file/bitmap	679	4505522	MD(0x10)	1993-04-13 19:08:26	art\spells\spell01.bmp
+157	Spell shape 2	file/bitmap	929	4506213	MD(0x10)	1993-04-13 19:08:26	art\spells\spell02.bmp
+158	Spell shape 3	file/bitmap	1110	4507154	MD(0x10)	1993-04-13 19:08:28	art\spells\spell03.bmp
+159	Spell shape 4	file/bitmap	309	4508276	MD(0x10)	1993-04-13 19:08:28	art\spells\spell04.bmp
+160	Spell shape 5	file/bitmap	2416	4508597	MD(0x10)	1993-04-13 19:08:28	art\spells\spell05.bmp
+161	Outtake frame	file/bitmap	3283	4511025	MD(0x10)	1993-04-13 19:08:28	art\outtakes\outframe.bmp
+162	Sprite outtake	file/bitmap	10755	4514320	MD(0x10)	1993-04-13 19:08:28	art\outtakes\sprite.bmp
+163	Half-elf cleric/mage outtake	file/bitmap	8275	4525087	MD(0x10)	1993-04-13 19:08:28	art\outtakes\hemage.bmp
+164	Lathander statue outtake	file/bitmap	13413	4533374	MD(0x10)	1993-04-13 19:08:28	art\outtakes\lathstat.bmp
+165	Human paladin outtake	file/bitmap	11646	4546799	MD(0x10)	1993-04-13 19:08:28	art\outtakes\avonlady.bmp
+166	Dwarf fighter/thief outtake	file/bitmap	12076	4558457	MD(0x10)	1993-04-13 19:08:28	art\outtakes\isharn.bmp
+167	Saurial cleric outtake	file/bitmap	14369	4570545	MD(0x10)	1993-04-13 19:08:28	art\outtakes\rex.bmp
+168	Half-elf ranger outtake	file/bitmap	12293	4584926	MD(0x10)	1993-04-13 19:08:30	art\outtakes\delmair.bmp
+169	Heroes' Feast outtake	file/bitmap	11520	4597231	MD(0x10)	1993-04-13 19:08:30	art\outtakes\feast.bmp
+170	Knights outtake	file/bitmap	13460	4608763	MD(0x10)	1993-04-13 19:08:30	art\outtakes\knights.bmp
+171	Fflar outtake	file/bitmap	13944	4622235	MD(0x10)	1993-04-13 19:08:30	art\outtakes\fflar.bmp
+172	Lich outtake	file/bitmap	12124	4636191	MD(0x10)	1993-04-13 19:08:30	art\outtakes\lich.bmp
+173	Sage outtake	file/bitmap	14054	4648327	MD(0x10)	1993-04-13 19:08:30	art\outtakes\sage.bmp
+174	Water outtake	file/bitmap	10552	4662393	MD(0x10)	1993-04-13 19:08:30	art\outtakes\water.bmp
+175	Ruins tiger outtake	file/bitmap	82980	4672957	MD(0x10)	1993-04-13 19:08:32	art\outtakes\xform_r.bmp
+176	Forest tiger outtake	file/bitmap	82986	4755949	MD(0x10)	1993-04-13 19:08:32	art\outtakes\xform_f.bmp
+177	City view letterbox	file/bitmap	28833	4838947	MD(0x10)	1993-04-13 19:08:34	art\outtakes\cityview.bmp
+178	Mausoleum letterbox	file/bitmap	27588	4867792	MD(0x10)	1993-04-13 19:08:34	art\outtakes\mausview.bmp
+179	Forest trail letterbox	file/bitmap	30846	4895392	MD(0x10)	1993-04-13 19:08:34	art\outtakes\frstview.bmp
+180	Mages' guild letterbox	file/bitmap	23227	4926250	MD(0x10)	1993-04-13 19:08:34	art\outtakes\mageview.bmp
+181	Temple letterbox	file/bitmap	23738	4949489	MD(0x10)	1993-04-13 19:08:36	art\outtakes\tempview.bmp
+182	Reward letterbox	file/bitmap	22310	4973239	MD(0x10)	1993-04-13 19:08:36	art\outtakes\shadbane.bmp
+183	8x8 font	file/font	6200	4995561	MD(0x10)	1993-04-13 19:08:36	art\fonts\8x8.fnt
+184	6x8 font	file/font	3866	5001773	MD(0x10)	1993-04-13 19:08:36	art\fonts\6x8.fnt
+185	Ornate font	file/font	5536	5005651	MD(0x10)	1993-04-13 19:08:36	art\fonts\ornate.fnt
+186	Icons	file/bitmap	30616	5011199	FP(0x21)	1993-04-13 19:08:36	art\misc\icons.bmp
+187	Compass	file/bitmap	4351	5041827	MP(0x20)	1993-04-13 19:08:38	art\misc\compass.bmp
+188	Menu shapes	file/bitmap	35983	5046190	MD(0x10)	1993-07-06 15:11:42	art\misc\menu11.bmp
+189	Reward	file/bitmap	49652	5082185	MD(0x10)	1993-04-13 19:08:38	art\misc\reward.bmp
+190	Backdrop	file/bitmap	14134	5131849	MP(0x20)	1993-04-13 19:08:40	art\misc\bkgnd.bmp
+191	Airborne items	file/bitmap	1998	5145995	MD(0x10)	1993-04-13 19:08:40	art\misc\airborne.bmp
+192	Character display	file/bitmap	4969	5148005	MP(0x20)	1993-04-13 19:08:40	art\misc\charstat.bmp
+193	Auxiliary display	file/bitmap	9344	5152986	MD(0x10)	1993-04-13 19:08:40	art\misc\auxstat.bmp
+194	Camp display	file/bitmap	8882	5162342	MD(0x10)	1993-04-13 19:08:40	art\misc\camp.bmp
+195	Bubbles	file/bitmap	795	5171236	MD(0x10)	1993-04-13 19:08:40	art\misc\bubbles.bmp
+196	Wall of force	file/bitmap	5722	5172043	MD(0x10)	1993-04-13 19:08:40	art\misc\fwall.bmp
+197	Sword wraith	file/bitmap	13861	5177777	MD(0x10)	1993-04-13 19:08:42	art\mons\swraith.bmp
+198	Undead beast	file/bitmap	28887	5191650	MD(0x10)	1993-04-13 19:08:42	art\mons\ubeast.bmp
+199	Feyr	file/bitmap	28422	5220549	MD(0x10)	1993-04-13 19:08:42	art\mons\feyr.bmp
+200	Minotaur	file/bitmap	18996	5248983	MD(0x10)	1993-04-13 19:08:42	art\mons\minotaur.bmp
+201	Steel shadow	file/bitmap	15110	5267991	MD(0x10)	1993-04-13 19:08:44	art\mons\steelsh.bmp
+202	Scaladar	file/bitmap	23757	5283113	MD(0x10)	1993-04-13 19:08:44	art\mons\scaladar.bmp
+203	Shadow	file/bitmap	5240	5306882	MD(0x10)	1993-04-13 19:08:44	art\mons\shadow.bmp
+204	Hag	file/bitmap	11111	5312134	MD(0x10)	1993-04-13 19:08:44	art\mons\hag.bmp
+205	Chimera	file/bitmap	24728	5323257	MD(0x10)	1993-04-13 19:08:44	art\mons\chimera.bmp
+206	Watch ghost	file/bitmap	16197	5347997	MD(0x10)	1993-04-13 19:08:46	art\mons\wghost.bmp
+207	Ogre slug	file/bitmap	18924	5364206	MD(0x10)	1993-04-13 19:08:46	art\mons\oslug.bmp
+208	Wyvern	file/bitmap	23379	5383142	MD(0x10)	1993-04-13 19:08:46	art\mons\wyvern.bmp
+209	Troll	file/bitmap	18144	5406533	MD(0x10)	1993-04-13 19:08:46	art\mons\troll.bmp
+210	Grey pudding	file/bitmap	14844	5424689	MD(0x10)	1993-04-13 19:08:46	art\mons\pudding.bmp
+211	Shadow wizard	file/bitmap	3218	5439545	MD(0x10)	1993-04-13 19:08:48	art\mons\shwiz.bmp
+212	Shadow warrior	file/bitmap	3988	5442775	MD(0x10)	1993-04-13 19:08:48	art\mons\shwar.bmp
+213	Bone naga	file/bitmap	18652	5446775	MD(0x10)	1993-04-13 19:08:48	art\mons\bonenaga.bmp
+214	Shambling mound	file/bitmap	26824	5465439	MD(0x10)	1993-04-13 19:08:48	art\mons\mound.bmp
+215	Spirit naga	file/bitmap	15151	5492275	MD(0x10)	1993-04-13 19:08:48	art\mons\snaga.bmp
+216	Groaning spirit	file/bitmap	18630	5507438	MD(0x10)	1993-04-13 19:08:48	art\mons\groan.bmp
+217	Death knight	file/bitmap	15258	5526080	MD(0x10)	1993-04-13 19:08:50	art\mons\dknight.bmp
+218	Shadow hound	file/bitmap	10767	5541350	MD(0x10)	1993-04-13 19:08:50	art\mons\shound.bmp
+219	Water weird	file/bitmap	16805	5552129	MD(0x10)	1993-04-13 19:08:50	art\mons\weird.bmp
+220	Earth elemental	file/bitmap	24070	5568946	MD(0x10)	1993-04-13 19:08:52	art\mons\earth.bmp
+221	Water elemental	file/bitmap	19514	5593028	MD(0x10)	1993-04-13 19:08:52	art\mons\water.bmp
+222	Slithermorph	file/bitmap	14962	5612554	MD(0x10)	1993-04-13 19:08:52	art\mons\slither.bmp
+223	Grave mist	file/bitmap	16458	5627528	MD(0x10)	1993-04-13 19:08:52	art\mons\mist.bmp
+224	Lich	file/bitmap	19295	5643998	MD(0x10)	1993-04-13 19:08:54	art\mons\lich.bmp
+225	Flar	file/bitmap	17317	5663305	MD(0x10)	1993-04-13 19:08:54	art\mons\flar.bmp
+226	Wight	file/bitmap	10005	5680634	MD(0x10)	1993-04-13 19:08:54	art\mons\wight.bmp
+227	Big evil bad guy	file/bitmap	7909	5690651	MD(0x10)	1993-04-13 19:08:56	art\mons\evilwiz.bmp
+228	Forest walls	file/bitmap	49272	5698572	MD(0x10)	1993-04-13 19:08:56	art\forest\walls.bmp
+229	Forest maze	file/bitmap	48224	5747856	MD(0x10)	1993-04-13 19:08:56	art\forest\maze.bmp
+230	Forest grave	file/bitmap	9114	5796092	MD(0x10)	1993-04-13 19:08:58	art\forest\grave.bmp
+231	Forest hacked trees	file/bitmap	18709	5805218	MD(0x10)	1993-04-13 19:08:58	art\forest\hacked.bmp
+232	Graveyard to Forest gate	file/bitmap	11729	5823939	MD(0x10)	1993-04-13 19:08:58	art\forest\to_fores.bmp
+233	Graveyard to Mausoleum gate	file/bitmap	13734	5835680	MD(0x10)	1993-04-13 19:08:58	art\forest\to_maus.bmp
+234	Forest to Ruins gate	file/bitmap	13399	5849426	MD(0x10)	1993-04-13 19:09:00	art\forest\to_ruins.bmp
+235	Forest to Graveyard gate	file/bitmap	13817	5862837	MD(0x10)	1993-04-13 19:09:00	art\forest\to_grave.bmp
+236	Ruins walls	file/bitmap	45024	5876666	MD(0x10)	1993-04-13 19:09:00	art\ruins\walls.bmp
+237	Ruins rubble	file/bitmap	7411	5921702	MD(0x10)	1993-04-13 19:09:02	art\ruins\rubble.bmp
+238	Ruins wooden door	file/bitmap	31960	5929125	MD(0x10)	1993-04-13 19:09:02	art\ruins\door.bmp
+239	Ruins niche	file/bitmap	5281	5961097	MD(0x10)	1993-04-13 19:09:02	art\ruins\niche.bmp
+240	Ruins crystal door	file/bitmap	28105	5966390	MD(0x10)	1993-04-13 19:09:02	art\ruins\xdoor.bmp
+241	Ruins keyhole	file/bitmap	2539	5994507	MD(0x10)	1993-04-13 19:09:04	art\ruins\keyhole.bmp
+242	Ruins child statue	file/bitmap	8543	5997058	MD(0x10)	1993-04-13 19:09:04	art\ruins\child.bmp
+243	Ruins force field	file/bitmap	2182	6005613	MD(0x10)	1993-04-13 19:09:04	art\ruins\forcefld.bmp
+244	Ruins square niche	file/bitmap	5988	6007807	MD(0x10)	1993-04-13 19:09:04	art\ruins\sqniche.bmp
+245	Ruins teleporter	file/bitmap	7950	6013807	MD(0x10)	1993-04-13 19:09:04	art\ruins\teleport.bmp
+246	Ruins plaque	file/bitmap	2591	6021769	MD(0x10)	1993-04-13 19:09:04	art\ruins\sign.bmp
+247	Ruins temple gate	file/bitmap	17766	6024372	MD(0x10)	1993-04-13 19:09:04	art\ruins\tempgate.bmp
+248	Ruins mages' guild gate	file/bitmap	16742	6042150	MD(0x10)	1993-04-13 19:09:06	art\ruins\magegate.bmp
+249	Barren tree	file/bitmap	14234	6058904	MD(0x10)	1993-04-13 19:09:06	art\ruins\baretree.bmp
+250	Fruitful tree	file/bitmap	15081	6073150	MD(0x10)	1993-04-13 19:09:06	art\ruins\fruitree.bmp
+251	Shadow of Death	file/bitmap	3727	6088243	MD(0x10)	1993-04-13 19:09:08	art\maus\shadow.bmp
+252	Sun Mask	file/bitmap	3300	6091982	MD(0x10)	1993-04-13 19:09:08	art\maus\sunmask.bmp
+253	Mausoleum walls	file/bitmap	40451	6095294	MD(0x10)	1993-04-13 19:09:08	art\maus\walls.bmp
+254	Mausoleum plaque	file/bitmap	3593	6135757	MD(0x10)	1993-04-13 19:09:08	art\maus\plaque.bmp
+255	Mausoleum secret button	file/bitmap	1982	6139362	MD(0x10)	1993-04-13 19:09:10	art\maus\sbutton.bmp
+256	Mausoleum Star Trek(TM) door	file/bitmap	35425	6141356	MD(0x10)	1993-04-13 19:09:10	art\maus\stdoor.bmp
+257	Mausoleum skull door	file/bitmap	36909	6176793	MD(0x10)	1993-04-13 19:09:10	art\maus\skdoor.bmp
+258	Mausoleum door button	file/bitmap	3683	6213714	MD(0x10)	1993-04-13 19:09:10	art\maus\doorbtn.bmp
+259	Mausoleum button	file/bitmap	4119	6217409	MD(0x10)	1993-04-13 19:09:12	art\maus\button.bmp
+260	Mausoleum lever	file/bitmap	7554	6221540	MD(0x10)	1993-04-13 19:09:12	art\maus\lever.bmp
+261	Mausoleum drawers	file/bitmap	11424	6229106	MD(0x10)	1993-04-13 19:09:12	art\maus\drawers.bmp
+262	Mausoleum projector	file/bitmap	4851	6240542	MD(0x10)	1993-04-13 19:09:12	art\maus\project.bmp
+263	Mausoleum gunk	file/bitmap	5033	6245405	MD(0x10)	1993-04-13 19:09:12	art\maus\gunk.bmp
+264	Mausoleum pit	file/bitmap	7097	6250450	MD(0x10)	1993-04-13 19:09:12	art\maus\pit.bmp
+265	Mausoleum ceiling pit	file/bitmap	4116	6257559	MD(0x10)	1993-04-13 19:09:12	art\maus\pitc.bmp
+266	Mausoleum stairs up	file/bitmap	17419	6261687	MD(0x10)	1993-04-13 19:09:14	art\maus\stairu.bmp
+267	Mausoleum stairs down	file/bitmap	18284	6279118	MD(0x10)	1993-04-13 19:09:14	art\maus\staird.bmp
+268	Mausoleum teleporter	file/bitmap	5742	6297414	MD(0x10)	1993-04-13 19:09:14	art\maus\teleport.bmp
+269	Mausoleum pressure plate	file/bitmap	5262	6303168	MD(0x10)	1993-04-13 19:09:14	art\maus\pplate.bmp
+270	Mausoleum wall spikes	file/bitmap	4037	6308442	MD(0x10)	1993-04-13 19:09:14	art\maus\spikes.bmp
+271	Mausoleum holy lock	file/bitmap	2766	6312491	MD(0x10)	1993-04-13 19:09:16	art\maus\holylock.bmp
+272	Mausoleum red lever	file/bitmap	7142	6315269	MD(0x10)	1993-04-13 19:09:16	art\maus\rlever.bmp
+273	Mausoleum glass wall	file/bitmap	5745	6322423	MD(0x10)	1993-04-13 19:09:16	art\maus\glass.bmp
+274	Mausoleum pedestal	file/bitmap	31688	6328180	MD(0x10)	1993-04-13 19:09:16	art\maus\pedestal.bmp
+275	Mausoleum nameplate	file/bitmap	2135	6359880	MD(0x10)	1993-04-13 19:09:16	art\maus\nameplat.bmp
+276	Temple censer	file/bitmap	2471	6362027	MD(0x10)	1993-04-13 19:09:16	art\maus\censer.bmp
+277	Temple gold door	file/bitmap	31371	6364510	MD(0x10)	1993-04-13 19:09:16	art\maus\gdoor1.bmp
+278	Temple gold lever	file/bitmap	4770	6395893	MD(0x10)	1993-04-13 19:09:18	art\maus\glever1.bmp
+279	Temple secret handle	file/bitmap	4186	6400675	MD(0x10)	1993-04-13 19:09:18	art\maus\shandle1.bmp
+280	Temple altar	file/bitmap	14267	6404873	MD(0x10)	1993-04-13 19:09:18	art\maus\altar.bmp
+281	Temple altar niche	file/bitmap	4749	6419152	MD(0x10)	1993-04-13 19:09:18	art\maus\aniche.bmp
+282	Temple mask door	file/bitmap	41227	6423913	MD(0x10)	1993-04-13 19:09:18	art\maus\ldoor1.bmp
+283	Temple copper lock	file/bitmap	2584	6465152	MD(0x10)	1993-04-13 19:09:20	art\maus\culock.bmp
+284	Temple iron lock	file/bitmap	2588	6467748	MD(0x10)	1993-04-13 19:09:20	art\maus\felock.bmp
+285	Temple gold lock	file/bitmap	2871	6470348	MD(0x10)	1993-04-13 19:09:20	art\maus\aulock.bmp
+286	Temple font	file/bitmap	2725	6473231	MD(0x10)	1993-04-13 19:09:20	art\maus\font.bmp
+287	Temple statue	file/bitmap	7764	6475968	MD(0x10)	1993-04-13 19:09:20	art\maus\lathstat.bmp
+288	Temple dart hole	file/bitmap	2219	6483744	MD(0x10)	1993-04-13 19:09:20	art\maus\dhole.bmp
+289	Temple niche	file/bitmap	3673	6485975	MD(0x10)	1993-04-13 19:09:22	art\maus\niche.bmp
+290	Temple spell hole	file/bitmap	2050	6489660	MD(0x10)	1993-04-13 19:09:22	art\maus\shole.bmp
+291	Temple crystal lock	file/bitmap	2484	6491722	MD(0x10)	1993-04-13 19:09:22	art\maus\xlock.bmp
+292	Temple fire lock	file/bitmap	2487	6494218	MD(0x10)	1993-04-13 19:09:22	art\maus\flock.bmp
+293	Temple fountain	file/bitmap	5949	6496717	MD(0x10)	1993-04-13 19:09:22	art\maus\fount.bmp
+294	Temple frost lock	file/bitmap	2897	6502678	MD(0x10)	1993-04-13 19:09:22	art\maus\frlock.bmp
+295	Temple high button	file/bitmap	4494	6505587	MD(0x10)	1993-04-13 19:09:22	art\maus\highbtn1.bmp
+296	Temple beacon	file/bitmap	8975	6510093	MD(0x10)	1993-04-13 19:09:22	art\maus\beacon1.bmp
+297	Marble walls	file/bitmap	43464	6519080	MD(0x10)	1993-04-13 19:09:22	art\marble\marb0057.bmp
+298	Marble door	file/bitmap	36372	6562556	MD(0x10)	1993-04-13 19:09:24	art\marble\marb9055.bmp
+299	Marble gate	file/bitmap	32852	6598940	MD(0x10)	1993-04-13 19:09:24	art\marble\marb9012.bmp
+300	Marble air tapestry	file/bitmap	10567	6631804	MD(0x10)	1993-04-13 19:09:26	art\marble\marb0001.bmp
+301	Marble fire tapestry	file/bitmap	10073	6642383	MD(0x10)	1993-04-13 19:09:26	art\marble\marb0002.bmp
+302	Marble water tapestry	file/bitmap	10825	6652468	MD(0x10)	1993-04-13 19:09:26	art\marble\marb0003.bmp
+303	Marble earth tapestry	file/bitmap	9598	6663305	MD(0x10)	1993-04-13 19:09:28	art\marble\marb0004.bmp
+304	Marble floor grate	file/bitmap	2784	6672915	MD(0x10)	1993-04-13 19:09:28	art\marble\marb0006.bmp
+305	Marble ceiling grate	file/bitmap	2264	6675711	MD(0x10)	1993-04-13 19:09:28	art\marble\marb0008.bmp
+306	Marble niche	file/bitmap	3610	6677987	MD(0x10)	1993-04-13 19:09:28	art\marble\marb0009.bmp
+307	Marble teleporter	file/bitmap	5918	6681609	MD(0x10)	1993-04-13 19:09:28	art\marble\marb0013.bmp
+308	Marble crystal keyhole	file/bitmap	2463	6687539	MD(0x10)	1993-04-13 19:09:28	art\marble\marb0015.bmp
+309	Marble silver keyhole	file/bitmap	2890	6690014	MD(0x10)	1993-04-13 19:09:28	art\marble\marb0016.bmp
+310	Marble copper keyhole	file/bitmap	2562	6692916	MD(0x10)	1993-04-13 19:09:28	art\marble\marb0017.bmp
+311	Marble brass keyhole	file/bitmap	2294	6695490	MD(0x10)	1993-04-13 19:09:28	art\marble\marb0018.bmp
+312	Marble floor spikes	file/bitmap	6507	6697796	MD(0x10)	1993-04-13 19:09:30	art\marble\marb0019.bmp
+313	Marble wall spike holes	file/bitmap	3245	6704315	MD(0x10)	1993-04-13 19:09:30	art\marble\marb0024.bmp
+314	Marble valve	file/bitmap	6300	6707572	MD(0x10)	1993-04-13 19:09:30	art\marble\marb0025.bmp
+315	Marble lever	file/bitmap	5487	6713884	MD(0x10)	1993-04-13 19:09:30	art\marble\marb0027.bmp
+316	Marble magic lever	file/bitmap	7332	6719383	MD(0x10)	1993-04-13 19:09:30	art\marble\marb0029.bmp
+317	Marble ice wall	file/bitmap	14339	6726727	MD(0x10)	1993-04-13 19:09:30	art\marble\marb0030.bmp
+318	Marble button	file/bitmap	4243	6741078	MD(0x10)	1993-04-13 19:09:30	art\marble\marb0032.bmp
+319	Marble elven tapestry	file/bitmap	10490	6745333	MD(0x10)	1993-04-13 19:09:30	art\marble\marb0035.bmp
+320	Marble plaque	file/bitmap	3717	6755835	MD(0x10)	1993-04-13 19:09:32	art\marble\marb0036.bmp
+321	Marble projector	file/bitmap	2513	6759564	MD(0x10)	1993-04-13 19:09:32	art\marble\marb0037.bmp
+322	Marble silver grate	file/bitmap	3063	6762089	MD(0x10)	1993-04-13 19:09:32	art\marble\marb0039.bmp
+323	Marble brass grate	file/bitmap	3059	6765164	MD(0x10)	1993-04-13 19:09:32	art\marble\marb0040.bmp
+324	Marble crystal grate	file/bitmap	3067	6768235	MD(0x10)	1993-04-13 19:09:32	art\marble\marb0041.bmp
+325	Marble secret button	file/bitmap	3888	6771314	MD(0x10)	1993-04-13 19:09:32	art\marble\marb0042.bmp
+326	Marble tassel	file/bitmap	5785	6775214	MD(0x10)	1993-04-13 19:09:32	art\marble\marb0044.bmp
+327	Marble scales	file/bitmap	11683	6781011	MD(0x10)	1993-04-13 19:09:32	art\marble\marb0046.bmp
+328	Marble censer	file/bitmap	2451	6792706	MD(0x10)	1993-04-13 19:09:32	art\marble\marb0049.bmp
+329	Marble rusted lever	file/bitmap	4831	6795169	MD(0x10)	1993-04-13 19:09:32	art\marble\marb0051.bmp
+330	Marble stairs down	file/bitmap	18844	6800012	MD(0x10)	1993-04-13 19:09:32	art\marble\marb0058.bmp
+331	Marble stairs up	file/bitmap	17739	6818868	MD(0x10)	1993-04-13 19:09:34	art\marble\marb0059.bmp
+332	Marble left niche	file/bitmap	1942	6836619	MD(0x10)	1993-04-13 19:09:34	art\marble\marbln.bmp
+333	Marble right niche	file/bitmap	1942	6838573	MD(0x10)	1993-04-13 19:09:34	art\marble\marbrn.bmp
+334	Title palette	palette	3610	2539691	MD(0x10)	1993-04-13 19:09:36	art\misc\menu.lbm
+335	Fixed palette	palette	3610	2543313	MD(0x10)	1993-04-13 19:09:38	art\misc\playfld.lbm
+336	Reward palette	palette	3610	2546935	MD(0x10)	1993-04-13 19:09:42	art\misc\reward.lbm
+337	Sword wraith palette	palette	474	2550557	MD(0x10)	1993-04-13 19:09:42	art\mons\swraith.lbm
+338	Undead beast palette	palette	474	2551043	MD(0x10)	1993-04-13 19:09:42	art\mons\ubeast.lbm
+339	Feyr palette	palette	474	2551529	MD(0x10)	1993-04-13 19:09:44	art\mons\feyr.lbm
+340	Minotaur palette	palette	474	2552015	MD(0x10)	1993-04-13 19:09:44	art\mons\minotaur.lbm
+341	Steel shadow palette	palette	474	2552501	MD(0x10)	1993-04-13 19:09:44	art\mons\steelsh.lbm
+342	Scaladar palette	palette	474	2552987	MD(0x10)	1993-04-13 19:09:46	art\mons\scaladar.lbm
+343	Shadow palette	palette	474	2553473	MD(0x10)	1993-04-13 19:09:46	art\mons\shadow.lbm
+344	Chimera palette	palette	474	2553959	MD(0x10)	1993-04-13 19:09:46	art\mons\chimera.lbm
+345	Hag palette	palette	474	2554445	MD(0x10)	1993-04-13 19:09:48	art\mons\hag.lbm
+346	Watch ghost palette	palette	474	2554931	MD(0x10)	1993-04-13 19:09:48	art\mons\wghost.lbm
+347	Ogre slug palette	palette	474	2555417	MD(0x10)	1993-04-13 19:09:48	art\mons\oslug.lbm
+348	Wyvern palette	palette	474	2555903	MD(0x10)	1993-04-13 19:09:50	art\mons\wyvern.lbm
+349	Troll palette	palette	474	2556389	MD(0x10)	1993-04-13 19:09:50	art\mons\troll.lbm
+350	Shadow warrior palette	palette	474	2556875	MD(0x10)	1993-04-13 19:09:50	art\mons\shwar.lbm
+351	Grey pudding palette	palette	474	2557361	MD(0x10)	1993-04-13 19:09:52	art\mons\pudding.lbm
+352	Bone naga palette	palette	474	2557847	MD(0x10)	1993-04-13 19:09:52	art\mons\bonenaga.lbm
+353	Shambling mound palette	palette	474	2558333	MD(0x10)	1993-04-13 19:09:52	art\mons\mound.lbm
+354	Spirit naga palette	palette	474	2558819	MD(0x10)	1993-04-13 19:09:52	art\mons\snaga.lbm
+355	Groaning spirit palette	palette	474	2559305	MD(0x10)	1993-04-13 19:09:52	art\mons\groan.lbm
+356	Shadow hound palette	palette	474	2559791	MD(0x10)	1993-04-13 19:09:54	art\mons\shound.lbm
+357	Big evil bad guy palette	palette	474	2560277	MD(0x10)	1993-04-13 19:09:54	art\mons\evilwiz.lbm
+358	Water weird palette	palette	474	2560763	MD(0x10)	1993-04-13 19:09:54	art\mons\weird.lbm
+359	Lich palette	palette	474	2561249	MD(0x10)	1993-04-13 19:09:54	art\mons\lich.lbm
+360	Water elemental palette	palette	474	2561735	MD(0x10)	1993-04-13 19:09:54	art\mons\water.lbm
+361	Slithermorph palette	palette	474	2562221	MD(0x10)	1993-04-13 19:09:54	art\mons\slither.lbm
+362	Grave mist palette	palette	474	2562707	MD(0x10)	1993-04-13 19:09:54	art\mons\mist.lbm
+363	Wight/Flar palette	palette	474	2563193	MD(0x10)	1993-04-13 19:09:54	art\mons\wight.lbm
+364	Sprite palette	palette	1146	2563679	MD(0x10)	1993-04-13 19:09:54	art\outtakes\sprite.lbm
+365	Half-elf cleric/mage pal	palette	1146	2564837	MD(0x10)	1993-04-13 19:09:56	art\outtakes\hemage.lbm
+366	Lathander statue palette	palette	1146	2565995	MD(0x10)	1993-04-13 19:09:56	art\outtakes\lathstat.lbm
+367	Human paladin palette	palette	1146	2567153	MD(0x10)	1993-04-13 19:09:56	art\outtakes\avonlady.lbm
+368	Heroes' Feast palette	palette	1146	2568311	MD(0x10)	1993-04-13 19:09:56	art\outtakes\feast.lbm
+369	Dwarf fighter/thief pal	palette	1146	2569469	MD(0x10)	1993-04-13 19:09:56	art\outtakes\isharn.lbm
+370	Saurial cleric palette	palette	1146	2570627	MD(0x10)	1993-04-13 19:09:56	art\outtakes\rex.lbm
+371	Half-elf ranger palette	palette	1146	2571785	MD(0x10)	1993-04-13 19:09:56	art\outtakes\delmair.lbm
+372	Knights palette	palette	1146	2572943	MD(0x10)	1993-04-13 19:09:58	art\outtakes\knights.lbm
+373	Lich outtake palette	palette	1146	2574101	MD(0x10)	1993-04-13 19:09:58	art\outtakes\lich.lbm
+374	Fflar palette	palette	1146	2575259	MD(0x10)	1993-04-13 19:09:58	art\outtakes\fflar.lbm
+375	Sage palette	palette	1146	2576417	MD(0x10)	1993-04-13 19:09:58	art\outtakes\sage.lbm
+376	Water palette	palette	1146	2577575	MD(0x10)	1993-04-13 19:09:58	art\outtakes\water.lbm
+377	Ruins tiger palette	palette	1146	2578733	MD(0x10)	1993-04-13 19:09:58	art\outtakes\xform_r1.lbm
+378	Forest tiger palette	palette	1146	2579891	MD(0x10)	1993-04-13 19:09:58	art\outtakes\xform_f1.lbm
+379	City view palette	palette	1146	2581049	MD(0x10)	1993-04-13 19:10:00	art\outtakes\cityview.lbm
+380	Mages' Guild view palette	palette	1146	2582207	MD(0x10)	1993-04-13 19:10:00	art\outtakes\mageview.lbm
+381	Mausoleum view palette	palette	1146	2583365	MD(0x10)	1993-04-13 19:10:00	art\outtakes\mausview.lbm
+382	Forest view palette	palette	1146	2584523	MD(0x10)	1993-04-13 19:10:00	art\outtakes\frstview.lbm
+383	Temple view palette	palette	1146	2585681	MD(0x10)	1993-04-13 19:10:00	art\outtakes\tempview.lbm
+384	Shadow's Bane view palette	palette	1146	2587483	MD(0x10)	1993-04-13 19:10:00	art\outtakes\shadbane.lbm
+385	Forest palette	palette	250	2588641	MD(0x10)	1993-04-13 19:10:00	art\forest\floor.lbm
+386	Mausoleum palette	palette	250	2588903	MD(0x10)	1993-04-13 19:10:02	art\maus\floor.lbm
+387	Ruins palette	palette	250	2589165	MD(0x10)	1993-04-13 19:10:02	art\ruins\floor.lbm
+388	Marble palette	palette	250	2589427	MD(0x10)	1993-04-13 19:10:02	art\marble\floor.lbm
+389	13SLING	file/sound	4196	2589689	MD(0x10)	1993-04-13 19:10:02	snd\sfx\13SLING.SND
+390	ARMOR7M	file/sound	7872	2593897	MD(0x10)	1993-04-13 19:10:02	snd\sfx\ARMOR7M.SND
+391	ARTDOOR	file/sound	7728	2601781	MD(0x10)	1993-04-13 19:10:02	snd\sfx\ARTDOOR.SND
+392	BIGSWICH	file/sound	5504	2609521	MD(0x10)	1993-04-13 19:10:02	snd\sfx\BIGSWICH.SND
+393	BIRD2	file/sound	4800	2615037	MD(0x10)	1993-04-13 19:10:02	snd\sfx\BIRD2.SND
+394	BIRD4	file/sound	4459	2619849	MD(0x10)	1993-04-13 19:10:02	snd\sfx\BIRD4.SND
+395	BONENAG1	file/sound	13334	2624320	MD(0x10)	1993-04-13 19:10:02	snd\sfx\BONENAG1.SND
+396	BONENAG2	file/sound	576	2637666	MD(0x10)	1993-04-13 19:10:02	snd\sfx\BONENAG2.SND
+397	BONES1	file/sound	14406	2638254	MD(0x10)	1993-04-13 19:10:02	snd\sfx\BONES1.SND
+398	BOWTWANG	file/sound	1536	2652672	MD(0x10)	1993-04-13 19:10:04	snd\sfx\BOWTWANG.SND
+399	CARPET1	file/sound	4704	2654220	MD(0x10)	1993-04-13 19:10:04	snd\sfx\CARPET1.SND
+400	CHIMERA1	file/sound	2588	2658936	MD(0x10)	1993-04-13 19:10:04	snd\sfx\CHIMERA1.SND
+401	CHIMERA2	file/sound	9238	2661536	MD(0x10)	1993-04-13 19:10:04	snd\sfx\CHIMERA2.SND
+402	CHOPME	file/sound	5664	2670786	MD(0x10)	1993-04-13 19:10:04	snd\sfx\CHOPME.SND
+403	CLICKING	file/sound	18464	2676462	MD(0x10)	1993-04-13 19:10:04	snd\sfx\CLICKING.SND
+404	CLINK1	file/sound	5212	2694938	MD(0x10)	1993-04-13 19:10:06	snd\sfx\CLINK1.SND
+405	CRACKLE2	file/sound	17169	2700162	MD(0x10)	1993-04-13 19:10:06	snd\sfx\CRACKLE2.SND
+406	D-LOCK2	file/sound	10240	2717343	MD(0x10)	1993-04-13 19:10:06	snd\sfx\D-LOCK2.SND
+407	D-OPEN1	file/sound	8576	2727595	MD(0x10)	1993-04-13 19:10:06	snd\sfx\D-OPEN1.SND
+408	DIRTSTEP	file/sound	1543	2736183	MD(0x10)	1993-04-13 19:10:06	snd\sfx\DIRTSTEP.SND
+409	DRAWER1	file/sound	4913	2737738	MD(0x10)	1993-04-13 19:10:06	snd\sfx\DRAWER1.SND
+410	DUNEF	file/sound	18688	2742663	MD(0x10)	1993-04-13 19:10:06	snd\sfx\DUNEF.SND
+411	EARTH1	file/sound	9600	2761363	MD(0x10)	1993-04-13 19:10:06	snd\sfx\EARTH1.SND
+412	EARTH2	file/sound	7872	2770975	MD(0x10)	1993-04-13 19:10:08	snd\sfx\EARTH2.SND
+413	FEYR1	file/sound	7872	2778859	MD(0x10)	1993-04-13 19:10:08	snd\sfx\FEYR1.SND
+414	FEYR2	file/sound	14016	2786743	MD(0x10)	1993-04-13 19:10:08	snd\sfx\FEYR2.SND
+415	FIREMIX1	file/sound	18262	2800771	MD(0x10)	1993-04-13 19:10:08	snd\sfx\FIREMIX1.SND
+416	GRAVEMIS	file/sound	17771	2819045	MD(0x10)	1993-04-13 19:10:08	snd\sfx\GRAVEMIS.SND
+417	GRAVSTP2	file/sound	4352	2836828	MD(0x10)	1993-04-13 19:10:08	snd\sfx\GRAVSTP2.SND
+418	GSHADOW1	file/sound	20160	2841192	MD(0x10)	1993-04-13 19:10:08	snd\sfx\GSHADOW1.SND
+419	HAG1	file/sound	16406	2861364	MD(0x10)	1993-04-13 19:10:10	snd\sfx\HAG1.SND
+420	HAG2	file/sound	5483	2877782	MD(0x10)	1993-04-13 19:10:10	snd\sfx\HAG2.SND
+421	HOUND1	file/sound	21867	2883277	MD(0x10)	1993-04-13 19:10:10	snd\sfx\HOUND1.SND
+422	HOUND2	file/sound	17771	2905156	MD(0x10)	1993-04-13 19:10:10	snd\sfx\HOUND2.SND
+423	INVISIBL	file/sound	15488	2922939	MD(0x10)	1993-04-13 19:10:10	snd\sfx\INVISIBL.SND
+424	LAPC-HIT	file/sound	3435	2938439	MD(0x10)	1993-04-13 19:10:12	snd\sfx\LAPC-HIT.SND
+425	LAUGH1	file/sound	15723	2941886	MD(0x10)	1993-04-13 19:10:12	snd\sfx\LAUGH1.SND
+426	LGOLOM	file/sound	23915	2957621	MD(0x10)	1993-04-13 19:10:12	snd\sfx\LGOLOM.SND
+427	LOOTERS1	file/sound	17430	2981548	MD(0x10)	1993-04-13 19:10:12	snd\sfx\LOOTERS1.SND
+428	LOOTERS2	file/sound	24256	2998990	MD(0x10)	1993-04-13 19:10:12	snd\sfx\LOOTERS2.SND
+429	MAUSSTEP	file/sound	6656	3023258	MD(0x10)	1993-04-13 19:10:12	snd\sfx\MAUSSTEP.SND
+430	METALDWN	file/sound	12800	3029926	MD(0x10)	1993-04-13 19:10:12	snd\sfx\METALDWN.SND
+431	MINOTAR1	file/sound	19478	3042738	MD(0x10)	1993-04-13 19:10:14	snd\sfx\MINOTAR1.SND
+432	MINOTAR2	file/sound	23574	3062228	MD(0x10)	1993-04-13 19:10:14	snd\sfx\MINOTAR2.SND
+433	MISS7	file/sound	2728	3085814	MD(0x10)	1993-04-13 19:10:14	snd\sfx\MISS7.SND
+434	MISS9	file/sound	6720	3088554	MD(0x10)	1993-04-13 19:10:14	snd\sfx\MISS9.SND
+435	MOUND1	file/sound	15435	3095286	MD(0x10)	1993-04-13 19:10:14	snd\sfx\MOUND1.SND
+436	MOUND4	file/sound	9238	3110733	MD(0x10)	1993-04-13 19:10:14	snd\sfx\MOUND4.SND
+437	MTLSLAM4	file/sound	18379	3119983	MD(0x10)	1993-04-13 19:10:14	snd\sfx\MTLSLAM4.SND
+438	PRESSURE	file/sound	5142	3138374	MD(0x10)	1993-04-13 19:10:16	snd\sfx\PRESSURE.SND
+439	PUDDING1	file/sound	16064	3143528	MD(0x10)	1993-04-13 19:10:16	snd\sfx\PUDDING1.SND
+440	PUDDING2	file/sound	7872	3159604	MD(0x10)	1993-04-13 19:10:16	snd\sfx\PUDDING2.SND
+441	SCRAPE1	file/sound	11286	3167488	MD(0x10)	1993-04-13 19:10:16	snd\sfx\SCRAPE1.SND
+442	SCREAM2	file/sound	15723	3178786	MD(0x10)	1993-04-13 19:10:16	snd\sfx\SCREAM2.SND
+443	SHARN1	file/sound	10262	3194521	MD(0x10)	1993-04-13 19:10:16	snd\sfx\SHARN1.SND
+444	SHARN2	file/sound	16406	3204795	MD(0x10)	1993-04-13 19:10:16	snd\sfx\SHARN2.SND
+445	SLIDE2	file/sound	12310	3221213	MD(0x10)	1993-04-13 19:10:18	snd\sfx\SLIDE2.SND
+446	SLITHER1	file/sound	10727	3233535	MD(0x10)	1993-04-13 19:10:18	snd\sfx\SLITHER1.SND
+447	SLUG1A	file/sound	18454	3244274	MD(0x10)	1993-04-13 19:10:18	snd\sfx\SLUG1A.SND
+448	SLUG2A	file/sound	8555	3262740	MD(0x10)	1993-04-13 19:10:18	snd\sfx\SLUG2A.SND
+449	SPELL1	file/sound	20160	3271307	MD(0x10)	1993-04-13 19:10:18	snd\sfx\SPELL1.SND
+450	SPELL10	file/sound	17430	3291479	MD(0x10)	1993-04-13 19:10:18	snd\sfx\SPELL10.SND
+451	SPELL100	file/sound	5483	3308921	MD(0x10)	1993-04-13 19:10:20	snd\sfx\SPELL100.SND
+452	SPELL101	file/sound	23574	3314416	MD(0x10)	1993-04-13 19:10:20	snd\sfx\SPELL101.SND
+453	SPELL11	file/sound	18112	3338002	MD(0x10)	1993-04-13 19:10:20	snd\sfx\SPELL11.SND
+454	SPELL12	file/sound	11627	3356126	MD(0x10)	1993-04-13 19:10:20	snd\sfx\SPELL12.SND
+455	SPELL15	file/sound	24256	3367765	MD(0x10)	1993-04-13 19:10:20	snd\sfx\SPELL15.SND
+456	SPELL2	file/sound	15723	3392033	MD(0x10)	1993-04-13 19:10:20	snd\sfx\SPELL2.SND
+457	SPELL22	file/sound	8214	3407768	MD(0x10)	1993-04-13 19:10:20	snd\sfx\SPELL22.SND
+458	SPELL24	file/sound	1728	3415994	MD(0x10)	1993-04-13 19:10:22	snd\sfx\SPELL24.SND
+459	SPELL25	file/sound	6848	3417734	MD(0x10)	1993-04-13 19:10:22	snd\sfx\SPELL25.SND
+460	SPELL26	file/sound	4118	3424594	MD(0x10)	1993-04-13 19:10:22	snd\sfx\SPELL26.SND
+461	SPELL28	file/sound	10262	3428724	MD(0x10)	1993-04-13 19:10:22	snd\sfx\SPELL28.SND
+462	SPELL35	file/sound	7531	3438998	MD(0x10)	1993-04-13 19:10:22	snd\sfx\SPELL35.SND
+463	SPELL38	file/sound	20502	3446541	MD(0x10)	1993-04-13 19:10:22	snd\sfx\SPELL38.SND
+464	SPELL44	file/sound	20843	3467055	MD(0x10)	1993-04-13 19:10:22	snd\sfx\SPELL44.SND
+465	SPELL46	file/sound	9579	3487910	MD(0x10)	1993-04-13 19:10:24	snd\sfx\SPELL46.SND
+466	SPELL52	file/sound	7872	3497501	MD(0x10)	1993-04-13 19:10:24	snd\sfx\SPELL52.SND
+467	SPELL54	file/sound	5824	3505385	MD(0x10)	1993-04-13 19:10:24	snd\sfx\SPELL54.SND
+468	SPELL64	file/sound	21867	3511221	MD(0x10)	1993-04-13 19:10:24	snd\sfx\SPELL64.SND
+469	SPELL66	file/sound	10944	3533100	MD(0x10)	1993-04-13 19:10:24	snd\sfx\SPELL66.SND
+470	SPELL81	file/sound	9579	3544056	MD(0x10)	1993-04-13 19:10:24	snd\sfx\SPELL81.SND
+471	SPELL87	file/sound	10262	3553647	MD(0x10)	1993-04-13 19:10:24	snd\sfx\SPELL87.SND
+472	SPELL95	file/sound	20502	3563921	MD(0x10)	1993-04-13 19:10:26	snd\sfx\SPELL95.SND
+473	SPELL98	file/sound	12310	3584435	MD(0x10)	1993-04-13 19:10:26	snd\sfx\SPELL98.SND
+474	SPIRIT1	file/sound	24256	3596757	MD(0x10)	1993-04-13 19:10:26	snd\sfx\SPIRIT1.SND
+475	SPIRIT2	file/sound	22208	3621025	MD(0x10)	1993-04-13 19:10:26	snd\sfx\SPIRIT2.SND
+476	SQUEEK1	file/sound	11200	3643245	MD(0x10)	1993-04-13 19:10:26	snd\sfx\SQUEEK1.SND
+477	STBUTTON	file/sound	3435	3654457	MD(0x10)	1993-04-13 19:10:26	snd\sfx\STBUTTON.SND
+478	STDOOR1	file/sound	23936	3657904	MD(0x10)	1993-04-13 19:10:26	snd\sfx\STDOOR1.SND
+479	STEEL1	file/sound	27926	3681852	MD(0x10)	1993-04-13 19:10:28	snd\sfx\STEEL1.SND
+480	STRAVHIT	file/sound	12310	3709790	MD(0x10)	1993-04-13 19:10:28	snd\sfx\STRAVHIT.SND
+481	SWARM2	file/sound	23488	3722112	MD(0x10)	1993-04-13 19:10:28	snd\sfx\SWARM2.SND
+482	SWING1	file/sound	5142	3745612	MD(0x10)	1993-04-13 19:10:28	snd\sfx\SWING1.SND
+483	TENTACLE	file/sound	8214	3750766	MD(0x10)	1993-04-13 19:10:28	snd\sfx\TENTACLE.SND
+484	THUMP2	file/sound	5142	3758992	MD(0x10)	1993-04-13 19:10:28	snd\sfx\THUMP2.SND
+485	TRNSPTR1	file/sound	22891	3764146	MD(0x10)	1993-04-13 19:10:30	snd\sfx\TRNSPTR1.SND
+486	TROLL2	file/sound	11542	3787049	MD(0x10)	1993-04-13 19:10:30	snd\sfx\TROLL2.SND
+487	TWIGSNAP	file/sound	3328	3798603	MD(0x10)	1993-04-13 19:10:30	snd\sfx\TWIGSNAP.SND
+488	WATER1	file/sound	5142	3801943	MD(0x10)	1993-04-13 19:10:30	snd\sfx\WATER1.SND
+489	WATER2	file/sound	12544	3807097	MD(0x10)	1993-04-13 19:10:30	snd\sfx\WATER2.SND
+490	WATER2A	file/sound	24192	3819653	MD(0x10)	1993-04-13 19:10:30	snd\sfx\WATER2A.SND
+491	WATER4	file/sound	8896	3843857	MD(0x10)	1993-04-13 19:10:32	snd\sfx\WATER4.SND
+492	WATEREL1	file/sound	9216	3852765	MD(0x10)	1993-04-13 19:10:32	snd\sfx\WATEREL1.SND
+493	WDBUTTON	file/sound	1046	3861993	MD(0x10)	1993-04-13 19:10:32	snd\sfx\WDBUTTON.SND
+494	WDDOOR1	file/sound	18944	3863051	MD(0x10)	1993-04-13 19:10:32	snd\sfx\WDDOOR1.SND
+495	WDDOOR2	file/sound	7872	3882007	MD(0x10)	1993-04-13 19:10:32	snd\sfx\WDDOOR2.SND
+496	WDLEVER	file/sound	4608	3889891	MD(0x10)	1993-04-13 19:10:32	snd\sfx\WDLEVER.SND
+497	WEASEL	file/sound	21867	3894511	MD(0x10)	1993-04-13 19:10:32	snd\sfx\WEASEL.SND
+498	WGSWING	file/sound	9579	3916390	MD(0x10)	1993-04-13 19:10:34	snd\sfx\WGSWING.SND
+499	WHAMMY1	file/sound	16064	3925981	MD(0x10)	1993-04-13 19:10:34	snd\sfx\WHAMMY1.SND
+500	WHITE1	file/sound	15382	3942057	MD(0x10)	1993-04-13 19:10:34	snd\sfx\WHITE1.SND
+501	WIND2B	file/sound	14016	3957451	MD(0x10)	1993-04-13 19:10:34	snd\sfx\WIND2B.SND
+502	WOOSH1	file/sound	16406	3971479	MD(0x10)	1993-04-13 19:10:34	snd\sfx\WOOSH1.SND
+503	WOOSH2	file/sound	6848	3987897	MD(0x10)	1993-04-13 19:10:36	snd\sfx\WOOSH2.SND
+504	WYVREN1	file/sound	3078	3994757	MD(0x10)	1993-04-13 19:10:36	snd\sfx\WYVREN1.SND
+505	WYVREN2	file/sound	15616	3997847	MD(0x10)	1993-04-13 19:10:36	snd\sfx\WYVREN2.SND
+506	AVAD	file/music	500	4013475	MD(0x10)	1993-04-13 19:10:36	snd\xmi\AVAD.XMI
+507	AVON	file/music	512	4013987	MD(0x10)	1993-04-13 19:10:36	snd\xmi\AVON.XMI
+508	AVPC	file/music	186	4014511	MD(0x10)	1993-04-13 19:10:36	snd\xmi\AVPC.XMI
+509	CHGE	file/music	1396	4014709	MD(0x10)	1993-04-13 19:10:36	snd\xmi\CHGE.XMI
+510	CHGEA	file/music	1266	4016117	MD(0x10)	1993-04-13 19:10:36	snd\xmi\CHGEA.XMI
+511	CHGEP	file/music	428	4017395	MD(0x10)	1993-04-13 19:10:36	snd\xmi\CHGEP.XMI
+512	CUE1	file/music	1268	4018479	MD(0x10)	1993-04-13 19:10:36	snd\xmi\CUE1.XMI
+513	CUE1A	file/music	1054	4019759	MD(0x10)	1993-04-13 19:10:36	snd\xmi\CUE1A.XMI
+514	CUE1P	file/music	490	4020825	MD(0x10)	1993-04-13 19:10:36	snd\xmi\CUE1P.XMI
+515	CUE2	file/music	600	4021327	MD(0x10)	1993-04-13 19:10:38	snd\xmi\CUE2.XMI
+516	CUE2A	file/music	576	4021939	MD(0x10)	1993-04-13 19:10:38	snd\xmi\CUE2A.XMI
+517	CUE2P	file/music	234	4022527	MD(0x10)	1993-04-13 19:10:38	snd\xmi\CUE2P.XMI
+518	CUE3	file/music	1054	4022773	MD(0x10)	1993-04-13 19:10:38	snd\xmi\CUE3.XMI
+519	CUE3A	file/music	798	4023839	MD(0x10)	1993-04-13 19:10:38	snd\xmi\CUE3A.XMI
+520	CUE3P	file/music	300	4024649	MD(0x10)	1993-04-13 19:10:38	snd\xmi\CUE3P.XMI
+521	CUE4	file/music	322	4024961	MD(0x10)	1993-04-13 19:10:38	snd\xmi\CUE4.XMI
+522	CUE4A	file/music	308	4025295	MD(0x10)	1993-04-13 19:10:38	snd\xmi\CUE4A.XMI
+523	CUE4P	file/music	144	4025615	MD(0x10)	1993-04-13 19:10:38	snd\xmi\CUE4P.XMI
+524	CUE5	file/music	662	4025771	MD(0x10)	1993-04-13 19:10:38	snd\xmi\CUE5.XMI
+525	CUE5A	file/music	408	4026445	MD(0x10)	1993-04-13 19:10:38	snd\xmi\CUE5A.XMI
+526	CUE5P	file/music	172	4026865	MD(0x10)	1993-04-13 19:10:38	snd\xmi\CUE5P.XMI
+527	CUE6	file/music	718	4027049	MD(0x10)	1993-04-13 19:10:40	snd\xmi\CUE6.XMI
+528	CUE6A	file/music	558	4027779	MD(0x10)	1993-04-13 19:10:40	snd\xmi\CUE6A.XMI
+529	CUE6P	file/music	194	4028349	MD(0x10)	1993-04-13 19:10:40	snd\xmi\CUE6P.XMI
+530	CUE7	file/music	516	4028555	MD(0x10)	1993-04-13 19:10:40	snd\xmi\CUE7.XMI
+531	CUE7A	file/music	504	4029083	MD(0x10)	1993-04-13 19:10:40	snd\xmi\CUE7A.XMI
+532	CUE7P	file/music	150	4029599	MD(0x10)	1993-04-13 19:10:40	snd\xmi\CUE7P.XMI
+533	CUE8	file/music	1866	4029761	MD(0x10)	1993-04-13 19:10:40	snd\xmi\CUE8.XMI
+534	CUE8A	file/music	1472	4031639	MD(0x10)	1993-04-13 19:10:40	snd\xmi\CUE8A.XMI
+535	CUE8P	file/music	322	4033123	MD(0x10)	1993-04-13 19:10:40	snd\xmi\CUE8P.XMI
+536	CUE9	file/music	518	4033457	MD(0x10)	1993-04-13 19:10:40	snd\xmi\CUE9.XMI
+537	CUE9A	file/music	506	4033987	MD(0x10)	1993-04-13 19:10:40	snd\xmi\CUE9A.XMI
+538	CUE9P	file/music	182	4034505	MD(0x10)	1993-04-13 19:10:40	snd\xmi\CUE9P.XMI
+539	FLAPC	file/music	190	4034699	MD(0x10)	1993-04-13 19:10:40	snd\xmi\FLAPC.XMI
+540	FLAR	file/music	782	4034901	MD(0x10)	1993-04-13 19:10:40	snd\xmi\FLAR.XMI
+541	FLARAD	file/music	608	4035695	MD(0x10)	1993-04-13 19:10:40	snd\xmi\FLARAD.XMI
+542	FORAD	file/music	1162	4036315	MD(0x10)	1993-04-13 19:10:42	snd\xmi\FORAD.XMI
+543	FORPC	file/music	198	4037489	MD(0x10)	1993-04-13 19:10:42	snd\xmi\FORPC.XMI
+544	FORTR	file/music	1260	4037699	MD(0x10)	1993-04-13 19:10:42	snd\xmi\FORTR.XMI
+545	HABAD	file/music	572	4038971	MD(0x10)	1993-04-13 19:10:42	snd\xmi\HABAD.XMI
+546	HABAL	file/music	654	4039555	MD(0x10)	1993-04-13 19:10:42	snd\xmi\HABAL.XMI
+547	HABPC	file/music	150	4040221	MD(0x10)	1993-04-13 19:10:42	snd\xmi\HABPC.XMI
+548	HAF	file/music	480	4040383	MD(0x10)	1993-04-13 19:10:42	snd\xmi\HAF.XMI
+549	HAFAD	file/music	470	4040875	MD(0x10)	1993-04-13 19:10:42	snd\xmi\HAFAD.XMI
+550	HAFPC	file/music	180	4041357	MD(0x10)	1993-04-13 19:10:42	snd\xmi\HAFPC.XMI
+551	MAG	file/music	574	4041549	MD(0x10)	1993-04-13 19:10:42	snd\xmi\MAG.XMI
+552	MAGAD	file/music	572	4042135	MD(0x10)	1993-04-13 19:10:42	snd\xmi\MAGAD.XMI
+553	MAGPC	file/music	268	4042719	MD(0x10)	1993-04-13 19:10:42	snd\xmi\MAGPC.XMI
+554	MAUAD	file/music	328	4042999	MD(0x10)	1993-04-13 19:10:42	snd\xmi\MAUAD.XMI
+555	MAUPC	file/music	132	4043339	MD(0x10)	1993-04-13 19:10:42	snd\xmi\MAUPC.XMI
+556	MAUS	file/music	340	4043483	MD(0x10)	1993-04-13 19:10:42	snd\xmi\MAUS.XMI
+557	SAGAD	file/music	986	4043835	MD(0x10)	1993-04-13 19:10:44	snd\xmi\SAGAD.XMI
+558	SAGEGH	file/music	1612	4044833	MD(0x10)	1993-04-13 19:10:44	snd\xmi\SAGEGH.XMI
+559	SAGPC	file/music	284	4046457	MD(0x10)	1993-04-13 19:10:44	snd\xmi\SAGPC.XMI
+560	SEKA	file/music	726	4046753	MD(0x10)	1993-04-13 19:10:44	snd\xmi\SEKA.XMI
+561	SEKAD	file/music	708	4047491	MD(0x10)	1993-04-13 19:10:44	snd\xmi\SEKAD.XMI
+562	SEKPC	file/music	250	4048211	MD(0x10)	1993-04-13 19:10:44	snd\xmi\SEKPC.XMI
+563	SSS	file/music	1312	4048473	MD(0x10)	1993-04-13 19:10:44	snd\xmi\SSS.XMI
+564	SSAD	file/music	1264	4049797	MD(0x10)	1993-04-13 19:10:44	snd\xmi\SSAD.XMI
+565	SSPC	file/music	236	4051073	MD(0x10)	1993-04-13 19:10:44	snd\xmi\SSPC.XMI
+566	THY	file/music	872	4051321	MD(0x10)	1993-04-13 19:10:44	snd\xmi\THY.XMI
+567	THYAD	file/music	562	4052205	MD(0x10)	1993-04-13 19:10:44	snd\xmi\THYAD.XMI
+568	THYPC	file/music	164	4052779	MD(0x10)	1993-04-13 19:10:44	snd\xmi\THYPC.XMI
+569	XYZ	file/music	580	4052955	MD(0x10)	1993-04-13 19:10:44	snd\xmi\XYZ.XMI
+570	XYZAD	file/music	448	4053547	MD(0x10)	1993-04-13 19:10:46	snd\xmi\XYZAD.XMI
+571	XYPC	file/music	208	4054007	MD(0x10)	1993-04-13 19:10:46	snd\xmi\XYPC.XMI
+572	cp1	string	10	4054227	MD(0x10)	1993-07-06 15:11:46	
+573	cp2	string	15	4054249	MD(0x10)	1993-07-06 15:11:46	
+574	cp3	string	9	4054276	MD(0x10)	1993-07-06 15:11:46	
+575	cp4	string	10	4054297	MD(0x10)	1993-07-06 15:11:46	
+576	cp5	string	9	4054319	MD(0x10)	1993-07-06 15:11:46	
+577	cp6	string	14	4054340	MD(0x10)	1993-07-06 15:11:46	
+578	cp7	string	9	4054366	MD(0x10)	1993-07-06 15:11:46	
+579	cp8	string	11	4054387	MD(0x10)	1993-07-06 15:11:46	
+580	cp9	string	11	4054410	MD(0x10)	1993-07-06 15:11:46	
+581	cp10	string	14	4054433	MD(0x10)	1993-07-06 15:11:46	
+582	cp11	string	10	4054459	MD(0x10)	1993-07-06 15:11:46	
+583	cp12	string	7	4054481	MD(0x10)	1993-07-06 15:11:46	
+584	cp13	string	11	4054500	MD(0x10)	1993-07-06 15:11:46	
+585	cp14	string	10	4054523	MD(0x10)	1993-07-06 15:11:46	
+586	cp15	string	7	4054545	MD(0x10)	1993-07-06 15:11:46	
+587	cp16	string	8	4054564	MD(0x10)	1993-07-06 15:11:46	
+588	cp17	string	10	4054584	MD(0x10)	1993-07-06 15:11:46	
+589	cp18	string	9	4054606	MD(0x10)	1993-07-06 15:11:46	
+590	cp19	string	11	4054627	MD(0x10)	1993-07-06 15:11:46	
+591	cp20	string	10	4054650	MD(0x10)	1993-07-06 15:11:46	
+592	cp21	string	13	4054672	MD(0x10)	1993-07-06 15:11:46	
+593	cp22	string	13	4054697	MD(0x10)	1993-07-06 15:11:46	
+594	cp23	string	9	4054722	MD(0x10)	1993-07-06 15:11:46	
+595	cp24	string	11	4054743	MD(0x10)	1993-07-06 15:11:46	
+596	cpwildcard	string	8	4054766	MD(0x10)	1993-07-06 15:11:46	
+597	cp prompt	string	112	4054786	MD(0x10)	1993-07-06 15:11:46	
+598	 :	string	5	4054910	MD(0x10)	1993-07-06 15:11:46	
+599	intro	string	15	4054927	MD(0x10)	1993-07-06 15:11:46	
+600	load game	string	21	4054954	MD(0x10)	1993-07-06 15:11:46	
+601	new party	string	21	4054987	MD(0x10)	1993-07-06 15:11:46	
+602	xfer party	string	32	4055020	MD(0x10)	1993-07-06 15:11:46	
+603	exit	string	20	4055064	MD(0x10)	1993-07-06 15:11:46	
+604	Rest	string	7	4055096	MD(0x10)	1993-07-06 15:11:46	
+605	Pray	string	18	4055115	MD(0x10)	1993-07-06 15:11:46	
+606	Study	string	18	4055145	MD(0x10)	1993-07-06 15:11:46	
+607	Scribe	string	16	4055175	MD(0x10)	1993-07-06 15:11:46	
+608	Dump	string	17	4055203	MD(0x10)	1993-07-06 15:11:46	
+609	Break Camp	string	13	4055232	MD(0x10)	1993-07-06 15:11:46	
+610	Save	string	12	4055257	MD(0x10)	1993-07-06 15:11:46	
+611	Restore	string	15	4055281	MD(0x10)	1993-07-06 15:11:46	
+612	Sounds On	string	17	4055308	MD(0x10)	1993-07-06 15:11:46	
+613	Sounds Off	string	18	4055337	MD(0x10)	1993-07-06 15:11:46	
+614	Bars On	string	18	4055367	MD(0x10)	1993-07-06 15:11:46	
+615	Bars Off	string	15	4055397	MD(0x10)	1993-07-06 15:11:46	
+616	Quit	string	12	4055424	MD(0x10)	1993-07-06 15:11:46	
+617	Cancel	string	9	4055448	MD(0x10)	1993-07-06 15:11:46	
+618	Yes	string	6	4055469	MD(0x10)	1993-07-06 15:11:46	
+619	No	string	5	4055487	MD(0x10)	1993-07-06 15:11:46	
+620	OK  	string	7	4055504	MD(0x10)	1993-07-06 15:11:46	
+621	More  	string	9	4055523	MD(0x10)	1993-07-06 15:11:46	
+622	exit?	string	42	4055544	MD(0x10)	1993-07-06 15:11:46	
+623	rest while starving?	string	80	4055598	MD(0x10)	1993-07-06 15:11:46	
+624	rest while poisoned?	string	90	4055690	MD(0x10)	1993-07-06 15:11:46	
+625	heal party?	string	38	4055792	MD(0x10)	1993-07-06 15:11:46	
+626	keep resting?	string	51	4055842	MD(0x10)	1993-07-06 15:11:46	
+627	would drown	string	26	4055905	MD(0x10)	1993-07-06 15:11:46	
+628	monsters near 1	string	65	4055943	MD(0x10)	1993-07-06 15:11:46	
+629	monsters near 2	string	45	4056020	MD(0x10)	1993-07-06 15:11:46	
+630	rest time	string	19	4056077	MD(0x10)	1993-07-06 15:11:46	
+631	gained spell	string	18	4056108	MD(0x10)	1993-07-06 15:11:46	
+632	learned spell	string	19	4056138	MD(0x10)	1993-07-06 15:11:46	
+633	healed	string	18	4056169	MD(0x10)	1993-07-06 15:11:46	
+634	casts	string	20	4056199	MD(0x10)	1993-07-06 15:11:46	
+635	rested	string	36	4056231	MD(0x10)	1993-07-06 15:11:46	
+636	going down	string	20	4056279	MD(0x10)	1993-07-06 15:11:46	
+637	going up	string	18	4056311	MD(0x10)	1993-07-06 15:11:46	
+638	entering	string	18	4056341	MD(0x10)	1993-07-06 15:11:46	
+639	leaving	string	17	4056371	MD(0x10)	1993-07-06 15:11:46	
+640	 taken.	string	10	4057044	MD(0x10)	1993-07-06 15:11:46	
+641	 dropped.	string	12	4057066	MD(0x10)	1993-07-06 15:11:46	
+642	 placed in quiver.	string	21	4057090	MD(0x10)	1993-07-06 15:11:46	
+643	 removed from quiver.	string	24	4057123	MD(0x10)	1993-07-06 15:11:46	
+644	HP	string	5	4057159	MD(0x10)	1993-07-06 15:11:46	
+645	FOOD	string	7	4057176	MD(0x10)	1993-07-06 15:11:46	
+646	val / max	string	11	4057195	MD(0x10)	1993-07-06 15:11:46	
+647	MISS	string	7	4057218	MD(0x10)	1993-07-06 15:11:46	
+648	CAN'T	string	8	4057237	MD(0x10)	1993-07-06 15:11:46	
+649	REACH	string	8	4057257	MD(0x10)	1993-07-06 15:11:46	
+650	HACK	string	7	4057277	MD(0x10)	1993-07-06 15:11:46	
+651	FIRED	string	7	4057296	MD(0x10)	1993-07-06 15:11:46	
+652	BASH	string	7	4057315	MD(0x10)	1993-07-06 15:11:46	
+653	NO	string	5	4057334	MD(0x10)	1993-07-06 15:11:46	
+654	AMMO	string	7	4057351	MD(0x10)	1993-07-06 15:11:46	
+655	saving	string	12	4057370	MD(0x10)	1993-07-06 15:11:46	
+656	restoring	string	15	4057394	MD(0x10)	1993-07-06 15:11:46	
+657	ellipsis	string	11	4057421	MD(0x10)	1993-07-06 15:11:46	
+658	done.	string	8	4057444	MD(0x10)	1993-07-06 15:11:46	
+659	save failed	string	29	4057464	MD(0x10)	1993-07-06 15:11:46	
+660	bad restore choice	string	55	4057505	MD(0x10)	1993-07-06 15:11:46	
+661	restore failed	string	57	4057572	MD(0x10)	1993-07-06 15:11:46	
+662	spell header	string	12	4057641	MD(0x10)	1993-07-06 15:11:48	
+663	spell header 2	string	21	4057665	MD(0x10)	1993-07-06 15:11:48	
+664	spell request line	string	18	4057698	MD(0x10)	1993-07-06 15:11:48	
+665	next spell lvl	string	13	4057728	MD(0x10)	1993-07-06 15:11:48	
+666	prev spell lvl	string	17	4057753	MD(0x10)	1993-07-06 15:11:48	
+667	spell request done	string	7	4057782	MD(0x10)	1993-07-06 15:11:48	
+668	who will memorize	string	77	4057801	MD(0x10)	1993-07-06 15:11:48	
+669	who will pray	string	82	4057890	MD(0x10)	1993-07-06 15:11:48	
+670	who will leave	string	81	4057984	MD(0x10)	1993-07-06 15:11:48	
+671	who will scribe	string	79	4058077	MD(0x10)	1993-07-06 15:11:48	
+672	who is target	string	51	4058168	MD(0x10)	1993-07-06 15:11:48	
+673	sel cancelled	string	23	4058231	MD(0x10)	1993-07-06 15:11:48	
+674	4 must be present	string	54	4058266	MD(0x10)	1993-07-06 15:11:48	
+675	mages starving	string	71	4058332	MD(0x10)	1993-07-06 15:11:48	
+676	clerics starving	string	64	4058415	MD(0x10)	1993-07-06 15:11:48	
+677	none can memorize	string	56	4058491	MD(0x10)	1993-07-06 15:11:48	
+678	none can pray	string	57	4058559	MD(0x10)	1993-07-06 15:11:48	
+679	none can scribe	string	55	4058628	MD(0x10)	1993-07-06 15:11:48	
+680	need spellbook	string	30	4058695	MD(0x10)	1993-07-06 15:11:48	
+681	not holding scroll	string	118	4058737	MD(0x10)	1993-07-06 15:11:48	
+682	not mage scroll	string	37	4058867	MD(0x10)	1993-07-06 15:11:48	
+683	already known	string	48	4058916	MD(0x10)	1993-07-06 15:11:48	
+684	spell scribed	string	55	4058976	MD(0x10)	1993-07-06 15:11:48	
+685	redundant party spell	string	61	4059043	MD(0x10)	1993-07-06 15:11:48	
+686	redundant spell	string	51	4059116	MD(0x10)	1993-07-06 15:11:48	
+687	spell expires	string	29	4059179	MD(0x10)	1993-07-06 15:11:48	
+688	party's spell expires	string	39	4059220	MD(0x10)	1993-07-06 15:11:48	
+689	must be in front	string	37	4059271	MD(0x10)	1993-07-06 15:11:48	
+690	no target	string	51	4059320	MD(0x10)	1993-07-06 15:11:48	
+691	spell misses	string	23	4059383	MD(0x10)	1993-07-06 15:11:48	
+692	spell hits	string	23	4059418	MD(0x10)	1993-07-06 15:11:48	
+693	spell grazes	string	23	4059453	MD(0x10)	1993-07-06 15:11:48	
+694	weapon destroyed	string	16	4059488	MD(0x10)	1993-07-06 15:11:48	
+695	spell fails	string	20	4059516	MD(0x10)	1993-07-06 15:11:48	
+696	need free hand	string	47	4059548	MD(0x10)	1993-07-06 15:11:48	
+697	is held	string	12	4059607	MD(0x10)	1993-07-06 15:11:48	
+698	is weakened	string	17	4059631	MD(0x10)	1993-07-06 15:11:48	
+699	unparalyzed	string	27	4059660	MD(0x10)	1993-07-06 15:11:48	
+700	petrified	string	23	4059699	MD(0x10)	1993-07-06 15:11:48	
+701	poisoned	string	16	4059734	MD(0x10)	1993-07-06 15:11:48	
+702	unpetrified	string	27	4059762	MD(0x10)	1993-07-06 15:11:48	
+703	unpoisoned	string	42	4059801	MD(0x10)	1993-07-06 15:11:48	
+704	feels poison	string	34	4059855	MD(0x10)	1993-07-06 15:11:48	
+705	new level	string	46	4059901	MD(0x10)	1993-07-06 15:11:48	
+706	loses level	string	34	4059959	MD(0x10)	1993-07-06 15:11:48	
+707	loses level and spells	string	49	4060005	MD(0x10)	1993-07-06 15:11:48	
+708	spell has no effect	string	28	4060066	MD(0x10)	1993-07-06 15:11:48	
+709	monster shattered	string	32	4060106	MD(0x10)	1993-07-06 15:11:48	
+710	can't wear	string	35	4060150	MD(0x10)	1993-07-06 15:11:48	
+711	can't drop cursed	string	43	4060197	MD(0x10)	1993-07-06 15:11:48	
+712	can't carry there	string	27	4060252	MD(0x10)	1993-07-06 15:11:48	
+713	not food	string	69	4060291	MD(0x10)	1993-07-06 15:11:48	
+714	spoiled food	string	86	4060372	MD(0x10)	1993-07-06 15:11:48	
+715	not hungry	string	31	4060470	MD(0x10)	1993-07-06 15:11:48	
+716	Swapping...	string	16	4060513	MD(0x10)	1993-07-06 15:11:48	
+717	CHARACTER INFO	string	17	4060541	MD(0x10)	1993-07-06 15:11:48	
+718	HUMAN MALE	string	13	4060570	MD(0x10)	1993-07-06 15:11:48	
+719	HUMAN FEMALE	string	15	4060595	MD(0x10)	1993-07-06 15:11:48	
+720	ELF MALE	string	11	4060622	MD(0x10)	1993-07-06 15:11:48	
+721	ELF FEMALE	string	13	4060645	MD(0x10)	1993-07-06 15:11:48	
+722	HALF-ELF MALE	string	16	4060670	MD(0x10)	1993-07-06 15:11:48	
+723	HALF-ELF FEMALE	string	18	4060698	MD(0x10)	1993-07-06 15:11:48	
+724	DWARF MALE	string	13	4060728	MD(0x10)	1993-07-06 15:11:48	
+725	DWARF FEMALE	string	15	4060753	MD(0x10)	1993-07-06 15:11:48	
+726	GNOME MALE	string	13	4060780	MD(0x10)	1993-07-06 15:11:48	
+727	GNOME FEMALE	string	15	4060805	MD(0x10)	1993-07-06 15:11:48	
+728	HALFLING MALE	string	16	4060832	MD(0x10)	1993-07-06 15:11:48	
+729	HALFLING FEMALE	string	18	4060860	MD(0x10)	1993-07-06 15:11:48	
+730	SPRITE MALE	string	14	4060890	MD(0x10)	1993-07-06 15:11:48	
+731	SPRITE FEMALE	string	16	4060916	MD(0x10)	1993-07-06 15:11:48	
+732	SAURIAL MALE	string	15	4060944	MD(0x10)	1993-07-06 15:11:48	
+733	SAURIAL FEMALE	string	17	4060971	MD(0x10)	1993-07-06 15:11:48	
+734	FIGHTER	string	10	4061000	MD(0x10)	1993-07-06 15:11:48	
+735	RANGER	string	9	4061022	MD(0x10)	1993-07-06 15:11:48	
+736	PALADIN	string	10	4061043	MD(0x10)	1993-07-06 15:11:48	
+737	MAGE	string	7	4061065	MD(0x10)	1993-07-06 15:11:48	
+738	CLERIC	string	9	4061084	MD(0x10)	1993-07-06 15:11:48	
+739	THIEF	string	8	4061105	MD(0x10)	1993-07-06 15:11:48	
+740	FIGHTER/CLERIC	string	17	4061125	MD(0x10)	1993-07-06 15:11:48	
+741	FIGHTER/THIEF	string	16	4061154	MD(0x10)	1993-07-06 15:11:48	
+742	FIGHTER/MAGE	string	15	4061182	MD(0x10)	1993-07-06 15:11:48	
+743	FIGHTER/MAGE/THIEF	string	21	4061209	MD(0x10)	1993-07-06 15:11:48	
+744	THIEF/MAGE	string	13	4061242	MD(0x10)	1993-07-06 15:11:48	
+745	CLERIC/THIEF	string	15	4061267	MD(0x10)	1993-07-06 15:11:48	
+746	FIGHTER/CLERIC/MAGE	string	22	4061294	MD(0x10)	1993-07-06 15:11:48	
+747	RANGER/CLERIC	string	16	4061328	MD(0x10)	1993-07-06 15:11:48	
+748	CLERIC/MAGE	string	14	4061356	MD(0x10)	1993-07-06 15:11:48	
+749	LAWFUL GOOD	string	14	4061382	MD(0x10)	1993-07-06 15:11:48	
+750	NEUTRAL GOOD	string	15	4061408	MD(0x10)	1993-07-06 15:11:48	
+751	CHAOTIC GOOD	string	15	4061435	MD(0x10)	1993-07-06 15:11:48	
+752	LAWFUL NEUTRAL	string	17	4061462	MD(0x10)	1993-07-06 15:11:48	
+753	TRUE NEUTRAL	string	15	4061491	MD(0x10)	1993-07-06 15:11:48	
+754	CHAOTIC NEUTRAL	string	18	4061518	MD(0x10)	1993-07-06 15:11:48	
+755	LAWFUL EVIL	string	14	4061548	MD(0x10)	1993-07-06 15:11:48	
+756	NEUTRAL EVIL	string	15	4061574	MD(0x10)	1993-07-06 15:11:48	
+757	CHAOTIC EVIL	string	15	4061601	MD(0x10)	1993-07-06 15:11:48	
+758	STRENGTH	string	11	4061628	MD(0x10)	1993-07-06 15:11:48	
+759	INTELLIGENCE	string	15	4061651	MD(0x10)	1993-07-06 15:11:48	
+760	WISDOM	string	9	4061678	MD(0x10)	1993-07-06 15:11:48	
+761	DEXTERITY	string	12	4061699	MD(0x10)	1993-07-06 15:11:48	
+762	CONSTITUTION	string	15	4061723	MD(0x10)	1993-07-06 15:11:48	
+763	CHARISMA	string	11	4061750	MD(0x10)	1993-07-06 15:11:48	
+764	ARMOR CLASS	string	14	4061773	MD(0x10)	1993-07-06 15:11:48	
+765	EXP	string	6	4061799	MD(0x10)	1993-07-06 15:11:48	
+766	LVL	string	6	4061817	MD(0x10)	1993-07-06 15:11:48	
+767	DEAD	string	7	4061835	MD(0x10)	1993-07-06 15:11:48	
+768	UNCONSCIOUS	string	14	4062498	MD(0x10)	1993-07-06 15:11:48	
+769	POISONED	string	11	4062524	MD(0x10)	1993-07-06 15:11:48	
+770	PETRIFIED	string	12	4062547	MD(0x10)	1993-07-06 15:11:48	
+771	PARALYZED	string	12	4062571	MD(0x10)	1993-07-06 15:11:48	
+772	cm Armor	string	8	4062595	MD(0x10)	1993-07-06 15:11:48	
+773	cm Burning Hands	string	16	4062615	MD(0x10)	1993-07-06 15:11:48	
+774	cm Detect Magic	string	15	4062643	MD(0x10)	1993-07-06 15:11:48	
+775	cm Magic Missile	string	16	4062670	MD(0x10)	1993-07-06 15:11:48	
+776	cm Shield	string	9	4062698	MD(0x10)	1993-07-06 15:11:48	
+777	cm Shocking Grasp	string	17	4062719	MD(0x10)	1993-07-06 15:11:48	
+778	cm Blur	string	7	4062748	MD(0x10)	1993-07-06 15:11:48	
+779	cm Detect Invisibility	string	22	4062767	MD(0x10)	1993-07-06 15:11:48	
+780	cm Improved Identify	string	20	4062801	MD(0x10)	1993-07-06 15:11:48	
+781	cm Invisibility	string	15	4062833	MD(0x10)	1993-07-06 15:11:48	
+782	cm Protection from Paralysis	string	28	4062860	MD(0x10)	1993-07-06 15:11:48	
+783	cm Melf's Acid Arrow	string	20	4062900	MD(0x10)	1993-07-06 15:11:48	
+784	cm Dispel Magic	string	15	4062932	MD(0x10)	1993-07-06 15:11:48	
+785	cm Fireball	string	11	4062959	MD(0x10)	1993-07-06 15:11:48	
+786	cm Haste	string	8	4062982	MD(0x10)	1993-07-06 15:11:48	
+787	cm Hold Person	string	14	4063002	MD(0x10)	1993-07-06 15:11:48	
+788	cm Hold Undead	string	14	4063028	MD(0x10)	1993-07-06 15:11:48	
+789	cm Invisibility 10' Radius	string	26	4063054	MD(0x10)	1993-07-06 15:11:48	
+790	cm Lightning Bolt	string	17	4063092	MD(0x10)	1993-07-06 15:11:48	
+791	cm Slow	string	7	4063121	MD(0x10)	1993-07-06 15:11:48	
+792	cm Vampiric Touch	string	17	4063140	MD(0x10)	1993-07-06 15:11:48	
+793	cm Water Breathing	string	18	4063169	MD(0x10)	1993-07-06 15:11:48	
+794	cm Fear	string	7	4063199	MD(0x10)	1993-07-06 15:11:48	
+795	cm Ice Storm	string	12	4063218	MD(0x10)	1993-07-06 15:11:48	
+796	cm Improved Invisibility	string	24	4063242	MD(0x10)	1993-07-06 15:11:48	
+797	cm Remove Curse	string	15	4063278	MD(0x10)	1993-07-06 15:11:48	
+798	cm Cone of Cold	string	15	4063305	MD(0x10)	1993-07-06 15:11:48	
+799	cm Hold Monster	string	15	4063332	MD(0x10)	1993-07-06 15:11:48	
+800	cm Wall of Force	string	16	4063359	MD(0x10)	1993-07-06 15:11:48	
+801	cm Death Spell	string	14	4063387	MD(0x10)	1993-07-06 15:11:48	
+802	cm Disintegrate	string	15	4063413	MD(0x10)	1993-07-06 15:11:48	
+803	cm Flesh to Stone	string	17	4063440	MD(0x10)	1993-07-06 15:11:48	
+804	cm Stone to Flesh	string	17	4063469	MD(0x10)	1993-07-06 15:11:48	
+805	cm True Seeing	string	14	4063498	MD(0x10)	1993-07-06 15:11:48	
+806	cm Acid Storm	string	13	4063524	MD(0x10)	1993-07-06 15:11:48	
+807	cm Finger of Death	string	18	4063549	MD(0x10)	1993-07-06 15:11:48	
+808	cm Mordenkainen's Sword	string	23	4063579	MD(0x10)	1993-07-06 15:11:48	
+809	cm Power Word, Stun	string	19	4063614	MD(0x10)	1993-07-06 15:11:48	
+810	cm Abi-Dalzim's Horrid Wilting	string	30	4063645	MD(0x10)	1993-07-06 15:11:48	
+811	cm Bigby's Clenched Fist	string	24	4063687	MD(0x10)	1993-07-06 15:11:48	
+812	cm Energy Drain	string	15	4063723	MD(0x10)	1993-07-06 15:11:48	
+813	cm Meteor Swarm	string	15	4063750	MD(0x10)	1993-07-06 15:11:48	
+814	cm Power Word, Kill	string	19	4063777	MD(0x10)	1993-07-06 15:11:48	
+815	cm Time Stop	string	12	4063808	MD(0x10)	1993-07-06 15:11:48	
+816	cc Bless	string	8	4063832	MD(0x10)	1993-07-06 15:11:48	
+817	cc Cause Light Wounds	string	21	4063852	MD(0x10)	1993-07-06 15:11:48	
+818	cc Cure Light Wounds	string	20	4063885	MD(0x10)	1993-07-06 15:11:48	
+819	cc Detect Magic	string	15	4063917	MD(0x10)	1993-07-06 15:11:48	
+820	cc Protection from Evil	string	23	4063944	MD(0x10)	1993-07-06 15:11:48	
+821	cc Turn Undead	string	14	4063979	MD(0x10)	1993-07-06 15:11:48	
+822	cc Lay On Hands	string	15	4064005	MD(0x10)	1993-07-06 15:11:48	
+823	cc Aid	string	6	4064032	MD(0x10)	1993-07-06 15:11:48	
+824	cc Flame Blade	string	14	4064050	MD(0x10)	1993-07-06 15:11:48	
+825	cc Hold Person	string	14	4064076	MD(0x10)	1993-07-06 15:11:48	
+826	cc Resist Fire	string	14	4064102	MD(0x10)	1993-07-06 15:11:48	
+827	cc Resist Cold	string	14	4064128	MD(0x10)	1993-07-06 15:11:48	
+828	cc Spiritual Hammer	string	19	4064154	MD(0x10)	1993-07-06 15:11:48	
+829	cc Slow Poison	string	14	4064185	MD(0x10)	1993-07-06 15:11:48	
+830	cc Create Food & Water	string	22	4064211	MD(0x10)	1993-07-06 15:11:48	
+831	cc Dispel Magic	string	15	4064245	MD(0x10)	1993-07-06 15:11:48	
+832	cc Magical Vestment	string	19	4064272	MD(0x10)	1993-07-06 15:11:48	
+833	cc Negative Plane Protection	string	28	4064303	MD(0x10)	1993-07-06 15:11:48	
+834	cc Prayer	string	9	4064343	MD(0x10)	1993-07-06 15:11:48	
+835	cc Protection from Fire	string	23	4064364	MD(0x10)	1993-07-06 15:11:48	
+836	cc Remove Paralysis	string	19	4064399	MD(0x10)	1993-07-06 15:11:48	
+837	cc Water Breathing	string	18	4064430	MD(0x10)	1993-07-06 15:11:48	
+838	cc Blessed Warmth	string	17	4064460	MD(0x10)	1993-07-06 15:11:48	
+839	cc Cause Serious Wounds	string	23	4064489	MD(0x10)	1993-07-06 15:11:48	
+840	cc Cure Serious Wounds	string	22	4064524	MD(0x10)	1993-07-06 15:11:48	
+841	cc Free Action	string	14	4064558	MD(0x10)	1993-07-06 15:11:48	
+842	cc Neutralize Poison	string	20	4064584	MD(0x10)	1993-07-06 15:11:48	
+843	cc Poison	string	9	4064616	MD(0x10)	1993-07-06 15:11:48	
+844	cc Protection/Evil 10' Radius	string	27	4064637	MD(0x10)	1993-07-06 15:11:48	
+845	cc Protection from Lightning	string	28	4064676	MD(0x10)	1993-07-06 15:11:48	
+846	cc Cause Critical Wounds	string	24	4064716	MD(0x10)	1993-07-06 15:11:48	
+847	cc Cure Critical Wounds	string	23	4064752	MD(0x10)	1993-07-06 15:11:48	
+848	cc Flame Strike	string	15	4064787	MD(0x10)	1993-07-06 15:11:48	
+849	cc Raise Dead	string	13	4064814	MD(0x10)	1993-07-06 15:11:48	
+850	cc Slay Living	string	14	4064839	MD(0x10)	1993-07-06 15:11:48	
+851	cc True Seeing	string	14	4064865	MD(0x10)	1993-07-06 15:11:48	
+852	cc Harm	string	7	4064891	MD(0x10)	1993-07-06 15:11:48	
+853	cc Heal	string	7	4064910	MD(0x10)	1993-07-06 15:11:48	
+854	cc Heroes' Feast	string	16	4064929	MD(0x10)	1993-07-06 15:11:48	
+855	cc Sol's Searing Orb	string	20	4064957	MD(0x10)	1993-07-06 15:11:48	
+856	cc Fire Storm	string	13	4064989	MD(0x10)	1993-07-06 15:11:48	
+857	cc Resurrection	string	15	4065014	MD(0x10)	1993-07-06 15:11:48	
+858	cc Extra Healing	string	16	4065041	MD(0x10)	1993-07-06 15:11:48	
+859	cc Giant Strength	string	17	4065069	MD(0x10)	1993-07-06 15:11:48	
+860	arms name	string	15	4065098	MD(0x10)	1993-07-06 15:11:48	
+861	path blocked	string	26	4065125	MD(0x10)	1993-07-06 15:11:48	
+862	can't drop	string	34	4065163	MD(0x10)	1993-07-06 15:11:48	
+863	maze blocked	string	56	4065209	MD(0x10)	1993-07-06 15:11:48	
+864	needs key	string	45	4065277	MD(0x10)	1993-07-06 15:11:48	
+865	wrong key	string	35	4065334	MD(0x10)	1993-07-06 15:11:48	
+866	unlocked	string	21	4065381	MD(0x10)	1993-07-06 15:11:48	
+867	pick fail	string	30	4065414	MD(0x10)	1993-07-06 15:11:48	
+868	knock fail	string	42	4065456	MD(0x10)	1993-07-06 15:11:48	
+869	unlock OK	string	25	4065510	MD(0x10)	1993-07-06 15:11:48	
+870	lever stuck	string	34	4065547	MD(0x10)	1993-07-06 15:11:48	
+871	button stuck	string	35	4065593	MD(0x10)	1993-07-06 15:11:48	
+872	busted 1	string	26	4065640	MD(0x10)	1993-07-06 15:11:48	
+873	busted 2	string	32	4065678	MD(0x10)	1993-07-06 15:11:48	
+874	busted 3	string	33	4065722	MD(0x10)	1993-07-06 15:11:48	
+875	can't fix	string	37	4065767	MD(0x10)	1993-07-06 15:11:48	
+876	lever freed	string	52	4065816	MD(0x10)	1993-07-06 15:11:48	
+877	button freed	string	37	4065880	MD(0x10)	1993-07-06 15:11:48	
+878	need thief	string	62	4065929	MD(0x10)	1993-07-06 15:11:48	
+879	proj desc 1	string	71	4066003	MD(0x10)	1993-07-06 15:11:48	
+880	proj desc 2	string	39	4066086	MD(0x10)	1993-07-06 15:11:48	
+881	Hands	string	13	4066137	MD(0x10)	1993-07-06 15:11:48	
+882	Holy symbol	string	14	4066162	MD(0x10)	1993-07-06 15:11:48	
+883	Spellbook	string	12	4066188	MD(0x10)	1993-07-06 15:11:48	
+884	Torch	string	20	4066212	MD(0x10)	1993-07-06 15:11:48	
+885	Holy key	string	11	4066244	MD(0x10)	1993-07-06 15:11:48	
+886	Crystal key	string	14	4066267	MD(0x10)	1993-07-06 15:11:48	
+887	Axe	string	6	4066293	MD(0x10)	1993-07-06 15:11:48	
+888	Club	string	7	4066311	MD(0x10)	1993-07-06 15:11:48	
+889	Dagger	string	9	4066330	MD(0x10)	1993-07-06 15:11:48	
+890	Spear	string	8	4066351	MD(0x10)	1993-07-06 15:11:48	
+891	Searing orb	string	14	4066371	MD(0x10)	1993-07-06 15:11:48	
+892	Trident	string	10	4066397	MD(0x10)	1993-07-06 15:11:48	
+893	Revko	string	8	4066419	MD(0x10)	1993-07-06 15:11:48	
+894	Short sword	string	14	4066439	MD(0x10)	1993-07-06 15:11:48	
+895	Long sword	string	13	4066465	MD(0x10)	1993-07-06 15:11:48	
+896	Spiritual hammer	string	19	4067134	MD(0x10)	1993-07-06 15:11:48	
+897	Hammer	string	9	4067165	MD(0x10)	1993-07-06 15:11:48	
+898	Bow	string	6	4067186	MD(0x10)	1993-07-06 15:11:48	
+899	Chain mail	string	13	4067204	MD(0x10)	1993-07-06 15:11:48	
+900	Scale mail	string	13	4067229	MD(0x10)	1993-07-06 15:11:48	
+901	Arrow	string	8	4067254	MD(0x10)	1993-07-06 15:11:48	
+902	Mace	string	7	4067274	MD(0x10)	1993-07-06 15:11:48	
+903	Spell	string	8	4067293	MD(0x10)	1993-07-06 15:11:48	
+904	Plate mail	string	13	4067313	MD(0x10)	1993-07-06 15:11:48	
+905	Splint mail	string	14	4067338	MD(0x10)	1993-07-06 15:11:48	
+906	Two-handed sword	string	19	4067364	MD(0x10)	1993-07-06 15:11:48	
+907	Necklace	string	19	4067395	MD(0x10)	1993-07-06 15:11:48	
+908	Necklace/adornment	string	24	4067426	MD(0x10)	1993-07-06 15:11:48	
+909	Apple	string	8	4067462	MD(0x10)	1993-07-06 15:11:48	
+910	Bones	string	8	4067482	MD(0x10)	1993-07-06 15:11:48	
+911	Blessed holy symbol	string	22	4067502	MD(0x10)	1993-07-06 15:11:48	
+912	Black hammer	string	15	4067536	MD(0x10)	1993-07-06 15:11:48	
+913	Shield	string	9	4067563	MD(0x10)	1993-07-06 15:11:48	
+914	Iron rations	string	15	4067584	MD(0x10)	1993-07-06 15:11:48	
+915	Helm/underwater	string	31	4067611	MD(0x10)	1993-07-06 15:11:48	
+916	Gauntlets/hill giant	string	35	4067654	MD(0x10)	1993-07-06 15:11:48	
+917	Gauntlets/fire giant	string	35	4067701	MD(0x10)	1993-07-06 15:11:48	
+918	Leather armor	string	16	4067748	MD(0x10)	1993-07-06 15:11:48	
+919	Ring/fire resistance	string	26	4067776	MD(0x10)	1993-07-06 15:11:48	
+920	Ring/feather falling	string	26	4067814	MD(0x10)	1993-07-06 15:11:48	
+921	Ring/sustenance	string	21	4067852	MD(0x10)	1993-07-06 15:11:48	
+922	Ring/adornment	string	20	4067885	MD(0x10)	1993-07-06 15:11:48	
+923	Ring/protection	string	21	4067917	MD(0x10)	1993-07-06 15:11:48	
+924	Ring/wizardry	string	19	4067950	MD(0x10)	1993-07-06 15:11:48	
+925	Ring/Trobriand	string	20	4067981	MD(0x10)	1993-07-06 15:11:48	
+926	Cloak/protection	string	22	4068013	MD(0x10)	1993-07-06 15:11:48	
+927	Thieves' tools	string	17	4068047	MD(0x10)	1993-07-06 15:11:48	
+928	Rod fragment	string	15	4068076	MD(0x10)	1993-07-06 15:11:48	
+929	Orb fragment	string	10	4068103	MD(0x10)	1993-07-06 15:11:48	
+930	Rod of Restoration	string	21	4068125	MD(0x10)	1993-07-06 15:11:48	
+931	Hag's eye	string	12	4068158	MD(0x10)	1993-07-06 15:11:48	
+932	Flar's nameplate	string	28	4068182	MD(0x10)	1993-07-06 15:11:48	
+933	Flar's talisman	string	26	4068222	MD(0x10)	1993-07-06 15:11:48	
+934	Rations	string	10	4068260	MD(0x10)	1993-07-06 15:11:48	
+935	Potion/giant strength	string	27	4068282	MD(0x10)	1993-07-06 15:11:48	
+936	Potion/healing	string	20	4068321	MD(0x10)	1993-07-06 15:11:48	
+937	Potion/extra healing	string	26	4068353	MD(0x10)	1993-07-06 15:11:48	
+938	Potion/vitality	string	21	4068391	MD(0x10)	1993-07-06 15:11:48	
+939	Potion/speed	string	18	4068424	MD(0x10)	1993-07-06 15:11:48	
+940	Potion/invisibility	string	25	4068454	MD(0x10)	1993-07-06 15:11:48	
+941	Potion/cure poison	string	32	4068491	MD(0x10)	1993-07-06 15:11:48	
+942	Potion/poison	string	19	4068535	MD(0x10)	1993-07-06 15:11:48	
+943	Wand	string	15	4068566	MD(0x10)	1993-07-06 15:11:48	
+944	Cleric scroll	string	21	4068593	MD(0x10)	1993-07-06 15:11:48	
+945	Mage scroll	string	19	4068626	MD(0x10)	1993-07-06 15:11:48	
+946	Frostbite	string	12	4068657	MD(0x10)	1993-07-06 15:11:48	
+947	Maggot	string	9	4068681	MD(0x10)	1993-07-06 15:11:48	
+948	Ginsu	string	8	4068702	MD(0x10)	1993-07-06 15:11:48	
+949	Magic dust	string	13	4068722	MD(0x10)	1993-07-06 15:11:48	
+950	Iron key	string	11	4068747	MD(0x10)	1993-07-06 15:11:48	
+951	Hammer of Throwing	string	21	4068770	MD(0x10)	1993-07-06 15:11:48	
+952	Banded mail	string	14	4068803	MD(0x10)	1993-07-06 15:11:48	
+953	Sphere of Fire	string	17	4068829	MD(0x10)	1993-07-06 15:11:48	
+954	Ornate shield	string	16	4068858	MD(0x10)	1993-07-06 15:11:48	
+955	Bag of incense	string	17	4068886	MD(0x10)	1993-07-06 15:11:48	
+956	Severious	string	12	4068915	MD(0x10)	1993-07-06 15:11:48	
+957	Elven arrow	string	14	4068939	MD(0x10)	1993-07-06 15:11:48	
+958	Helm	string	7	4068965	MD(0x10)	1993-07-06 15:11:48	
+959	Gauntlets/Ogre Strength	string	29	4068984	MD(0x10)	1993-07-06 15:11:48	
+960	Robe	string	7	4069025	MD(0x10)	1993-07-06 15:11:48	
+961	Coin	string	7	4069044	MD(0x10)	1993-07-06 15:11:48	
+962	Dart	string	7	4069063	MD(0x10)	1993-07-06 15:11:48	
+963	Morning's Light	string	18	4069082	MD(0x10)	1993-07-06 15:11:48	
+964	Ember of Hope	string	16	4069112	MD(0x10)	1993-07-06 15:11:48	
+965	Leather boots	string	16	4069140	MD(0x10)	1993-07-06 15:11:48	
+966	Zymoks	string	9	4069168	MD(0x10)	1993-07-06 15:11:48	
+967	Blessed arrow	string	16	4069189	MD(0x10)	1993-07-06 15:11:48	
+968	Rock	string	7	4069217	MD(0x10)	1993-07-06 15:11:48	
+969	Polearm	string	10	4069236	MD(0x10)	1993-07-06 15:11:48	
+970	Dragonskin armor	string	19	4069258	MD(0x10)	1993-07-06 15:11:48	
+971	Slasher	string	10	4069289	MD(0x10)	1993-07-06 15:11:48	
+972	Elven shield	string	15	4069311	MD(0x10)	1993-07-06 15:11:48	
+973	Medallion	string	12	4069338	MD(0x10)	1993-07-06 15:11:48	
+974	Magic staff	string	14	4069362	MD(0x10)	1993-07-06 15:11:48	
+975	Staff of Life	string	16	4069388	MD(0x10)	1993-07-06 15:11:48	
+976	Statue arm	string	13	4069416	MD(0x10)	1993-07-06 15:11:48	
+977	Shadow's Bane	string	13	4069441	MD(0x10)	1993-07-06 15:11:48	
+978	Nytzor	string	9	4069466	MD(0x10)	1993-07-06 15:11:48	
+979	Elven long sword	string	19	4069487	MD(0x10)	1993-07-06 15:11:48	
+980	Composite bow	string	16	4069518	MD(0x10)	1993-07-06 15:11:48	
+981	Fountain spout	string	17	4069546	MD(0x10)	1993-07-06 15:11:48	
+982	Elven chain mail	string	19	4069575	MD(0x10)	1993-07-06 15:11:48	
+983	Spirit sphere	string	16	4069606	MD(0x10)	1993-07-06 15:11:48	
+984	Elven bow	string	12	4069634	MD(0x10)	1993-07-06 15:11:48	
+985	Sun Mask name	string	11	4069658	MD(0x10)	1993-07-06 15:11:48	
+986	Amulet of Death	string	18	4069681	MD(0x10)	1993-07-06 15:11:48	
+987	Drow boots	string	13	4069711	MD(0x10)	1993-07-06 15:11:48	
+988	Plate mail/Great Beauty	string	29	4069736	MD(0x10)	1993-07-06 15:11:48	
+989	Amulet	string	17	4069777	MD(0x10)	1993-07-06 15:11:48	
+990	Flail	string	8	4069806	MD(0x10)	1993-07-06 15:11:48	
+991	Key of Faith	string	15	4069826	MD(0x10)	1993-07-06 15:11:48	
+992	Jhona's cloak	string	30	4069853	MD(0x10)	1993-07-06 15:11:48	
+993	Cloak	string	8	4069895	MD(0x10)	1993-07-06 15:11:48	
+994	Green crystal hammer	string	23	4069915	MD(0x10)	1993-07-06 15:11:48	
+995	Black holy symbol	string	20	4069950	MD(0x10)	1993-07-06 15:11:48	
+996	Fire key	string	11	4069982	MD(0x10)	1993-07-06 15:11:48	
+997	Gold key	string	11	4070005	MD(0x10)	1993-07-06 15:11:48	
+998	Nightstalker	string	15	4070028	MD(0x10)	1993-07-06 15:11:48	
+999	Dwarven shield	string	17	4070055	MD(0x10)	1993-07-06 15:11:48	
+1000	Rusty dagger	string	15	4070084	MD(0x10)	1993-07-06 15:11:48	
+1001	Sceptre of Kingly Might	string	26	4070111	MD(0x10)	1993-07-06 15:11:48	
+1002	Halberd	string	10	4070149	MD(0x10)	1993-07-06 15:11:48	
+1003	Mantis idol	string	14	4070171	MD(0x10)	1993-07-06 15:11:48	
+1004	Staff	string	8	4070197	MD(0x10)	1993-07-06 15:11:48	
+1005	Drow shield	string	14	4070217	MD(0x10)	1993-07-06 15:11:48	
+1006	Golden cup	string	13	4070243	MD(0x10)	1993-07-06 15:11:48	
+1007	Cup of Good Cheer	string	20	4070268	MD(0x10)	1993-07-06 15:11:48	
+1008	Black shield	string	15	4070300	MD(0x10)	1993-07-06 15:11:48	
+1009	Frost key	string	12	4070327	MD(0x10)	1993-07-06 15:11:48	
+1010	Chrome shield	string	16	4070351	MD(0x10)	1993-07-06 15:11:48	
+1011	Long bow	string	11	4070379	MD(0x10)	1993-07-06 15:11:48	
+1012	Bracers/protection	string	24	4070402	MD(0x10)	1993-07-06 15:11:48	
+1013	Soulhunter	string	13	4070438	MD(0x10)	1993-07-06 15:11:48	
+1014	Diamond	string	10	4070463	MD(0x10)	1993-07-06 15:11:48	
+1015	Crystal hammer	string	17	4070485	MD(0x10)	1993-07-06 15:11:48	
+1016	Amulet of Life	string	17	4070514	MD(0x10)	1993-07-06 15:11:48	
+1017	Sling	string	8	4070543	MD(0x10)	1993-07-06 15:11:48	
+1018	Drow Cleaver	string	15	4070563	MD(0x10)	1993-07-06 15:11:48	
+1019	Crimson key	string	14	4070590	MD(0x10)	1993-07-06 15:11:48	
+1020	Book of Trobriand	string	20	4070616	MD(0x10)	1993-07-06 15:11:48	
+1021	Chrome key	string	13	4070648	MD(0x10)	1993-07-06 15:11:48	
+1022	Gauntlets/Giant Strgth	string	30	4070673	MD(0x10)	1993-07-06 15:11:48	
+1023	Ring of Trobriand	string	20	4070715	MD(0x10)	1993-07-06 15:11:48	
+1024	Story scroll	string	9	4071391	MD(0x10)	1993-07-06 15:11:48	
+1025	Purple gem	string	13	4071412	MD(0x10)	1993-07-06 15:11:48	
+1026	Green gem	string	12	4071437	MD(0x10)	1993-07-06 15:11:48	
+1027	Copper key	string	13	4071461	MD(0x10)	1993-07-06 15:11:48	
+1028	Silver key	string	13	4071486	MD(0x10)	1993-07-06 15:11:48	
+1029	Blue gem	string	11	4071511	MD(0x10)	1993-07-06 15:11:48	
+1030	Yellow gem	string	13	4071534	MD(0x10)	1993-07-06 15:11:48	
+1031	Brass key	string	12	4071559	MD(0x10)	1993-07-06 15:11:48	
+1032	Dart of Hornet's Nest	string	24	4071583	MD(0x10)	1993-07-06 15:11:48	
+1033	Stone key	string	12	4071619	MD(0x10)	1993-07-06 15:11:48	
+1034	Red gem	string	10	4071643	MD(0x10)	1993-07-06 15:11:48	
+1035	Book of Seasons	string	31	4071665	MD(0x10)	1993-07-06 15:11:48	
+1036	Scrying glass	string	16	4071708	MD(0x10)	1993-07-06 15:11:48	
+1037	Ocnor	string	8	4071736	MD(0x10)	1993-07-06 15:11:48	
+1038	Ronco	string	8	4071756	MD(0x10)	1993-07-06 15:11:48	
+1039	Mourning Star	string	16	4071776	MD(0x10)	1993-07-06 15:11:48	
+1040	Grappling hook	string	17	4071804	MD(0x10)	1993-07-06 15:11:48	
+1041	Generic cleric scroll	string	24	4071833	MD(0x10)	1993-07-06 15:11:48	
+1042	Generic mage scroll	string	22	4071869	MD(0x10)	1993-07-06 15:11:48	
+1043	Terminator	string	13	4071903	MD(0x10)	1993-07-06 15:11:48	
+1044	goto x	string	10	4071928	MD(0x10)	1993-07-06 15:11:48	
+1045	goto y	string	10	4071950	MD(0x10)	1993-07-06 15:11:48	
+1046	goto l	string	10	4071972	MD(0x10)	1993-07-06 15:11:48	
+1047	too high	string	31	4071994	MD(0x10)	1993-07-06 15:11:48	
+1048	too low	string	27	4072037	MD(0x10)	1993-07-06 15:11:48	
+1049	bad use	string	38	4072076	MD(0x10)	1993-07-06 15:11:48	
+1050	wear use	string	47	4072126	MD(0x10)	1993-07-06 15:11:48	
+1051	torch used	string	42	4072185	MD(0x10)	1993-07-06 15:11:48	
+1052	talisman used	string	87	4072239	MD(0x10)	1993-07-06 15:11:48	
+1053	rod used OK	string	25	4072338	MD(0x10)	1993-07-06 15:11:48	
+1054	rod used	string	66	4072375	MD(0x10)	1993-07-06 15:11:48	
+1055	niche empty	string	23	4072453	MD(0x10)	1993-07-06 15:11:48	
+1056	item too big	string	27	4072488	MD(0x10)	1993-07-06 15:11:48	
+1057	can't reach button	string	31	4072527	MD(0x10)	1993-07-06 15:11:48	
+1058	grate descent	string	114	4072570	MD(0x10)	1993-07-06 15:11:48	
+1059	grate ascent	string	86	4072696	MD(0x10)	1993-07-06 15:11:48	
+1060	can't force door	string	51	4072794	MD(0x10)	1993-07-06 15:11:48	
+1061	party is toast	string	67	4072857	MD(0x10)	1993-07-06 15:11:48	
+1062	transfer file not found	string	329	4072936	MD(0x10)	1993-07-06 15:11:48	
+1063	about to transfer	string	230	4073277	MD(0x10)	1993-07-06 15:11:48	
+1064	Yes,xfer	string	26	4073519	MD(0x10)	1993-07-06 15:11:48	
+1065	No,menu	string	30	4073557	MD(0x10)	1993-07-06 15:11:48	
+1066	o1	string	517	4073599	MD(0x10)	1993-07-06 15:11:48	
+1067	o2	string	508	4074128	MD(0x10)	1993-07-06 15:11:48	
+1068	o3	string	295	4074648	MD(0x10)	1993-07-06 15:11:48	
+1069	o4	string	264	4074955	MD(0x10)	1993-07-06 15:11:48	
+1070	o5	string	268	4075231	MD(0x10)	1993-07-06 15:11:48	
+1071	o10	string	539	4075511	MD(0x10)	1993-07-06 15:11:48	
+1072	o11	string	404	4076062	MD(0x10)	1993-07-06 15:11:48	
+1073	o12	string	107	4076478	MD(0x10)	1993-07-06 15:11:48	
+1074	o13	string	82	4076597	MD(0x10)	1993-07-06 15:11:48	
+1075	o14	string	112	4076691	MD(0x10)	1993-07-06 15:11:48	
+1076	o20	string	121	4076815	MD(0x10)	1993-07-06 15:11:48	
+1077	o21	string	59	4076948	MD(0x10)	1993-07-06 15:11:48	
+1078	o17	string	57	4077019	MD(0x10)	1993-07-06 15:11:48	
+1079	o22	string	424	4077088	MD(0x10)	1993-07-06 15:11:48	
+1080	o23	string	245	4077524	MD(0x10)	1993-07-06 15:11:48	
+1081	o24	string	47	4077781	MD(0x10)	1993-07-06 15:11:48	
+1082	o25	string	69	4077840	MD(0x10)	1993-07-06 15:11:48	
+1083	o26	string	64	4077921	MD(0x10)	1993-07-06 15:11:48	
+1084	o27	string	51	4077997	MD(0x10)	1993-07-06 15:11:48	
+1085	o28	string	20	4078060	MD(0x10)	1993-07-06 15:11:48	
+1086	o30	string	403	4078092	MD(0x10)	1993-07-06 15:11:48	
+1087	o31	string	179	4078507	MD(0x10)	1993-07-06 15:11:48	
+1088	o32	string	50	4078698	MD(0x10)	1993-07-06 15:11:50	
+1089	o33	string	67	4078760	MD(0x10)	1993-07-06 15:11:50	
+1090	o34	string	29	4078839	MD(0x10)	1993-07-06 15:11:50	
+1091	o35	string	195	4078880	MD(0x10)	1993-07-06 15:11:50	
+1092	o36	string	122	4079087	MD(0x10)	1993-07-06 15:11:50	
+1093	o37	string	279	4079221	MD(0x10)	1993-07-06 15:11:50	
+1094	o38	string	54	4079512	MD(0x10)	1993-07-06 15:11:50	
+1095	o39	string	59	4079578	MD(0x10)	1993-07-06 15:11:50	
+1096	o40	string	65	4079649	MD(0x10)	1993-07-06 15:11:50	
+1097	o41	string	59	4079726	MD(0x10)	1993-07-06 15:11:50	
+1098	o42	string	54	4079797	MD(0x10)	1993-07-06 15:11:50	
+1099	o43	string	22	4079863	MD(0x10)	1993-07-06 15:11:50	
+1100	o44	string	63	4079897	MD(0x10)	1993-07-06 15:11:50	
+1101	o45	string	30	4079972	MD(0x10)	1993-07-06 15:11:50	
+1102	o46	string	79	4080014	MD(0x10)	1993-07-06 15:11:50	
+1103	o47	string	26	4080105	MD(0x10)	1993-07-06 15:11:50	
+1104	o48	string	152	4080143	MD(0x10)	1993-07-06 15:11:50	
+1105	o50	string	78	4080307	MD(0x10)	1993-07-06 15:11:50	
+1106	o51	string	26	4080397	MD(0x10)	1993-07-06 15:11:50	
+1107	o52	string	64	4080435	MD(0x10)	1993-07-06 15:11:50	
+1108	o53	string	31	4080511	MD(0x10)	1993-07-06 15:11:50	
+1109	o54	string	126	4080554	MD(0x10)	1993-07-06 15:11:50	
+1110	o55	string	60	4080692	MD(0x10)	1993-07-06 15:11:50	
+1111	o56	string	102	4080764	MD(0x10)	1993-07-06 15:11:50	
+1112	o57	string	64	4080878	MD(0x10)	1993-07-06 15:11:50	
+1113	o58	string	60	4080954	MD(0x10)	1993-07-06 15:11:50	
+1114	o59	string	60	4081026	MD(0x10)	1993-07-06 15:11:50	
+1115	o60	string	68	4081098	MD(0x10)	1993-07-06 15:11:50	
+1116	o61	string	288	4081178	MD(0x10)	1993-07-06 15:11:50	
+1117	o62	string	99	4081478	MD(0x10)	1993-07-06 15:11:50	
+1118	o63	string	133	4081589	MD(0x10)	1993-07-06 15:11:50	
+1119	o64	string	160	4081734	MD(0x10)	1993-07-06 15:11:50	
+1120	o70	string	301	4081906	MD(0x10)	1993-07-06 15:11:50	
+1121	o71	string	384	4082219	MD(0x10)	1993-07-06 15:11:50	
+1122	o72	string	261	4082615	MD(0x10)	1993-07-06 15:11:50	
+1123	o73	string	62	4082888	MD(0x10)	1993-07-06 15:11:50	
+1124	o74	string	57	4082962	MD(0x10)	1993-07-06 15:11:50	
+1125	o75	string	114	4083031	MD(0x10)	1993-07-06 15:11:50	
+1126	o80	string	230	4083157	MD(0x10)	1993-07-06 15:11:50	
+1127	o81	string	265	4083399	MD(0x10)	1993-07-06 15:11:50	
+1128	o82	string	261	4083676	MD(0x10)	1993-07-06 15:11:50	
+1129	o83	string	368	4083949	MD(0x10)	1993-07-06 15:11:50	
+1130	o84	string	406	4084329	MD(0x10)	1993-07-06 15:11:50	
+1131	o90	string	493	4084747	MD(0x10)	1993-07-06 15:11:50	
+1132	o100	string	197	4085252	MD(0x10)	1993-07-06 15:11:50	
+1133	o101	string	68	4085461	MD(0x10)	1993-07-06 15:11:50	
+1134	o102	string	68	4085541	MD(0x10)	1993-07-06 15:11:50	
+1135	o103	string	256	4085621	MD(0x10)	1993-07-06 15:11:50	
+1136	o104	string	427	4085889	MD(0x10)	1993-07-06 15:11:50	
+1137	o105	string	379	4086328	MD(0x10)	1993-07-06 15:11:50	
+1138	o110	string	165	4086719	MD(0x10)	1993-07-06 15:11:50	
+1139	o111	string	9	4086896	MD(0x10)	1993-07-06 15:11:50	
+1140	o112	string	7	4086917	MD(0x10)	1993-07-06 15:11:50	
+1141	o113	string	8	4086936	MD(0x10)	1993-07-06 15:11:50	
+1142	o114	string	32	4086956	MD(0x10)	1993-07-06 15:11:50	
+1143	o115	string	49	4087000	MD(0x10)	1993-07-06 15:11:50	
+1144	o116	string	40	4087061	MD(0x10)	1993-07-06 15:11:50	
+1145	o117	string	148	4087113	MD(0x10)	1993-07-06 15:11:50	
+1146	o118	string	162	4087273	MD(0x10)	1993-07-06 15:11:50	
+1147	o119	string	349	4087447	MD(0x10)	1993-07-06 15:11:50	
+1148	o120	string	54	4087808	MD(0x10)	1993-07-06 15:11:50	
+1149	o121	string	67	4087874	MD(0x10)	1993-07-06 15:11:50	
+1150	o122	string	282	4087953	MD(0x10)	1993-07-06 15:11:50	
+1151	o123	string	270	4088247	MD(0x10)	1993-07-06 15:11:50	
+1152	o124	string	230	4089173	MD(0x10)	1993-07-06 15:11:50	
+1153	o125	string	201	4089415	MD(0x10)	1993-07-06 15:11:50	
+1154	o126	string	92	4089628	MD(0x10)	1993-07-06 15:11:50	
+1155	o127	string	105	4089732	MD(0x10)	1993-07-06 15:11:50	
+1156	o128	string	302	4089849	MD(0x10)	1993-07-06 15:11:50	
+1157	o129	string	334	4090163	MD(0x10)	1993-07-06 15:11:50	
+1158	o130	string	320	4090509	MD(0x10)	1993-07-06 15:11:50	
+1159	o131	string	190	4090841	MD(0x10)	1993-07-06 15:11:50	
+1160	o132	string	480	4091043	MD(0x10)	1993-07-06 15:11:50	
+1161	o133	string	175	4091535	MD(0x10)	1993-07-06 15:11:50	
+1162	o134	string	91	4091722	MD(0x10)	1993-07-06 15:11:50	
+1163	o140	string	324	4091825	MD(0x10)	1993-07-06 15:11:50	
+1164	o141	string	57	4092161	MD(0x10)	1993-07-06 15:11:50	
+1165	o142	string	57	4092230	MD(0x10)	1993-07-06 15:11:50	
+1166	o143	string	341	4092299	MD(0x10)	1993-07-06 15:11:50	
+1167	o144	string	423	4092652	MD(0x10)	1993-07-06 15:11:50	
+1168	o145	string	347	4093087	MD(0x10)	1993-07-06 15:11:50	
+1169	o146	string	441	4093446	MD(0x10)	1993-07-06 15:11:50	
+1170	o147	string	426	4093899	MD(0x10)	1993-07-06 15:11:50	
+1171	o148	string	426	4094337	MD(0x10)	1993-07-06 15:11:50	
+1172	o149	string	436	4094775	MD(0x10)	1993-07-06 15:11:50	
+1173	o150	string	306	4095223	MD(0x10)	1993-07-06 15:11:50	
+1174	o151	string	436	4095541	MD(0x10)	1993-07-06 15:11:50	
+1175	o152	string	46	4095989	MD(0x10)	1993-07-06 15:11:50	
+1176	o153	string	281	4096047	MD(0x10)	1993-07-06 15:11:50	
+1177	o154	string	94	4096340	MD(0x10)	1993-07-06 15:11:50	
+1178	o155	string	34	4096446	MD(0x10)	1993-07-06 15:11:50	
+1179	o156	string	9	4096492	MD(0x10)	1993-07-06 15:11:50	
+1180	o157	string	28	4096513	MD(0x10)	1993-07-06 15:11:50	
+1181	o158	string	27	4096553	MD(0x10)	1993-07-06 15:11:50	
+1182	o159	string	27	4096592	MD(0x10)	1993-07-06 15:11:50	
+1183	o160	string	27	4096631	MD(0x10)	1993-07-06 15:11:50	
+1184	o161	string	156	4096670	MD(0x10)	1993-07-06 15:11:50	
+1185	o162	string	91	4096838	MD(0x10)	1993-07-06 15:11:50	
+1186	o163	string	118	4096941	MD(0x10)	1993-07-06 15:11:50	
+1187	o170	string	218	4097071	MD(0x10)	1993-07-06 15:11:50	
+1188	o171	string	9	4097301	MD(0x10)	1993-07-06 15:11:50	
+1189	o172	string	7	4097322	MD(0x10)	1993-07-06 15:11:50	
+1190	o173	string	331	4097341	MD(0x10)	1993-07-06 15:11:50	
+1191	o174	string	58	4097684	MD(0x10)	1993-07-06 15:11:50	
+1192	o175	string	60	4097754	MD(0x10)	1993-07-06 15:11:50	
+1193	o176	string	63	4097826	MD(0x10)	1993-07-06 15:11:50	
+1194	o177	string	140	4097901	MD(0x10)	1993-07-06 15:11:50	
+1195	o178	string	182	4098053	MD(0x10)	1993-07-06 15:11:50	
+1196	o179	string	74	4098247	MD(0x10)	1993-07-06 15:11:50	
+1197	o180	string	64	4098333	MD(0x10)	1993-07-06 15:11:50	
+1198	o181	string	59	4098409	MD(0x10)	1993-07-06 15:11:50	
+1199	o182	string	64	4098480	MD(0x10)	1993-07-06 15:11:50	
+1200	o183	string	64	4098556	MD(0x10)	1993-07-06 15:11:50	
+1201	o184	string	47	4098632	MD(0x10)	1993-07-06 15:11:50	
+1202	o185	string	69	4098691	MD(0x10)	1993-07-06 15:11:50	
+1203	o186	string	330	4098772	MD(0x10)	1993-07-06 15:11:50	
+1204	o187	string	296	4099114	MD(0x10)	1993-07-06 15:11:50	
+1205	o190	string	183	4099422	MD(0x10)	1993-07-06 15:11:50	
+1206	o191	string	386	4099617	MD(0x10)	1993-07-06 15:11:50	
+1207	o192	string	220	4100015	MD(0x10)	1993-07-06 15:11:50	
+1208	o193	string	373	4100247	MD(0x10)	1993-07-06 15:11:50	
+1209	o194	string	486	4100632	MD(0x10)	1993-07-06 15:11:50	
+1210	o200	string	552	4101130	MD(0x10)	1993-07-06 15:11:50	
+1211	o201	string	460	4101694	MD(0x10)	1993-07-06 15:11:50	
+1212	o202	string	272	4102166	MD(0x10)	1993-07-06 15:11:50	
+1213	o210	string	244	4102450	MD(0x10)	1993-07-06 15:11:50	
+1214	o211	string	208	4102706	MD(0x10)	1993-07-06 15:11:50	
+1215	o212	string	263	4102926	MD(0x10)	1993-07-06 15:11:50	
+1216	o213	string	455	4103201	MD(0x10)	1993-07-06 15:11:50	
+1217	o214	string	364	4103668	MD(0x10)	1993-07-06 15:11:50	
+1218	o215	string	489	4104044	MD(0x10)	1993-07-06 15:11:50	
+1219	o216	string	491	4104545	MD(0x10)	1993-07-06 15:11:50	
+1220	o220	string	580	4105048	MD(0x10)	1993-07-06 15:11:50	
+1221	o230	string	596	4105640	MD(0x10)	1993-07-06 15:11:50	
+1222	o240	string	254	4106248	MD(0x10)	1993-07-06 15:11:50	
+1223	o250	string	376	4106514	MD(0x10)	1993-07-06 15:11:50	
+1224	pray for dead	string	75	4106902	MD(0x10)	1993-07-06 15:11:50	
+1225	4 bones down	string	64	4106989	MD(0x10)	1993-07-06 15:11:50	
+1226	Flar clue 1	string	120	4107065	MD(0x10)	1993-07-06 15:11:50	
+1227	Flar clue 2	string	86	4107197	MD(0x10)	1993-07-06 15:11:50	
+1228	Flar clue 3	string	113	4107295	MD(0x10)	1993-07-06 15:11:50	
+1229	Flar clue 4	string	96	4107420	MD(0x10)	1993-07-06 15:11:50	
+1230	ramwall clue	string	13	4107528	MD(0x10)	1993-07-06 15:11:50	
+1231	lever maze clue	string	71	4107553	MD(0x10)	1993-07-06 15:11:50	
+1232	not all need weight	string	69	4107636	MD(0x10)	1993-07-06 15:11:50	
+1233	scroll explodes	string	51	4107717	MD(0x10)	1993-07-06 15:11:50	
+1234	atone or die	string	92	4107780	MD(0x10)	1993-07-06 15:11:50	
+1235	gas on	string	45	4107884	MD(0x10)	1993-07-06 15:11:50	
+1236	gas off	string	77	4107941	MD(0x10)	1993-07-06 15:11:50	
+1237	glass wall description	string	100	4108030	MD(0x10)	1993-07-06 15:11:50	
+1238	glass wall attacked	string	68	4108142	MD(0x10)	1993-07-06 15:11:50	
+1239	glass trap plaque	string	132	4108222	MD(0x10)	1993-07-06 15:11:50	
+1240	identify pedestal	string	94	4108366	MD(0x10)	1993-07-06 15:11:52	
+1241	won't fit in pedestal	string	19	4108472	MD(0x10)	1993-07-06 15:11:52	
+1242	pedestal plaque	string	28	4108503	MD(0x10)	1993-07-06 15:11:52	
+1243	3 forward, 1 back	string	39	4108543	MD(0x10)	1993-07-06 15:11:52	
+1244	push button for service	string	28	4108594	MD(0x10)	1993-07-06 15:11:52	
+1245	captain clue	string	64	4108634	MD(0x10)	1993-07-06 15:11:52	
+1246	3 paths	string	65	4108710	MD(0x10)	1993-07-06 15:11:52	
+1247	UU RIP	string	53	4108787	MD(0x10)	1993-07-06 15:11:52	
+1248	cleric hacked	string	84	4108852	MD(0x10)	1993-07-06 15:11:52	
+1249	can't violate grave	string	104	4108948	MD(0x10)	1993-07-06 15:11:52	
+1250	violated grave	string	73	4109064	MD(0x10)	1993-07-06 15:11:52	
+1251	tree barren	string	32	4109149	MD(0x10)	1993-07-06 15:11:52	
+1252	must use axe	string	49	4109193	MD(0x10)	1993-07-06 15:11:52	
+1253	can chop trees	string	80	4109254	MD(0x10)	1993-07-06 15:11:52	
+1254	can't hack tree	string	54	4109346	MD(0x10)	1993-07-06 15:11:52	
+1255	can't dispel tree	string	25	4109412	MD(0x10)	1993-07-06 15:11:52	
+1256	rubble description	string	103	4109449	MD(0x10)	1993-07-06 15:11:52	
+1257	broken door description	string	58	4109564	MD(0x10)	1993-07-06 15:11:52	
+1258	statue description	string	136	4109634	MD(0x10)	1993-07-06 15:11:52	
+1259	ice chambers	string	18	4109782	MD(0x10)	1993-07-06 15:11:52	
+1260	ice?	string	22	4109812	MD(0x10)	1993-07-06 15:11:52	
+1261	fear?	string	33	4109846	MD(0x10)	1993-07-06 15:11:52	
+1262	choose wisely	string	20	4109891	MD(0x10)	1993-07-06 15:11:52	
+1263	tapestry description	string	68	4109923	MD(0x10)	1993-07-06 15:11:52	
+1264	elven tapestry description	string	113	4110003	MD(0x10)	1993-07-06 15:11:52	
+1265	6a clue	string	46	4110128	MD(0x10)	1993-07-06 15:11:52	
+1266	6b clue	string	45	4110186	MD(0x10)	1993-07-06 15:11:52	
+1267	6c clue	string	47	4110243	MD(0x10)	1993-07-06 15:11:52	
+1268	6d clue	string	45	4110302	MD(0x10)	1993-07-06 15:11:52	
+1269	ring clue	string	52	4110359	MD(0x10)	1993-07-06 15:11:52	
+1270	weapons lab	string	48	4110423	MD(0x10)	1993-07-06 15:11:52	
+1271	famine	string	42	4110483	MD(0x10)	1993-07-06 15:11:52	
+1272	pestilence	string	51	4110537	MD(0x10)	1993-07-06 15:11:52	
+1273	drought	string	53	4110600	MD(0x10)	1993-07-06 15:11:52	
+1274	war	string	42	4110665	MD(0x10)	1993-07-06 15:11:52	
+1275	pit of despair	string	82	4110719	MD(0x10)	1993-07-06 15:11:52	
+1276	shield clue	string	47	4110813	MD(0x10)	1993-07-06 15:11:52	
+1277	goodness	string	68	4110872	MD(0x10)	1993-07-06 15:11:52	
+1278	light of dawn	string	53	4110952	MD(0x10)	1993-07-06 15:11:52	
+1279	censer description	string	106	4111017	MD(0x10)	1993-07-06 15:11:52	
+1280	incense burned	string	103	4111779	MD(0x10)	1993-07-06 15:11:52	
+1281	incense already burning	string	56	4111894	MD(0x10)	1993-07-06 15:11:52	
+1282	broken fountain description 1	string	49	4111962	MD(0x10)	1993-07-06 15:11:52	
+1283	broken fountain description 2	string	75	4112023	MD(0x10)	1993-07-06 15:11:52	
+1284	lathander statue clicked	string	53	4112110	MD(0x10)	1993-07-06 15:11:52	
+1285	broken arm text	string	65	4112175	MD(0x10)	1993-07-06 15:11:52	
+1286	rest attempt	string	114	4112252	MD(0x10)	1993-07-06 15:11:52	
+1287	DHV 1	string	37	4112378	MD(0x10)	1993-07-06 15:11:52	
+1288	DHV 2	string	37	4112427	MD(0x10)	1993-07-06 15:11:52	
+1289	blessed clue	string	61	4112476	MD(0x10)	1993-07-06 15:11:52	
+1290	miasma clue	string	132	4112549	MD(0x10)	1993-07-06 15:11:52	
+1291	hall of sanctuary	string	83	4112693	MD(0x10)	1993-07-06 15:11:52	
+1292	lathander's bounty	string	59	4112788	MD(0x10)	1993-07-06 15:11:52	
+1293	light clue	string	95	4112859	MD(0x10)	1993-07-06 15:11:52	
+1294	beacon desc 1	string	76	4112966	MD(0x10)	1993-07-06 15:11:52	
+1295	beacon desc 2	string	73	4113054	MD(0x10)	1993-07-06 15:11:52	
+1296	beacon desc 3	string	52	4113139	MD(0x10)	1993-07-06 15:11:52	
+1297	cup clue	string	57	4113203	MD(0x10)	1993-07-06 15:11:52	
+1298	ember clue	string	51	4113272	MD(0x10)	1993-07-06 15:11:52	
+1299	sustenance clue	string	83	4113335	MD(0x10)	1993-07-06 15:11:52	
+1300	sweet air clue	string	76	4113430	MD(0x10)	1993-07-06 15:11:52	
+1301	faith clue	string	87	4113518	MD(0x10)	1993-07-06 15:11:52	
+1302	faith clue 2	string	108	4113617	MD(0x10)	1993-07-06 15:11:52	
+1303	faith clue 3	string	44	4113737	MD(0x10)	1993-07-06 15:11:52	
+1304	faith clue 4	string	40	4113793	MD(0x10)	1993-07-06 15:11:52	
+1305	wizlock clue	string	75	4113845	MD(0x10)	1993-07-06 15:11:52	
+1306	sanctify	string	138	4113932	MD(0x10)	1993-07-06 15:11:52	
+1307	missing mask text	string	42	4114082	MD(0x10)	1993-07-06 15:11:52	
+1308	trap machinery	string	56	4114136	MD(0x10)	1993-07-06 15:11:52	
+1309	quick or dead	string	23	4114204	MD(0x10)	1993-07-06 15:11:52	
+1310	hand of wise holds key	string	42	4114239	MD(0x10)	1993-07-06 15:11:52	
+1311	grapple clue	string	94	4114293	MD(0x10)	1993-07-06 15:11:52	
+1312	emerald clue	string	43	4114399	MD(0x10)	1993-07-06 15:11:52	
+1313	door clue	string	49	4114454	MD(0x10)	1993-07-06 15:11:52	
+1314	balance desc	string	103	4114515	MD(0x10)	1993-07-06 15:11:52	
+1315	dead zone	string	49	4114630	MD(0x10)	1993-07-06 15:11:52	
+1316	fire underwater	string	38	4114691	MD(0x10)	1993-07-06 15:11:52	
+1317	valve desc	string	107	4114741	MD(0x10)	1993-07-06 15:11:52	
+1318	valve gushes	string	66	4114860	MD(0x10)	1993-07-06 15:11:52	
+1319	wall valve clue	string	71	4114938	MD(0x10)	1993-07-06 15:11:52	
+1320	main menu.IMPT	import_dict	415	4115021	MT(0x0)	1993-04-15 23:44:30	
+1321	main menu.EXPT	export_dict	143	4115448	MT(0x0)	1993-04-15 23:44:30	
+1322	main menu	sop_code	1181	4115603	MD(0x10)	1993-04-15 23:44:30	
+1323	axe	sop_code	207	4116796	MD(0x10)	1993-04-15 23:44:42	
+1324	long sword	sop_code	201	4117015	MD(0x10)	1993-04-15 23:44:42	
+1325	short sword	sop_code	208	4117228	MD(0x10)	1993-04-15 23:44:40	
+1326	dagger	sop_code	236	4117448	MD(0x10)	1993-04-15 23:44:40	
+1327	bow	sop_code	150	4117696	MD(0x10)	1993-04-15 23:44:40	
+1328	spear	sop_code	225	4117858	MD(0x10)	1993-04-15 23:44:40	
+1329	halberd	sop_code	208	4118095	MD(0x10)	1993-04-15 23:44:42	
+1330	mace	sop_code	209	4118315	MD(0x10)	1993-04-15 23:44:40	
+1331	flail	sop_code	209	4118536	MD(0x10)	1993-04-15 23:44:40	
+1332	staff	sop_code	186	4118757	MD(0x10)	1993-04-15 23:44:40	
+1333	sling	sop_code	249	4118955	MD(0x10)	1993-04-15 23:44:40	
+1334	dart	sop_code	236	4119216	MD(0x10)	1993-04-15 23:44:40	
+1335	arrow	sop_code	218	4119464	MD(0x10)	1993-04-15 23:44:42	
+1336	rock	sop_code	206	4119694	MD(0x10)	1993-04-15 23:44:40	
+1337	banded mail	sop_code	168	4119912	MD(0x10)	1993-04-15 23:44:42	
+1338	chain mail	sop_code	169	4120092	MD(0x10)	1993-04-15 23:44:42	
+1339	helm	sop_code	165	4120273	MD(0x10)	1993-04-15 23:44:42	
+1340	leather armor	sop_code	169	4120450	MD(0x10)	1993-04-15 23:44:42	
+1341	plate mail	sop_code	169	4120631	MD(0x10)	1993-04-15 23:44:42	
+1342	scale mail	sop_code	169	4120812	MD(0x10)	1993-04-15 23:44:42	
+1343	shield	sop_code	167	4120993	MD(0x10)	1993-04-15 23:44:42	
+1344	thieves' tools	sop_code	225	4121172	MD(0x10)	1993-04-15 23:44:34	
+1345	spellbook	sop_code	144	4121409	MD(0x10)	1993-04-15 23:44:34	
+1346	holy symbol	sop_code	148	4121565	MD(0x10)	1993-04-15 23:44:34	
+1347	rations	sop_code	154	4121725	MD(0x10)	1993-04-15 23:44:36	
+1348	leather boots	sop_code	123	4121891	MD(0x10)	1993-04-15 23:44:36	
+1349	robe	sop_code	150	4122026	MD(0x10)	1993-04-15 23:44:42	
+1350	ring/protection	sop_code	154	4122188	MD(0x10)	1993-04-15 23:44:42	
+1351	bracers of protection	sop_code	150	4122354	MD(0x10)	1993-04-15 23:44:42	
+1352	necklace/adornment	sop_code	126	4122516	MD(0x10)	1993-04-15 23:44:36	
+1353	two-handed sword	sop_code	208	4122654	MD(0x10)	1993-04-15 23:44:42	
+1354	sceptre of kingly might	sop_code	209	4122874	MD(0x10)	1993-04-15 23:44:42	
+1355	cloak of protection	sop_code	155	4123095	MD(0x10)	1993-04-15 23:44:42	
+1356	green crystal hammer	sop_code	227	4123262	MD(0x10)	1993-04-15 23:44:42	
+1357	potion/giant strength	sop_code	157	4123501	MD(0x10)	1993-04-15 23:44:38	
+1358	potion/healing	sop_code	166	4123670	MD(0x10)	1993-04-15 23:44:38	
+1359	potion/extra healing	sop_code	166	4123848	MD(0x10)	1993-04-15 23:44:38	
+1360	potion/poison	sop_code	163	4124026	MD(0x10)	1993-04-15 23:44:38	
+1361	potion/vitality	sop_code	153	4124201	MD(0x10)	1993-04-15 23:44:38	
+1362	potion/speed	sop_code	150	4124366	MD(0x10)	1993-04-15 23:44:38	
+1363	potion/invisibility	sop_code	150	4124528	MD(0x10)	1993-04-15 23:44:38	
+1364	potion/cure poison	sop_code	151	4124690	MD(0x10)	1993-04-15 23:44:38	
+1365	ring/adornment	sop_code	132	4124853	MD(0x10)	1993-04-15 23:44:36	
+1366	ring/wizardry	sop_code	158	4124997	MD(0x10)	1993-04-15 23:44:36	
+1367	ring/sustenance	sop_code	166	4125167	MD(0x10)	1993-04-15 23:44:36	
+1368	ring/feather falling	sop_code	138	4125345	MD(0x10)	1993-04-15 23:44:36	
+1369	PC	sop_code	13129	4125495	MD(0x10)	1993-06-25 23:25:14	
+1370	entities	sop_code	639	4138636	MD(0x10)	1993-04-15 23:44:32	
+1371	items	sop_code	3757	4139287	MD(0x10)	1993-04-15 23:44:34	
+1372	magic items	sop_code	76	4143056	MD(0x10)	1993-04-15 23:44:38	
+1373	arms	sop_code	144	4143144	MD(0x10)	1993-04-15 23:44:40	
+1374	menu	sop_code	1146	4405366	MD(0x10)	1993-04-15 23:45:14	
+1375	paladin holy symbol	sop_code	148	4144458	MD(0x10)	1993-04-15 23:44:34	
+1376	wand	sop_code	153	4144618	MD(0x10)	1993-04-15 23:44:38	
+1377	scroll	sop_code	256	4144783	MD(0x10)	1993-04-15 23:44:38	
+1378	xfer.IMPT	import_dict	1924	4145051	MT(0x0)	1993-04-15 23:44:30	
+1379	xfer.EXPT	export_dict	135	4146987	MT(0x0)	1993-04-15 23:44:30	
+1380	xfer	sop_code	5131	4147134	MD(0x10)	1993-04-15 23:44:30	
+1381	dungeon	sop_code	5085	4152277	MD(0x10)	1993-04-15 23:45:04	
+1382	kernel	sop_code	12871	4157374	MD(0x10)	1993-04-15 23:45:02	
+1383	entities.IMPT	import_dict	124	4170257	MT(0x0)	1993-04-15 23:44:32	
+1384	entities.EXPT	export_dict	156	4170393	MT(0x0)	1993-04-15 23:44:32	
+1385	camp	sop_code	15690	4170561	MD(0x10)	1993-04-15 23:45:08	
+1386	utils	sop_code	4867	4186263	MD(0x10)	1993-04-15 23:45:06	
+1387	items.IMPT	import_dict	615	4191142	MT(0x0)	1993-04-15 23:44:34	
+1388	items.EXPT	export_dict	309	4191769	MT(0x0)	1993-04-15 23:44:34	
+1389	holy symbol.IMPT	import_dict	8	4192090	MT(0x0)	1993-04-15 23:44:34	
+1390	holy symbol.EXPT	export_dict	77	4192110	MT(0x0)	1993-04-15 23:44:34	
+1391	paladin holy symbol.IMPT	import_dict	8	4192199	MT(0x0)	1993-04-15 23:44:34	
+1392	paladin holy symbol.EXPT	export_dict	85	4192219	MT(0x0)	1993-04-15 23:44:34	
+1393	spellbook.IMPT	import_dict	8	4192316	MT(0x0)	1993-04-15 23:44:34	
+1394	spellbook.EXPT	export_dict	75	4192336	MT(0x0)	1993-04-15 23:44:34	
+1395	blessed holy symbol.IMPT	import_dict	8	4192423	MT(0x0)	1993-04-15 23:44:34	
+1396	blessed holy symbol.EXPT	export_dict	97	4192443	MT(0x0)	1993-04-15 23:44:34	
+1397	blessed holy symbol	sop_code	169	4192552	MD(0x10)	1993-04-15 23:44:34	
+1398	torch.IMPT	import_dict	62	4192733	MT(0x0)	1993-04-15 23:44:34	
+1399	torch.EXPT	export_dict	71	4192807	MT(0x0)	1993-04-15 23:44:34	
+1400	torch	sop_code	176	4192890	MD(0x10)	1993-04-15 23:44:34	
+1401	helm/underwater breathing.IMPT	import_dict	8	4193078	MT(0x0)	1993-04-15 23:44:34	
+1402	helm/underwater breathing.EXPT	export_dict	91	4193098	MT(0x0)	1993-04-15 23:44:34	
+1403	helm/underwater breathing	sop_code	148	4193201	MD(0x10)	1993-04-15 23:44:34	
+1404	thieves' tools.IMPT	import_dict	80	4193361	MT(0x0)	1993-04-15 23:44:34	
+1405	thieves' tools.EXPT	export_dict	81	4193453	MT(0x0)	1993-04-15 23:44:34	
+1406	rod fragment.IMPT	import_dict	8	4193546	MT(0x0)	1993-04-15 23:44:34	
+1407	rod fragment.EXPT	export_dict	66	4193566	MT(0x0)	1993-04-15 23:44:34	
+1408	rod fragment	sop_code	123	4194288	MD(0x10)	1993-04-15 23:44:34	
+1409	orb fragment.IMPT	import_dict	8	4194423	MT(0x0)	1993-04-15 23:44:34	
+1410	orb fragment.EXPT	export_dict	66	4194443	MT(0x0)	1993-04-15 23:44:34	
+1411	orb fragment	sop_code	123	4194521	MD(0x10)	1993-04-15 23:44:34	
+1412	rod of restoration.IMPT	import_dict	121	4194656	MT(0x0)	1993-04-15 23:44:34	
+1413	rod of restoration.EXPT	export_dict	85	4194789	MT(0x0)	1993-04-15 23:44:34	
+1414	rod of restoration	sop_code	238	4194886	MD(0x10)	1993-04-15 23:44:34	
+1415	captain's nameplate.IMPT	import_dict	8	4195136	MT(0x0)	1993-04-15 23:44:34	
+1416	captain's nameplate.EXPT	export_dict	73	4195156	MT(0x0)	1993-04-15 23:44:34	
+1417	captain's nameplate	sop_code	122	4195241	MD(0x10)	1993-04-15 23:44:34	
+1418	captain's talisman.IMPT	import_dict	62	4195375	MT(0x0)	1993-04-15 23:44:36	
+1419	captain's talisman.EXPT	export_dict	84	4195449	MT(0x0)	1993-04-15 23:44:36	
+1420	captain's talisman	sop_code	172	4195545	MD(0x10)	1993-04-15 23:44:36	
+1421	ring/wizardry.IMPT	import_dict	8	4195729	MT(0x0)	1993-04-15 23:44:36	
+1422	ring/wizardry.EXPT	export_dict	79	4195749	MT(0x0)	1993-04-15 23:44:36	
+1423	ring/fire resistance.IMPT	import_dict	8	4195840	MT(0x0)	1993-04-15 23:44:36	
+1424	ring/fire resistance.EXPT	export_dict	86	4195860	MT(0x0)	1993-04-15 23:44:36	
+1425	ring/fire resistance	sop_code	138	4195958	MD(0x10)	1993-04-15 23:44:36	
+1426	ring/feather falling.IMPT	import_dict	8	4196108	MT(0x0)	1993-04-15 23:44:36	
+1427	ring/feather falling.EXPT	export_dict	86	4196128	MT(0x0)	1993-04-15 23:44:36	
+1428	ring/sustenance.IMPT	import_dict	8	4196226	MT(0x0)	1993-04-15 23:44:36	
+1429	ring/sustenance.EXPT	export_dict	81	4196246	MT(0x0)	1993-04-15 23:44:36	
+1430	ring/adornment.IMPT	import_dict	8	4196339	MT(0x0)	1993-04-15 23:44:36	
+1431	ring/adornment.EXPT	export_dict	68	4196359	MT(0x0)	1993-04-15 23:44:36	
+1432	ring of trobriand.IMPT	import_dict	8	4196439	MT(0x0)	1993-04-15 23:44:36	
+1433	ring of trobriand.EXPT	export_dict	71	4196459	MT(0x0)	1993-04-15 23:44:36	
+1434	ring of trobriand	sop_code	128	4196542	MD(0x10)	1993-04-15 23:44:36	
+1435	necklace/adornment.IMPT	import_dict	8	4196682	MT(0x0)	1993-04-15 23:44:36	
+1436	necklace/adornment.EXPT	export_dict	72	4196702	MT(0x0)	1993-04-15 23:44:36	
+1437	medallion.IMPT	import_dict	8	4196786	MT(0x0)	1993-04-15 23:44:36	
+1438	medallion.EXPT	export_dict	63	4196806	MT(0x0)	1993-04-15 23:44:36	
+1439	medallion	sop_code	126	4196881	MD(0x10)	1993-04-15 23:44:36	
+1440	amulet of life.IMPT	import_dict	8	4197019	MT(0x0)	1993-04-15 23:44:36	
+1441	amulet of life.EXPT	export_dict	68	4197039	MT(0x0)	1993-04-15 23:44:36	
+1442	amulet of life	sop_code	126	4197119	MD(0x10)	1993-04-15 23:44:36	
+1443	amulet of death.IMPT	import_dict	8	4197257	MT(0x0)	1993-04-15 23:44:36	
+1444	amulet of death.EXPT	export_dict	69	4197277	MT(0x0)	1993-04-15 23:44:36	
+1445	amulet of death	sop_code	126	4197358	MD(0x10)	1993-04-15 23:44:36	
+1446	hag's eye.IMPT	import_dict	8	4197496	MT(0x0)	1993-04-15 23:44:36	
+1447	hag's eye.EXPT	export_dict	63	4197516	MT(0x0)	1993-04-15 23:44:36	
+1448	hag's eye	sop_code	122	4197591	MD(0x10)	1993-04-15 23:44:36	
+1449	apple.IMPT	import_dict	32	4197725	MT(0x0)	1993-04-15 23:44:36	
+1450	apple.EXPT	export_dict	59	4197769	MT(0x0)	1993-04-15 23:44:36	
+1451	apple	sop_code	153	4197840	MD(0x10)	1993-04-15 23:44:36	
+1452	rations.IMPT	import_dict	32	4198005	MT(0x0)	1993-04-15 23:44:36	
+1453	rations.EXPT	export_dict	61	4198049	MT(0x0)	1993-04-15 23:44:36	
+1454	iron rations.IMPT	import_dict	32	4198122	MT(0x0)	1993-04-15 23:44:36	
+1455	iron rations.EXPT	export_dict	66	4198166	MT(0x0)	1993-04-15 23:44:36	
+1456	iron rations	sop_code	154	4198244	MD(0x10)	1993-04-15 23:44:36	
+1457	statue arm.IMPT	import_dict	8	4198410	MT(0x0)	1993-04-15 23:44:36	
+1458	statue arm.EXPT	export_dict	64	4198430	MT(0x0)	1993-04-15 23:44:36	
+1459	statue arm	sop_code	123	4198506	MD(0x10)	1993-04-15 23:44:36	
+1460	fountain spout.IMPT	import_dict	8	4198641	MT(0x0)	1993-04-15 23:44:36	
+1461	fountain spout.EXPT	export_dict	68	4198661	MT(0x0)	1993-04-15 23:44:36	
+1462	fountain spout	sop_code	123	4198741	MD(0x10)	1993-04-15 23:44:36	
+1463	golden cup.IMPT	import_dict	8	4198876	MT(0x0)	1993-04-15 23:44:36	
+1464	golden cup.EXPT	export_dict	64	4198896	MT(0x0)	1993-04-15 23:44:36	
+1465	golden cup	sop_code	123	4198972	MD(0x10)	1993-04-15 23:44:36	
+1466	cup of good cheer.IMPT	import_dict	8	4199107	MT(0x0)	1993-04-15 23:44:36	
+1467	cup of good cheer.EXPT	export_dict	71	4199127	MT(0x0)	1993-04-15 23:44:36	
+1468	cup of good cheer	sop_code	123	4199210	MD(0x10)	1993-04-15 23:44:36	
+1469	bag of incense.IMPT	import_dict	43	4199345	MT(0x0)	1993-04-15 23:44:36	
+1470	bag of incense.EXPT	export_dict	80	4199400	MT(0x0)	1993-04-15 23:44:36	
+1471	bag of incense	sop_code	179	4199492	MD(0x10)	1993-04-15 23:44:36	
+1472	black holy symbol.IMPT	import_dict	33	4199683	MT(0x0)	1993-04-15 23:44:36	
+1473	black holy symbol.EXPT	export_dict	83	4199728	MT(0x0)	1993-04-15 23:44:36	
+1474	black holy symbol	sop_code	171	4199823	MD(0x10)	1993-04-15 23:44:36	
+1475	gauntlets of hill giant strength.IMPT	import_dict	8	4200006	MT(0x0)	1993-04-15 23:44:36	
+1476	gauntlets of hill giant strength.EXPT	export_dict	98	4200026	MT(0x0)	1993-04-15 23:44:36	
+1477	gauntlets of hill giant strength	sop_code	149	4200136	MD(0x10)	1993-04-15 23:44:36	
+1478	gauntlets of fire giant strength.IMPT	import_dict	8	4200297	MT(0x0)	1993-04-15 23:44:36	
+1479	gauntlets of fire giant strength.EXPT	export_dict	98	4200317	MT(0x0)	1993-04-15 23:44:36	
+1480	gauntlets of fire giant strength	sop_code	149	4200427	MD(0x10)	1993-04-15 23:44:36	
+1481	red gem.IMPT	import_dict	8	4200588	MT(0x0)	1993-04-15 23:44:36	
+1482	red gem.EXPT	export_dict	61	4200608	MT(0x0)	1993-04-15 23:44:36	
+1483	red gem	sop_code	122	4200681	MD(0x10)	1993-04-15 23:44:36	
+1484	blue gem.IMPT	import_dict	8	4200815	MT(0x0)	1993-04-15 23:44:36	
+1485	blue gem.EXPT	export_dict	62	4200835	MT(0x0)	1993-04-15 23:44:36	
+1486	blue gem	sop_code	122	4200909	MD(0x10)	1993-04-15 23:44:36	
+1487	purple gem.IMPT	import_dict	8	4201043	MT(0x0)	1993-04-15 23:44:36	
+1488	purple gem.EXPT	export_dict	64	4201063	MT(0x0)	1993-04-15 23:44:36	
+1489	purple gem	sop_code	122	4201139	MD(0x10)	1993-04-15 23:44:36	
+1490	green gem.IMPT	import_dict	8	4201273	MT(0x0)	1993-04-15 23:44:36	
+1491	green gem.EXPT	export_dict	63	4201293	MT(0x0)	1993-04-15 23:44:36	
+1492	green gem	sop_code	122	4201368	MD(0x10)	1993-04-15 23:44:36	
+1493	yellow gem.IMPT	import_dict	8	4201502	MT(0x0)	1993-04-15 23:44:36	
+1494	yellow gem.EXPT	export_dict	64	4201522	MT(0x0)	1993-04-15 23:44:36	
+1495	yellow gem	sop_code	122	4201598	MD(0x10)	1993-04-15 23:44:36	
+1496	morning's light.IMPT	import_dict	8	4201732	MT(0x0)	1993-04-15 23:44:36	
+1497	morning's light.EXPT	export_dict	69	4201752	MT(0x0)	1993-04-15 23:44:36	
+1498	morning's light	sop_code	124	4201833	MD(0x10)	1993-04-15 23:44:36	
+1499	ember of hope.IMPT	import_dict	8	4201969	MT(0x0)	1993-04-15 23:44:36	
+1500	ember of hope.EXPT	export_dict	79	4201989	MT(0x0)	1993-04-15 23:44:36	
+1501	ember of hope	sop_code	135	4202080	MD(0x10)	1993-04-15 23:44:36	
+1502	coin.IMPT	import_dict	8	4202227	MT(0x0)	1993-04-15 23:44:36	
+1503	coin.EXPT	export_dict	58	4202247	MT(0x0)	1993-04-15 23:44:36	
+1504	coin	sop_code	122	4202317	MD(0x10)	1993-04-15 23:44:36	
+1505	spirit sphere.IMPT	import_dict	8	4202451	MT(0x0)	1993-04-15 23:44:36	
+1506	spirit sphere.EXPT	export_dict	67	4202471	MT(0x0)	1993-04-15 23:44:36	
+1507	spirit sphere	sop_code	123	4202550	MD(0x10)	1993-04-15 23:44:36	
+1508	magic dust.IMPT	import_dict	8	4202685	MT(0x0)	1993-04-15 23:44:36	
+1509	magic dust.EXPT	export_dict	64	4202705	MT(0x0)	1993-04-15 23:44:36	
+1510	magic dust	sop_code	123	4202781	MD(0x10)	1993-04-15 23:44:36	
+1511	leather boots.IMPT	import_dict	8	4202916	MT(0x0)	1993-04-15 23:44:36	
+1512	leather boots.EXPT	export_dict	67	4202936	MT(0x0)	1993-04-15 23:44:36	
+1513	drow boots.IMPT	import_dict	8	4203015	MT(0x0)	1993-04-15 23:44:36	
+1514	drow boots.EXPT	export_dict	64	4203035	MT(0x0)	1993-04-15 23:44:36	
+1515	drow boots	sop_code	123	4203111	MD(0x10)	1993-04-15 23:44:36	
+1516	sphere of fire.IMPT	import_dict	8	4203246	MT(0x0)	1993-04-15 23:44:36	
+1517	sphere of fire.EXPT	export_dict	68	4203266	MT(0x0)	1993-04-15 23:44:36	
+1518	sphere of fire	sop_code	122	4203346	MD(0x10)	1993-04-15 23:44:36	
+1519	mantis idol.IMPT	import_dict	8	4203480	MT(0x0)	1993-04-15 23:44:36	
+1520	mantis idol.EXPT	export_dict	65	4203500	MT(0x0)	1993-04-15 23:44:36	
+1521	mantis idol	sop_code	122	4203577	MD(0x10)	1993-04-15 23:44:36	
+1522	diamond.IMPT	import_dict	8	4203711	MT(0x0)	1993-04-15 23:44:36	
+1523	diamond.EXPT	export_dict	61	4203731	MT(0x0)	1993-04-15 23:44:36	
+1524	diamond	sop_code	122	4203804	MD(0x10)	1993-04-15 23:44:36	
+1525	grappling hook.IMPT	import_dict	8	4203938	MT(0x0)	1993-04-15 23:44:36	
+1526	grappling hook.EXPT	export_dict	68	4203958	MT(0x0)	1993-04-15 23:44:36	
+1527	grappling hook	sop_code	123	4204038	MD(0x10)	1993-04-15 23:44:36	
+1528	holy key.IMPT	import_dict	8	4204173	MT(0x0)	1993-04-15 23:44:36	
+1529	holy key.EXPT	export_dict	62	4204193	MT(0x0)	1993-04-15 23:44:36	
+1530	holy key	sop_code	135	4204267	MD(0x10)	1993-04-15 23:44:36	
+1531	crystal key.IMPT	import_dict	8	4204414	MT(0x0)	1993-04-15 23:44:36	
+1532	crystal key.EXPT	export_dict	65	4204434	MT(0x0)	1993-04-15 23:44:36	
+1533	crystal key	sop_code	131	4204511	MD(0x10)	1993-04-15 23:44:36	
+1534	fire key.IMPT	import_dict	8	4204654	MT(0x0)	1993-04-15 23:44:36	
+1535	fire key.EXPT	export_dict	62	4204674	MT(0x0)	1993-04-15 23:44:36	
+1536	fire key	sop_code	131	4205392	MD(0x10)	1993-04-15 23:44:36	
+1537	frost key.IMPT	import_dict	8	4205535	MT(0x0)	1993-04-15 23:44:36	
+1538	frost key.EXPT	export_dict	63	4205555	MT(0x0)	1993-04-15 23:44:36	
+1539	frost key	sop_code	131	4205630	MD(0x10)	1993-04-15 23:44:36	
+1540	gold key.IMPT	import_dict	8	4205773	MT(0x0)	1993-04-15 23:44:36	
+1541	gold key.EXPT	export_dict	62	4205793	MT(0x0)	1993-04-15 23:44:36	
+1542	gold key	sop_code	131	4205867	MD(0x10)	1993-04-15 23:44:36	
+1543	iron key.IMPT	import_dict	8	4206010	MT(0x0)	1993-04-15 23:44:36	
+1544	iron key.EXPT	export_dict	62	4206030	MT(0x0)	1993-04-15 23:44:36	
+1545	iron key	sop_code	131	4206104	MD(0x10)	1993-04-15 23:44:36	
+1546	key of faith.IMPT	import_dict	8	4206247	MT(0x0)	1993-04-15 23:44:36	
+1547	key of faith.EXPT	export_dict	66	4206267	MT(0x0)	1993-04-15 23:44:36	
+1548	key of faith	sop_code	131	4206345	MD(0x10)	1993-04-15 23:44:36	
+1549	silver key.IMPT	import_dict	8	4206488	MT(0x0)	1993-04-15 23:44:36	
+1550	silver key.EXPT	export_dict	76	4206508	MT(0x0)	1993-04-15 23:44:36	
+1551	silver key	sop_code	134	4206596	MD(0x10)	1993-04-15 23:44:36	
+1552	brass key.IMPT	import_dict	8	4206742	MT(0x0)	1993-04-15 23:44:36	
+1553	brass key.EXPT	export_dict	75	4206762	MT(0x0)	1993-04-15 23:44:36	
+1554	brass key	sop_code	134	4206849	MD(0x10)	1993-04-15 23:44:36	
+1555	copper key.IMPT	import_dict	8	4206995	MT(0x0)	1993-04-15 23:44:36	
+1556	copper key.EXPT	export_dict	64	4207015	MT(0x0)	1993-04-15 23:44:36	
+1557	copper key	sop_code	131	4207091	MD(0x10)	1993-04-15 23:44:36	
+1558	stone key.IMPT	import_dict	8	4207234	MT(0x0)	1993-04-15 23:44:36	
+1559	stone key.EXPT	export_dict	63	4207254	MT(0x0)	1993-04-15 23:44:36	
+1560	stone key	sop_code	131	4207329	MD(0x10)	1993-04-15 23:44:36	
+1561	chrome key.IMPT	import_dict	8	4207472	MT(0x0)	1993-04-15 23:44:36	
+1562	chrome key.EXPT	export_dict	64	4207492	MT(0x0)	1993-04-15 23:44:36	
+1563	chrome key	sop_code	131	4207568	MD(0x10)	1993-04-15 23:44:36	
+1564	crimson key.IMPT	import_dict	8	4207711	MT(0x0)	1993-04-15 23:44:36	
+1565	crimson key.EXPT	export_dict	65	4207731	MT(0x0)	1993-04-15 23:44:36	
+1566	crimson key	sop_code	131	4207808	MD(0x10)	1993-04-15 23:44:36	
+1567	book of seasons.IMPT	import_dict	24	4207951	MT(0x0)	1993-04-15 23:44:36	
+1568	book of seasons.EXPT	export_dict	81	4207987	MT(0x0)	1993-04-15 23:44:36	
+1569	book of seasons	sop_code	171	4208080	MD(0x10)	1993-04-15 23:44:36	
+1570	book of trobriand.IMPT	import_dict	24	4208263	MT(0x0)	1993-04-15 23:44:36	
+1571	book of trobriand.EXPT	export_dict	83	4208299	MT(0x0)	1993-04-15 23:44:36	
+1572	book of trobriand	sop_code	171	4208394	MD(0x10)	1993-04-15 23:44:36	
+1573	story scroll.IMPT	import_dict	24	4208577	MT(0x0)	1993-04-15 23:44:36	
+1574	story scroll.EXPT	export_dict	79	4208613	MT(0x0)	1993-04-15 23:44:36	
+1575	story scroll	sop_code	396	4208704	MD(0x10)	1993-04-15 23:44:38	
+1576	scrying glass.IMPT	import_dict	8	4209112	MT(0x0)	1993-04-15 23:44:38	
+1577	scrying glass.EXPT	export_dict	79	4209132	MT(0x0)	1993-04-15 23:44:38	
+1578	scrying glass	sop_code	143	4209223	MD(0x10)	1993-04-15 23:44:38	
+1579	potions.IMPT	import_dict	85	4209378	MT(0x0)	1993-04-15 23:44:38	
+1580	potions.EXPT	export_dict	61	4209475	MT(0x0)	1993-04-15 23:44:38	
+1581	potions	sop_code	36	4209548	MD(0x10)	1993-04-15 23:44:38	
+1582	potion/giant strength.IMPT	import_dict	8	4209596	MT(0x0)	1993-04-15 23:44:38	
+1583	potion/giant strength.EXPT	export_dict	87	4209616	MT(0x0)	1993-04-15 23:44:38	
+1584	potion/healing.IMPT	import_dict	23	4209715	MT(0x0)	1993-04-15 23:44:38	
+1585	potion/healing.EXPT	export_dict	80	4209750	MT(0x0)	1993-04-15 23:44:38	
+1586	potion/extra healing.IMPT	import_dict	23	4209842	MT(0x0)	1993-04-15 23:44:38	
+1587	potion/extra healing.EXPT	export_dict	86	4209877	MT(0x0)	1993-04-15 23:44:38	
+1588	potion/poison.IMPT	import_dict	8	4209975	MT(0x0)	1993-04-15 23:44:38	
+1589	potion/poison.EXPT	export_dict	79	4209995	MT(0x0)	1993-04-15 23:44:38	
+1590	potion/vitality.IMPT	import_dict	28	4210086	MT(0x0)	1993-04-15 23:44:38	
+1591	potion/vitality.EXPT	export_dict	81	4210126	MT(0x0)	1993-04-15 23:44:38	
+1592	potion/speed.IMPT	import_dict	8	4210219	MT(0x0)	1993-04-15 23:44:38	
+1593	potion/speed.EXPT	export_dict	78	4210239	MT(0x0)	1993-04-15 23:44:38	
+1594	potion/invisibility.IMPT	import_dict	8	4210329	MT(0x0)	1993-04-15 23:44:38	
+1595	potion/invisibility.EXPT	export_dict	85	4210349	MT(0x0)	1993-04-15 23:44:38	
+1596	potion/cure poison.IMPT	import_dict	8	4210446	MT(0x0)	1993-04-15 23:44:38	
+1597	potion/cure poison.EXPT	export_dict	84	4210466	MT(0x0)	1993-04-15 23:44:38	
+1598	magic items.IMPT	import_dict	8	4210562	MT(0x0)	1993-04-15 23:44:38	
+1599	magic items.EXPT	export_dict	128	4210582	MT(0x0)	1993-04-15 23:44:38	
+1600	necklace.IMPT	import_dict	24	4210722	MT(0x0)	1993-04-15 23:44:38	
+1601	necklace.EXPT	export_dict	74	4210758	MT(0x0)	1993-04-15 23:44:38	
+1602	necklace	sop_code	157	4210844	MD(0x10)	1993-04-15 23:44:38	
+1603	amulet.IMPT	import_dict	24	4211013	MT(0x0)	1993-04-15 23:44:38	
+1604	amulet.EXPT	export_dict	72	4211049	MT(0x0)	1993-04-15 23:44:38	
+1605	amulet	sop_code	157	4211133	MD(0x10)	1993-04-15 23:44:38	
+1606	scroll.IMPT	import_dict	47	4211302	MT(0x0)	1993-04-15 23:44:38	
+1607	scroll.EXPT	export_dict	72	4211361	MT(0x0)	1993-04-15 23:44:38	
+1608	wand.IMPT	import_dict	24	4211445	MT(0x0)	1993-04-15 23:44:38	
+1609	wand.EXPT	export_dict	70	4211481	MT(0x0)	1993-04-15 23:44:38	
+1610	spell missiles.IMPT	import_dict	371	4211563	MT(0x0)	1993-04-15 23:44:38	
+1611	spell missiles.EXPT	export_dict	148	4211946	MT(0x0)	1993-04-15 23:44:38	
+1612	spell missiles	sop_code	1514	4212106	MD(0x10)	1993-04-15 23:44:38	
+1613	hold person.IMPT	import_dict	125	4213632	MT(0x0)	1993-04-15 23:44:38	
+1614	hold person.EXPT	export_dict	78	4213769	MT(0x0)	1993-04-15 23:44:38	
+1615	hold person	sop_code	428	4213859	MD(0x10)	1993-04-15 23:44:38	
+1616	hold monster.IMPT	import_dict	112	4214299	MT(0x0)	1993-04-15 23:44:38	
+1617	hold monster.EXPT	export_dict	79	4214423	MT(0x0)	1993-04-15 23:44:38	
+1618	hold monster	sop_code	253	4214514	MD(0x10)	1993-04-15 23:44:38	
+1619	power word stun.IMPT	import_dict	112	4214779	MT(0x0)	1993-04-15 23:44:38	
+1620	power word stun.EXPT	export_dict	82	4214903	MT(0x0)	1993-04-15 23:44:38	
+1621	power word stun	sop_code	263	4214997	MD(0x10)	1993-04-15 23:44:38	
+1622	NPC	sop_code	9734	4215272	MD(0x10)	1993-04-15 23:44:46	
+1623	power word kill.IMPT	import_dict	146	4225018	MT(0x0)	1993-04-15 23:44:38	
+1624	power word kill.EXPT	export_dict	82	4225176	MT(0x0)	1993-04-15 23:44:38	
+1625	power word kill	sop_code	294	4225270	MD(0x10)	1993-04-15 23:44:38	
+1626	slow.IMPT	import_dict	112	4225576	MT(0x0)	1993-04-15 23:44:38	
+1627	slow.EXPT	export_dict	71	4225700	MT(0x0)	1993-04-15 23:44:38	
+1628	slow	sop_code	253	4225783	MD(0x10)	1993-04-15 23:44:38	
+1629	hold undead.IMPT	import_dict	112	4226048	MT(0x0)	1993-04-15 23:44:38	
+1630	hold undead.EXPT	export_dict	78	4226172	MT(0x0)	1993-04-15 23:44:38	
+1631	hold undead	sop_code	253	4226262	MD(0x10)	1993-04-15 23:44:38	
+1632	fire storm.IMPT	import_dict	59	4226527	MT(0x0)	1993-04-15 23:44:38	
+1633	fire storm.EXPT	export_dict	77	4226598	MT(0x0)	1993-04-15 23:44:38	
+1634	fire storm	sop_code	362	4226687	MD(0x10)	1993-04-15 23:44:38	
+1635	meteor swarm.IMPT	import_dict	59	4227061	MT(0x0)	1993-04-15 23:44:38	
+1636	meteor swarm.EXPT	export_dict	79	4227132	MT(0x0)	1993-04-15 23:44:38	
+1637	meteor swarm	sop_code	342	4227223	MD(0x10)	1993-04-15 23:44:38	
+1638	ice storm.IMPT	import_dict	59	4227577	MT(0x0)	1993-04-15 23:44:38	
+1639	ice storm.EXPT	export_dict	76	4227648	MT(0x0)	1993-04-15 23:44:38	
+1640	ice storm	sop_code	342	4227736	MD(0x10)	1993-04-15 23:44:38	
+1641	flame strike.IMPT	import_dict	8	4228090	MT(0x0)	1993-04-15 23:44:38	
+1642	flame strike.EXPT	export_dict	66	4228110	MT(0x0)	1993-04-15 23:44:38	
+1643	flame strike	sop_code	182	4228188	MD(0x10)	1993-04-15 23:44:38	
+1644	magic missile.IMPT	import_dict	29	4228382	MT(0x0)	1993-04-15 23:44:38	
+1645	magic missile.EXPT	export_dict	67	4228423	MT(0x0)	1993-04-15 23:44:38	
+1646	magic missile	sop_code	182	4228502	MD(0x10)	1993-04-15 23:44:38	
+1647	acid arrow.IMPT	import_dict	29	4228696	MT(0x0)	1993-04-15 23:44:38	
+1648	acid arrow.EXPT	export_dict	64	4228737	MT(0x0)	1993-04-15 23:44:38	
+1649	acid arrow	sop_code	177	4228813	MD(0x10)	1993-04-15 23:44:38	
+1650	fireball.IMPT	import_dict	29	4229002	MT(0x0)	1993-04-15 23:44:38	
+1651	fireball.EXPT	export_dict	62	4229043	MT(0x0)	1993-04-15 23:44:38	
+1652	fireball	sop_code	193	4229117	MD(0x10)	1993-04-15 23:44:38	
+1653	monster fireball.IMPT	import_dict	29	4229322	MT(0x0)	1993-04-15 23:44:38	
+1654	monster fireball.EXPT	export_dict	70	4229363	MT(0x0)	1993-04-15 23:44:38	
+1655	monster fireball	sop_code	178	4229445	MD(0x10)	1993-04-15 23:44:38	
+1656	chilling ray.IMPT	import_dict	29	4229635	MT(0x0)	1993-04-15 23:44:38	
+1657	chilling ray.EXPT	export_dict	66	4229676	MT(0x0)	1993-04-15 23:44:38	
+1658	chilling ray	sop_code	167	4229754	MD(0x10)	1993-04-15 23:44:38	
+1659	lightning bolt.IMPT	import_dict	29	4229933	MT(0x0)	1993-04-15 23:44:38	
+1660	lightning bolt.EXPT	export_dict	68	4229974	MT(0x0)	1993-04-15 23:44:38	
+1661	lightning bolt	sop_code	182	4230054	MD(0x10)	1993-04-15 23:44:38	
+1662	machine lightning.IMPT	import_dict	29	4230248	MT(0x0)	1993-04-15 23:44:38	
+1663	machine lightning.EXPT	export_dict	71	4230289	MT(0x0)	1993-04-15 23:44:38	
+1664	machine lightning	sop_code	193	4231016	MD(0x10)	1993-04-15 23:44:38	
+1665	monster lightning.IMPT	import_dict	29	4231221	MT(0x0)	1993-04-15 23:44:40	
+1666	monster lightning.EXPT	export_dict	71	4231262	MT(0x0)	1993-04-15 23:44:40	
+1667	monster lightning	sop_code	182	4231345	MD(0x10)	1993-04-15 23:44:40	
+1668	arms.IMPT	import_dict	61	4231539	MT(0x0)	1993-04-15 23:44:40	
+1669	arms.EXPT	export_dict	72	4231612	MT(0x0)	1993-04-15 23:44:40	
+1670	sling.IMPT	import_dict	33	4231696	MT(0x0)	1993-04-15 23:44:40	
+1671	sling.EXPT	export_dict	72	4231741	MT(0x0)	1993-04-15 23:44:40	
+1672	bows.IMPT	import_dict	108	4231825	MT(0x0)	1993-04-15 23:44:40	
+1673	bows.EXPT	export_dict	58	4231945	MT(0x0)	1993-04-15 23:44:40	
+1674	bows	sop_code	83	4232015	MD(0x10)	1993-04-15 23:44:40	
+1675	bow.IMPT	import_dict	8	4232110	MT(0x0)	1993-04-15 23:44:40	
+1676	bow.EXPT	export_dict	57	4232130	MT(0x0)	1993-04-15 23:44:40	
+1677	elven bow.IMPT	import_dict	8	4232199	MT(0x0)	1993-04-15 23:44:40	
+1678	elven bow.EXPT	export_dict	63	4232219	MT(0x0)	1993-04-15 23:44:40	
+1679	elven bow	sop_code	150	4232294	MD(0x10)	1993-04-15 23:44:40	
+1680	long bow.IMPT	import_dict	8	4232456	MT(0x0)	1993-04-15 23:44:40	
+1681	long bow.EXPT	export_dict	62	4232476	MT(0x0)	1993-04-15 23:44:40	
+1682	long bow	sop_code	150	4232550	MD(0x10)	1993-04-15 23:44:40	
+1683	composite bow.IMPT	import_dict	8	4232712	MT(0x0)	1993-04-15 23:44:40	
+1684	composite bow.EXPT	export_dict	67	4232732	MT(0x0)	1993-04-15 23:44:40	
+1685	composite bow	sop_code	150	4232811	MD(0x10)	1993-04-15 23:44:40	
+1686	weapons.IMPT	import_dict	197	4232973	MT(0x0)	1993-04-15 23:44:40	
+1687	weapons.EXPT	export_dict	100	4233182	MT(0x0)	1993-04-15 23:44:40	
+1688	weapons	sop_code	944	4233294	MD(0x10)	1993-04-15 23:44:40	
+1689	bare hands.IMPT	import_dict	48	4234250	MT(0x0)	1993-04-15 23:44:40	
+1690	bare hands.EXPT	export_dict	88	4234310	MT(0x0)	1993-04-15 23:44:40	
+1691	bare hands	sop_code	388	4234410	MD(0x10)	1993-04-15 23:44:40	
+1692	dart.IMPT	import_dict	8	4234810	MT(0x0)	1993-04-15 23:44:40	
+1693	dart.EXPT	export_dict	58	4234830	MT(0x0)	1993-04-15 23:44:40	
+1694	dart of hornet's nest.IMPT	import_dict	8	4234900	MT(0x0)	1993-04-15 23:44:40	
+1695	dart of hornet's nest.EXPT	export_dict	75	4234920	MT(0x0)	1993-04-15 23:44:40	
+1696	dart of hornet's nest	sop_code	241	4235007	MD(0x10)	1993-04-15 23:44:40	
+1697	dagger.IMPT	import_dict	8	4235260	MT(0x0)	1993-04-15 23:44:40	
+1698	dagger.EXPT	export_dict	60	4235280	MT(0x0)	1993-04-15 23:44:40	
+1699	rusty dagger.IMPT	import_dict	8	4235352	MT(0x0)	1993-04-15 23:44:40	
+1700	rusty dagger.EXPT	export_dict	66	4235372	MT(0x0)	1993-04-15 23:44:40	
+1701	rusty dagger	sop_code	236	4235450	MD(0x10)	1993-04-15 23:44:40	
+1702	magic dagger.IMPT	import_dict	8	4235698	MT(0x0)	1993-04-15 23:44:40	
+1703	magic dagger.EXPT	export_dict	66	4235718	MT(0x0)	1993-04-15 23:44:40	
+1704	magic dagger	sop_code	241	4235796	MD(0x10)	1993-04-15 23:44:40	
+1705	spear.IMPT	import_dict	8	4236049	MT(0x0)	1993-04-15 23:44:40	
+1706	spear.EXPT	export_dict	59	4236069	MT(0x0)	1993-04-15 23:44:40	
+1707	magic staff.IMPT	import_dict	8	4236140	MT(0x0)	1993-04-15 23:44:40	
+1708	magic staff.EXPT	export_dict	65	4236160	MT(0x0)	1993-04-15 23:44:40	
+1709	magic staff	sop_code	191	4236237	MD(0x10)	1993-04-15 23:44:40	
+1710	staff.IMPT	import_dict	8	4236440	MT(0x0)	1993-04-15 23:44:40	
+1711	staff.EXPT	export_dict	59	4236460	MT(0x0)	1993-04-15 23:44:40	
+1712	staff of life.IMPT	import_dict	8	4236531	MT(0x0)	1993-04-15 23:44:40	
+1713	staff of life.EXPT	export_dict	67	4236551	MT(0x0)	1993-04-15 23:44:40	
+1714	staff of life	sop_code	186	4236630	MD(0x10)	1993-04-15 23:44:40	
+1715	orb gem.IMPT	import_dict	8	4236828	MT(0x0)	1993-04-15 23:44:40	
+1716	orb gem.EXPT	export_dict	73	4236848	MT(0x0)	1993-04-15 23:44:40	
+1717	orb gem	sop_code	272	4236933	MD(0x10)	1993-04-15 23:44:40	
+1718	ginsu.IMPT	import_dict	8	4237217	MT(0x0)	1993-04-15 23:44:40	
+1719	ginsu.EXPT	export_dict	59	4237237	MT(0x0)	1993-04-15 23:44:40	
+1720	ginsu	sop_code	52	4237308	MD(0x10)	1993-04-15 23:44:40	
+1721	ocnor.IMPT	import_dict	8	4237372	MT(0x0)	1993-04-15 23:44:40	
+1722	ocnor.EXPT	export_dict	59	4237392	MT(0x0)	1993-04-15 23:44:40	
+1723	ocnor	sop_code	74	4237463	MD(0x10)	1993-04-15 23:44:40	
+1724	ronco.IMPT	import_dict	8	4237549	MT(0x0)	1993-04-15 23:44:40	
+1725	ronco.EXPT	export_dict	59	4237569	MT(0x0)	1993-04-15 23:44:40	
+1726	ronco	sop_code	74	4237640	MD(0x10)	1993-04-15 23:44:40	
+1727	short sword.IMPT	import_dict	8	4237726	MT(0x0)	1993-04-15 23:44:40	
+1728	short sword.EXPT	export_dict	65	4237746	MT(0x0)	1993-04-15 23:44:40	
+1729	rock.IMPT	import_dict	8	4237823	MT(0x0)	1993-04-15 23:44:40	
+1730	rock.EXPT	export_dict	58	4237843	MT(0x0)	1993-04-15 23:44:40	
+1731	flame blade.IMPT	import_dict	8	4237913	MT(0x0)	1993-04-15 23:44:40	
+1732	flame blade.EXPT	export_dict	65	4237933	MT(0x0)	1993-04-15 23:44:40	
+1733	flame blade	sop_code	190	4238010	MD(0x10)	1993-04-15 23:44:40	
+1734	shocking grasp.IMPT	import_dict	8	4238212	MT(0x0)	1993-04-15 23:44:40	
+1735	shocking grasp.EXPT	export_dict	68	4238232	MT(0x0)	1993-04-15 23:44:40	
+1736	shocking grasp	sop_code	185	4238312	MD(0x10)	1993-04-15 23:44:40	
+1737	vampiric touch.IMPT	import_dict	29	4238509	MT(0x0)	1993-04-15 23:44:40	
+1738	vampiric touch.EXPT	export_dict	68	4238550	MT(0x0)	1993-04-15 23:44:40	
+1739	vampiric touch	sop_code	225	4238630	MD(0x10)	1993-04-15 23:44:40	
+1740	spiritual hammer.IMPT	import_dict	8	4238867	MT(0x0)	1993-04-15 23:44:40	
+1741	spiritual hammer.EXPT	export_dict	70	4238887	MT(0x0)	1993-04-15 23:44:40	
+1742	spiritual hammer	sop_code	223	4238969	MD(0x10)	1993-04-15 23:44:40	
+1743	mordenkainen's sword.IMPT	import_dict	8	4239204	MT(0x0)	1993-04-15 23:44:40	
+1744	mordenkainen's sword.EXPT	export_dict	74	4239224	MT(0x0)	1993-04-15 23:44:40	
+1745	mordenkainen's sword	sop_code	195	4239310	MD(0x10)	1993-04-15 23:44:40	
+1746	bigby's clenched fist.IMPT	import_dict	8	4239517	MT(0x0)	1993-04-15 23:44:40	
+1747	bigby's clenched fist.EXPT	export_dict	75	4239537	MT(0x0)	1993-04-15 23:44:40	
+1748	bigby's clenched fist	sop_code	206	4239624	MD(0x10)	1993-04-15 23:44:40	
+1749	frostbite.IMPT	import_dict	8	4239842	MT(0x0)	1993-04-15 23:44:40	
+1750	frostbite.EXPT	export_dict	63	4239862	MT(0x0)	1993-04-15 23:44:40	
+1751	frostbite	sop_code	61	4239937	MD(0x10)	1993-04-15 23:44:40	
+1752	maggot.IMPT	import_dict	8	4240010	MT(0x0)	1993-04-15 23:44:40	
+1753	maggot.EXPT	export_dict	60	4240030	MT(0x0)	1993-04-15 23:44:40	
+1754	maggot	sop_code	52	4240102	MD(0x10)	1993-04-15 23:44:40	
+1755	mace.IMPT	import_dict	8	4240166	MT(0x0)	1993-04-15 23:44:40	
+1756	mace.EXPT	export_dict	58	4240186	MT(0x0)	1993-04-15 23:44:40	
+1757	flail.IMPT	import_dict	8	4240256	MT(0x0)	1993-04-15 23:44:40	
+1758	flail.EXPT	export_dict	59	4240276	MT(0x0)	1993-04-15 23:44:40	
+1759	mourning star.IMPT	import_dict	8	4240347	MT(0x0)	1993-04-15 23:44:40	
+1760	mourning star.EXPT	export_dict	67	4240367	MT(0x0)	1993-04-15 23:44:40	
+1761	mourning star	sop_code	52	4240446	MD(0x10)	1993-04-15 23:44:40	
+1762	black hammer.IMPT	import_dict	8	4240510	MT(0x0)	1993-04-15 23:44:40	
+1763	black hammer.EXPT	export_dict	66	4240530	MT(0x0)	1993-04-15 23:44:40	
+1764	black hammer	sop_code	232	4240608	MD(0x10)	1993-04-15 23:44:40	
+1765	hammer.IMPT	import_dict	8	4240852	MT(0x0)	1993-04-15 23:44:40	
+1766	hammer.EXPT	export_dict	60	4240872	MT(0x0)	1993-04-15 23:44:40	
+1767	hammer	sop_code	222	4240944	MD(0x10)	1993-04-15 23:44:40	
+1768	hammer of throwing.IMPT	import_dict	8	4241178	MT(0x0)	1993-04-15 23:44:40	
+1769	hammer of throwing.EXPT	export_dict	72	4241198	MT(0x0)	1993-04-15 23:44:40	
+1770	hammer of throwing	sop_code	232	4241282	MD(0x10)	1993-04-15 23:44:40	
+1771	soulhunter.IMPT	import_dict	8	4241526	MT(0x0)	1993-04-15 23:44:40	
+1772	soulhunter.EXPT	export_dict	64	4241546	MT(0x0)	1993-04-15 23:44:40	
+1773	soulhunter	sop_code	228	4241622	MD(0x10)	1993-04-15 23:44:40	
+1774	green crystal hammer.IMPT	import_dict	8	4241862	MT(0x0)	1993-04-15 23:44:42	
+1775	green crystal hammer.EXPT	export_dict	74	4241882	MT(0x0)	1993-04-15 23:44:42	
+1776	axe.IMPT	import_dict	8	4241968	MT(0x0)	1993-04-15 23:44:42	
+1777	axe.EXPT	export_dict	69	4241988	MT(0x0)	1993-04-15 23:44:42	
+1778	terminator.IMPT	import_dict	8	4242069	MT(0x0)	1993-04-15 23:44:42	
+1779	terminator.EXPT	export_dict	64	4242089	MT(0x0)	1993-04-15 23:44:42	
+1780	terminator	sop_code	52	4242165	MD(0x10)	1993-04-15 23:44:42	
+1781	drow cleaver.IMPT	import_dict	8	4242229	MT(0x0)	1993-04-15 23:44:42	
+1782	drow cleaver.EXPT	export_dict	66	4242249	MT(0x0)	1993-04-15 23:44:42	
+1783	drow cleaver	sop_code	52	4242327	MD(0x10)	1993-04-15 23:44:42	
+1784	club.IMPT	import_dict	8	4242391	MT(0x0)	1993-04-15 23:44:42	
+1785	club.EXPT	export_dict	58	4242411	MT(0x0)	1993-04-15 23:44:42	
+1786	club	sop_code	209	4242481	MD(0x10)	1993-04-15 23:44:42	
+1787	sceptre of kingly might.IMPT	import_dict	8	4242702	MT(0x0)	1993-04-15 23:44:42	
+1788	sceptre of kingly might.EXPT	export_dict	77	4242722	MT(0x0)	1993-04-15 23:44:42	
+1789	revko.IMPT	import_dict	8	4242811	MT(0x0)	1993-04-15 23:44:42	
+1790	revko.EXPT	export_dict	59	4242831	MT(0x0)	1993-04-15 23:44:42	
+1791	revko	sop_code	209	4242902	MD(0x10)	1993-04-15 23:44:42	
+1792	polearm.IMPT	import_dict	8	4243767	MT(0x0)	1993-04-15 23:44:42	
+1793	polearm.EXPT	export_dict	61	4243787	MT(0x0)	1993-04-15 23:44:42	
+1794	polearm	sop_code	208	4243860	MD(0x10)	1993-04-15 23:44:42	
+1795	zymoks.IMPT	import_dict	8	4244080	MT(0x0)	1993-04-15 23:44:42	
+1796	zymoks.EXPT	export_dict	60	4244100	MT(0x0)	1993-04-15 23:44:42	
+1797	zymoks	sop_code	52	4244172	MD(0x10)	1993-04-15 23:44:42	
+1798	halberd.IMPT	import_dict	8	4244236	MT(0x0)	1993-04-15 23:44:42	
+1799	halberd.EXPT	export_dict	61	4244256	MT(0x0)	1993-04-15 23:44:42	
+1800	long sword.IMPT	import_dict	8	4244329	MT(0x0)	1993-04-15 23:44:42	
+1801	long sword.EXPT	export_dict	64	4244349	MT(0x0)	1993-04-15 23:44:42	
+1802	nightstalker.IMPT	import_dict	8	4244425	MT(0x0)	1993-04-15 23:44:42	
+1803	nightstalker.EXPT	export_dict	66	4244445	MT(0x0)	1993-04-15 23:44:42	
+1804	nightstalker	sop_code	52	4244523	MD(0x10)	1993-04-15 23:44:42	
+1805	severious.IMPT	import_dict	8	4244587	MT(0x0)	1993-04-15 23:44:42	
+1806	severious.EXPT	export_dict	63	4244607	MT(0x0)	1993-04-15 23:44:42	
+1807	severious	sop_code	61	4244682	MD(0x10)	1993-04-15 23:44:42	
+1808	slasher.IMPT	import_dict	8	4244755	MT(0x0)	1993-04-15 23:44:42	
+1809	slasher.EXPT	export_dict	61	4244775	MT(0x0)	1993-04-15 23:44:42	
+1810	slasher	sop_code	61	4244848	MD(0x10)	1993-04-15 23:44:42	
+1811	elven long sword.IMPT	import_dict	8	4244921	MT(0x0)	1993-04-15 23:44:42	
+1812	elven long sword.EXPT	export_dict	70	4244941	MT(0x0)	1993-04-15 23:44:42	
+1813	elven long sword	sop_code	201	4245023	MD(0x10)	1993-04-15 23:44:42	
+1814	two-handed sword.IMPT	import_dict	8	4245236	MT(0x0)	1993-04-15 23:44:42	
+1815	two-handed sword.EXPT	export_dict	70	4245256	MT(0x0)	1993-04-15 23:44:42	
+1816	shadow's bane.IMPT	import_dict	30	4245338	MT(0x0)	1993-04-15 23:44:42	
+1817	shadow's bane.EXPT	export_dict	79	4245380	MT(0x0)	1993-04-15 23:44:42	
+1818	shadow's bane	sop_code	113	4245471	MD(0x10)	1993-04-15 23:44:42	
+1819	nytzor.IMPT	import_dict	8	4245596	MT(0x0)	1993-04-15 23:44:42	
+1820	nytzor.EXPT	export_dict	60	4245616	MT(0x0)	1993-04-15 23:44:42	
+1821	nytzor	sop_code	61	4245688	MD(0x10)	1993-04-15 23:44:42	
+1822	arrow.IMPT	import_dict	8	4245761	MT(0x0)	1993-04-15 23:44:42	
+1823	arrow.EXPT	export_dict	59	4245781	MT(0x0)	1993-04-15 23:44:42	
+1824	elven arrow.IMPT	import_dict	8	4245852	MT(0x0)	1993-04-15 23:44:42	
+1825	elven arrow.EXPT	export_dict	65	4245872	MT(0x0)	1993-04-15 23:44:42	
+1826	elven arrow	sop_code	218	4245949	MD(0x10)	1993-04-15 23:44:42	
+1827	blessed arrow.IMPT	import_dict	8	4246179	MT(0x0)	1993-04-15 23:44:42	
+1828	blessed arrow.EXPT	export_dict	67	4246199	MT(0x0)	1993-04-15 23:44:42	
+1829	blessed arrow	sop_code	218	4246278	MD(0x10)	1993-04-15 23:44:42	
+1830	armor.IMPT	import_dict	43	4246508	MT(0x0)	1993-04-15 23:44:42	
+1831	armor.EXPT	export_dict	59	4246563	MT(0x0)	1993-04-15 23:44:42	
+1832	armor	sop_code	43	4246634	MD(0x10)	1993-04-15 23:44:42	
+1833	chain mail.IMPT	import_dict	8	4246689	MT(0x0)	1993-04-15 23:44:42	
+1834	chain mail.EXPT	export_dict	64	4246709	MT(0x0)	1993-04-15 23:44:42	
+1835	scale mail.IMPT	import_dict	8	4246785	MT(0x0)	1993-04-15 23:44:42	
+1836	scale mail.EXPT	export_dict	64	4246805	MT(0x0)	1993-04-15 23:44:42	
+1837	elven chain mail.IMPT	import_dict	8	4246881	MT(0x0)	1993-04-15 23:44:42	
+1838	elven chain mail.EXPT	export_dict	70	4246901	MT(0x0)	1993-04-15 23:44:42	
+1839	elven chain mail	sop_code	173	4246983	MD(0x10)	1993-04-15 23:44:42	
+1840	plate mail.IMPT	import_dict	8	4247168	MT(0x0)	1993-04-15 23:44:42	
+1841	plate mail.EXPT	export_dict	64	4247188	MT(0x0)	1993-04-15 23:44:42	
+1842	plate mail of great beauty.IMPT	import_dict	8	4247264	MT(0x0)	1993-04-15 23:44:42	
+1843	plate mail of great beauty.EXPT	export_dict	80	4247284	MT(0x0)	1993-04-15 23:44:42	
+1844	plate mail of great beauty	sop_code	169	4247376	MD(0x10)	1993-04-15 23:44:42	
+1845	dragonskin armor.IMPT	import_dict	8	4247557	MT(0x0)	1993-04-15 23:44:42	
+1846	dragonskin armor.EXPT	export_dict	70	4247577	MT(0x0)	1993-04-15 23:44:42	
+1847	dragonskin armor	sop_code	169	4247659	MD(0x10)	1993-04-15 23:44:42	
+1848	leather armor.IMPT	import_dict	8	4247840	MT(0x0)	1993-04-15 23:44:42	
+1849	leather armor.EXPT	export_dict	67	4247860	MT(0x0)	1993-04-15 23:44:42	
+1850	robe.IMPT	import_dict	8	4247939	MT(0x0)	1993-04-15 23:44:42	
+1851	robe.EXPT	export_dict	58	4247959	MT(0x0)	1993-04-15 23:44:42	
+1852	cloak of protection.IMPT	import_dict	8	4248029	MT(0x0)	1993-04-15 23:44:42	
+1853	cloak of protection.EXPT	export_dict	73	4248049	MT(0x0)	1993-04-15 23:44:42	
+1854	jhona's cloak of protection.IMPT	import_dict	8	4248134	MT(0x0)	1993-04-15 23:44:42	
+1855	jhona's cloak of protection.EXPT	export_dict	81	4248154	MT(0x0)	1993-04-15 23:44:42	
+1856	jhona's cloak of protection	sop_code	155	4248247	MD(0x10)	1993-04-15 23:44:42	
+1857	cloak.IMPT	import_dict	8	4248414	MT(0x0)	1993-04-15 23:44:42	
+1858	cloak.EXPT	export_dict	59	4248434	MT(0x0)	1993-04-15 23:44:42	
+1859	cloak	sop_code	155	4248505	MD(0x10)	1993-04-15 23:44:42	
+1860	bracers of protection.IMPT	import_dict	8	4248672	MT(0x0)	1993-04-15 23:44:42	
+1861	bracers of protection.EXPT	export_dict	75	4248692	MT(0x0)	1993-04-15 23:44:42	
+1862	ring/protection.IMPT	import_dict	8	4248779	MT(0x0)	1993-04-15 23:44:42	
+1863	ring/protection.EXPT	export_dict	69	4248799	MT(0x0)	1993-04-15 23:44:42	
+1864	helm.IMPT	import_dict	8	4248880	MT(0x0)	1993-04-15 23:44:42	
+1865	helm.EXPT	export_dict	58	4248900	MT(0x0)	1993-04-15 23:44:42	
+1866	shield.IMPT	import_dict	8	4248970	MT(0x0)	1993-04-15 23:44:42	
+1867	shield.EXPT	export_dict	60	4248990	MT(0x0)	1993-04-15 23:44:42	
+1868	chrome shield.IMPT	import_dict	8	4249062	MT(0x0)	1993-04-15 23:44:42	
+1869	chrome shield.EXPT	export_dict	67	4249082	MT(0x0)	1993-04-15 23:44:42	
+1870	chrome shield	sop_code	167	4249161	MD(0x10)	1993-04-15 23:44:42	
+1871	drow shield.IMPT	import_dict	8	4249340	MT(0x0)	1993-04-15 23:44:42	
+1872	drow shield.EXPT	export_dict	65	4249360	MT(0x0)	1993-04-15 23:44:42	
+1873	drow shield	sop_code	167	4249437	MD(0x10)	1993-04-15 23:44:42	
+1874	black shield.IMPT	import_dict	8	4249616	MT(0x0)	1993-04-15 23:44:42	
+1875	black shield.EXPT	export_dict	66	4249636	MT(0x0)	1993-04-15 23:44:42	
+1876	black shield	sop_code	167	4249714	MD(0x10)	1993-04-15 23:44:42	
+1877	sun mask.IMPT	import_dict	8	4249893	MT(0x0)	1993-04-15 23:44:42	
+1878	sun mask.EXPT	export_dict	62	4249913	MT(0x0)	1993-04-15 23:44:42	
+1879	sun mask	sop_code	70	4249987	MD(0x10)	1993-04-15 23:44:42	
+1880	elven shield.IMPT	import_dict	8	4250069	MT(0x0)	1993-04-15 23:44:42	
+1881	elven shield.EXPT	export_dict	66	4250089	MT(0x0)	1993-04-15 23:44:42	
+1882	elven shield	sop_code	167	4250167	MD(0x10)	1993-04-15 23:44:42	
+1883	dwarven shield.IMPT	import_dict	8	4250346	MT(0x0)	1993-04-15 23:44:42	
+1884	dwarven shield.EXPT	export_dict	68	4250366	MT(0x0)	1993-04-15 23:44:42	
+1885	dwarven shield	sop_code	167	4250446	MD(0x10)	1993-04-15 23:44:42	
+1886	ornate shield.IMPT	import_dict	8	4250625	MT(0x0)	1993-04-15 23:44:42	
+1887	ornate shield.EXPT	export_dict	67	4250645	MT(0x0)	1993-04-15 23:44:42	
+1888	ornate shield	sop_code	167	4250724	MD(0x10)	1993-04-15 23:44:42	
+1889	splint mail.IMPT	import_dict	8	4250903	MT(0x0)	1993-04-15 23:44:42	
+1890	splint mail.EXPT	export_dict	65	4250923	MT(0x0)	1993-04-15 23:44:42	
+1891	splint mail	sop_code	168	4251000	MD(0x10)	1993-04-15 23:44:42	
+1892	banded mail.IMPT	import_dict	8	4251180	MT(0x0)	1993-04-15 23:44:42	
+1893	banded mail.EXPT	export_dict	65	4251200	MT(0x0)	1993-04-15 23:44:42	
+1894	NPC.IMPT	import_dict	807	4251277	MT(0x0)	1993-04-15 23:44:46	
+1895	NPC.EXPT	export_dict	531	4252096	MT(0x0)	1993-04-15 23:44:46	
+1896	feyr.IMPT	import_dict	23	4252639	MT(0x0)	1993-04-15 23:44:46	
+1897	feyr.EXPT	export_dict	58	4252674	MT(0x0)	1993-04-15 23:44:46	
+1898	feyr	sop_code	256	4252744	MD(0x10)	1993-04-15 23:44:46	
+1899	minotaur.IMPT	import_dict	8	4253012	MT(0x0)	1993-04-15 23:44:46	
+1900	minotaur.EXPT	export_dict	62	4253032	MT(0x0)	1993-04-15 23:44:46	
+1901	minotaur	sop_code	230	4253106	MD(0x10)	1993-04-15 23:44:46	
+1902	sword wraith.IMPT	import_dict	8	4253348	MT(0x0)	1993-04-15 23:44:46	
+1903	sword wraith.EXPT	export_dict	66	4253368	MT(0x0)	1993-04-15 23:44:46	
+1904	sword wraith	sop_code	249	4253446	MD(0x10)	1993-04-15 23:44:46	
+1905	undead beast.IMPT	import_dict	8	4253707	MT(0x0)	1993-04-15 23:44:46	
+1906	undead beast.EXPT	export_dict	66	4253727	MT(0x0)	1993-04-15 23:44:46	
+1907	undead beast	sop_code	248	4253805	MD(0x10)	1993-04-15 23:44:46	
+1908	shadow.IMPT	import_dict	8	4254065	MT(0x0)	1993-04-15 23:44:46	
+1909	shadow.EXPT	export_dict	60	4254085	MT(0x0)	1993-04-15 23:44:46	
+1910	shadow	sop_code	254	4254157	MD(0x10)	1993-04-15 23:44:46	
+1911	chimera.IMPT	import_dict	8	4254423	MT(0x0)	1993-04-15 23:44:46	
+1912	chimera.EXPT	export_dict	73	4254443	MT(0x0)	1993-04-15 23:44:46	
+1913	chimera	sop_code	270	4254528	MD(0x10)	1993-04-15 23:44:46	
+1914	hag.IMPT	import_dict	8	4254810	MT(0x0)	1993-04-15 23:44:46	
+1915	hag.EXPT	export_dict	57	4254830	MT(0x0)	1993-04-15 23:44:46	
+1916	hag	sop_code	240	4254899	MD(0x10)	1993-04-15 23:44:46	
+1917	watch ghost.IMPT	import_dict	8	4255151	MT(0x0)	1993-04-15 23:44:46	
+1918	watch ghost.EXPT	export_dict	77	4255171	MT(0x0)	1993-04-15 23:44:46	
+1919	watch ghost	sop_code	283	4255260	MD(0x10)	1993-04-15 23:44:46	
+1920	ogre slug.IMPT	import_dict	8	4256199	MT(0x0)	1993-04-15 23:44:46	
+1921	ogre slug.EXPT	export_dict	63	4256219	MT(0x0)	1993-04-15 23:44:46	
+1922	ogre slug	sop_code	238	4256294	MD(0x10)	1993-04-15 23:44:46	
+1923	steel shadow.IMPT	import_dict	8	4256544	MT(0x0)	1993-04-15 23:44:46	
+1924	steel shadow.EXPT	export_dict	66	4256564	MT(0x0)	1993-04-15 23:44:46	
+1925	steel shadow	sop_code	248	4256642	MD(0x10)	1993-04-15 23:44:46	
+1926	wight.IMPT	import_dict	8	4256902	MT(0x0)	1993-04-15 23:44:46	
+1927	wight.EXPT	export_dict	59	4256922	MT(0x0)	1993-04-15 23:44:46	
+1928	wight	sop_code	258	4256993	MD(0x10)	1993-04-15 23:44:46	
+1929	scaladar.IMPT	import_dict	31	4257263	MT(0x0)	1993-04-15 23:44:46	
+1930	scaladar.EXPT	export_dict	74	4257306	MT(0x0)	1993-04-15 23:44:46	
+1931	scaladar	sop_code	329	4257392	MD(0x10)	1993-04-15 23:44:46	
+1932	troll.IMPT	import_dict	8	4257733	MT(0x0)	1993-04-15 23:44:46	
+1933	troll.EXPT	export_dict	59	4257753	MT(0x0)	1993-04-15 23:44:46	
+1934	troll	sop_code	246	4257824	MD(0x10)	1993-04-15 23:44:46	
+1935	wyvern.IMPT	import_dict	8	4258082	MT(0x0)	1993-04-15 23:44:46	
+1936	wyvern.EXPT	export_dict	60	4258102	MT(0x0)	1993-04-15 23:44:46	
+1937	wyvern	sop_code	247	4258174	MD(0x10)	1993-04-15 23:44:46	
+1938	grey pudding.IMPT	import_dict	8	4258433	MT(0x0)	1993-04-15 23:44:46	
+1939	grey pudding.EXPT	export_dict	66	4258453	MT(0x0)	1993-04-15 23:44:46	
+1940	grey pudding	sop_code	253	4258531	MD(0x10)	1993-04-15 23:44:46	
+1941	warrior shade.IMPT	import_dict	8	4258796	MT(0x0)	1993-04-15 23:44:46	
+1942	warrior shade.EXPT	export_dict	67	4258816	MT(0x0)	1993-04-15 23:44:46	
+1943	warrior shade	sop_code	235	4258895	MD(0x10)	1993-04-15 23:44:46	
+1944	wizard shade.IMPT	import_dict	8	4259142	MT(0x0)	1993-04-15 23:44:46	
+1945	wizard shade.EXPT	export_dict	66	4259162	MT(0x0)	1993-04-15 23:44:46	
+1946	wizard shade	sop_code	232	4259240	MD(0x10)	1993-04-15 23:44:46	
+1947	shambling mound.IMPT	import_dict	8	4259484	MT(0x0)	1993-04-15 23:44:46	
+1948	shambling mound.EXPT	export_dict	69	4259504	MT(0x0)	1993-04-15 23:44:46	
+1949	shambling mound	sop_code	257	4259585	MD(0x10)	1993-04-15 23:44:46	
+1950	bone naga.IMPT	import_dict	8	4259854	MT(0x0)	1993-04-15 23:44:46	
+1951	bone naga.EXPT	export_dict	75	4259874	MT(0x0)	1993-04-15 23:44:46	
+1952	bone naga	sop_code	284	4259961	MD(0x10)	1993-04-15 23:44:46	
+1953	spirit naga.IMPT	import_dict	8	4260257	MT(0x0)	1993-04-15 23:44:46	
+1954	spirit naga.EXPT	export_dict	65	4260277	MT(0x0)	1993-04-15 23:44:46	
+1955	spirit naga	sop_code	239	4260354	MD(0x10)	1993-04-15 23:44:46	
+1956	groaning spirit.IMPT	import_dict	8	4260605	MT(0x0)	1993-04-15 23:44:46	
+1957	groaning spirit.EXPT	export_dict	69	4260625	MT(0x0)	1993-04-15 23:44:46	
+1958	groaning spirit	sop_code	252	4260706	MD(0x10)	1993-04-15 23:44:46	
+1959	death knight.IMPT	import_dict	31	4260970	MT(0x0)	1993-04-15 23:44:46	
+1960	death knight.EXPT	export_dict	78	4261013	MT(0x0)	1993-04-15 23:44:46	
+1961	death knight	sop_code	260	4261103	MD(0x10)	1993-04-15 23:44:46	
+1962	shadow hound.IMPT	import_dict	8	4261375	MT(0x0)	1993-04-15 23:44:46	
+1963	shadow hound.EXPT	export_dict	66	4261395	MT(0x0)	1993-04-15 23:44:46	
+1964	shadow hound	sop_code	233	4261473	MD(0x10)	1993-04-15 23:44:46	
+1965	water weird.IMPT	import_dict	8	4261718	MT(0x0)	1993-04-15 23:44:46	
+1966	water weird.EXPT	export_dict	65	4261738	MT(0x0)	1993-04-15 23:44:46	
+1967	water weird	sop_code	237	4261815	MD(0x10)	1993-04-15 23:44:46	
+1968	lich.IMPT	import_dict	8	4262064	MT(0x0)	1993-04-15 23:44:46	
+1969	lich.EXPT	export_dict	70	4262084	MT(0x0)	1993-04-15 23:44:46	
+1970	lich	sop_code	274	4262166	MD(0x10)	1993-04-15 23:44:46	
+1971	lich image.IMPT	import_dict	30	4262452	MT(0x0)	1993-04-15 23:44:46	
+1972	lich image.EXPT	export_dict	75	4262494	MT(0x0)	1993-04-15 23:44:46	
+1973	lich image	sop_code	245	4262581	MD(0x10)	1993-04-15 23:44:46	
+1974	flar.IMPT	import_dict	8	4262838	MT(0x0)	1993-04-15 23:44:46	
+1975	flar.EXPT	export_dict	58	4262858	MT(0x0)	1993-04-15 23:44:46	
+1976	flar	sop_code	236	4262928	MD(0x10)	1993-04-15 23:44:46	
+1977	earth elemental.IMPT	import_dict	8	4263176	MT(0x0)	1993-04-15 23:44:48	
+1978	earth elemental.EXPT	export_dict	69	4263196	MT(0x0)	1993-04-15 23:44:48	
+1979	earth elemental	sop_code	238	4263277	MD(0x10)	1993-04-15 23:44:48	
+1980	slithermorph.IMPT	import_dict	8	4263527	MT(0x0)	1993-04-15 23:44:48	
+1981	slithermorph.EXPT	export_dict	66	4263547	MT(0x0)	1993-04-15 23:44:48	
+1982	slithermorph	sop_code	247	4263625	MD(0x10)	1993-04-15 23:44:48	
+1983	water elemental.IMPT	import_dict	8	4263884	MT(0x0)	1993-04-15 23:44:48	
+1984	water elemental.EXPT	export_dict	69	4263904	MT(0x0)	1993-04-15 23:44:48	
+1985	water elemental	sop_code	238	4263985	MD(0x10)	1993-04-15 23:44:48	
+1986	big evil bad guy.IMPT	import_dict	162	4264235	MT(0x0)	1993-04-15 23:44:48	
+1987	big evil bad guy.EXPT	export_dict	95	4264409	MT(0x0)	1993-04-15 23:44:48	
+1988	big evil bad guy	sop_code	423	4264516	MD(0x10)	1993-04-15 23:44:48	
+1989	grave mist.IMPT	import_dict	8	4264951	MT(0x0)	1993-04-15 23:44:48	
+1990	grave mist.EXPT	export_dict	64	4264971	MT(0x0)	1993-04-15 23:44:48	
+1991	grave mist	sop_code	264	4265047	MD(0x10)	1993-04-15 23:44:48	
+1992	features.IMPT	import_dict	472	4265323	MT(0x0)	1993-06-25 23:44:20	
+1993	features.EXPT	export_dict	368	4265807	MT(0x0)	1993-06-25 23:44:20	
+1994	features	sop_code	1846	4266187	MD(0x10)	1993-06-25 23:44:20	
+1995	mausoleum plaque.IMPT	import_dict	52	4268045	MT(0x0)	1993-06-25 23:44:20	
+1996	mausoleum plaque.EXPT	export_dict	83	4268109	MT(0x0)	1993-06-25 23:44:20	
+1997	mausoleum plaque	sop_code	166	4268204	MD(0x10)	1993-06-25 23:44:20	
+1998	ruins plaque.IMPT	import_dict	8	4268382	MT(0x0)	1993-06-25 23:44:20	
+1999	ruins plaque.EXPT	export_dict	66	4268402	MT(0x0)	1993-06-25 23:44:20	
+2000	ruins plaque	sop_code	91	4268480	MD(0x10)	1993-06-25 23:44:20	
+2001	marble plaque.IMPT	import_dict	8	4268583	MT(0x0)	1993-06-25 23:44:20	
+2002	marble plaque.EXPT	export_dict	67	4268603	MT(0x0)	1993-06-25 23:44:20	
+2003	marble plaque	sop_code	92	4268682	MD(0x10)	1993-06-25 23:44:20	
+2004	temple censer.IMPT	import_dict	64	4268786	MT(0x0)	1993-06-25 23:44:20	
+2005	temple censer.EXPT	export_dict	81	4268862	MT(0x0)	1993-06-25 23:44:20	
+2006	temple censer	sop_code	194	4268955	MD(0x10)	1993-06-25 23:44:20	
+2007	temple font.IMPT	import_dict	100	4269161	MT(0x0)	1993-06-25 23:44:20	
+2008	temple font.EXPT	export_dict	79	4269273	MT(0x0)	1993-06-25 23:44:20	
+2009	temple font	sop_code	250	4269364	MD(0x10)	1993-06-25 23:44:20	
+2010	temple fountain.IMPT	import_dict	30	4269626	MT(0x0)	1993-06-25 23:44:20	
+2011	temple fountain.EXPT	export_dict	96	4269668	MT(0x0)	1993-06-25 23:44:20	
+2012	temple fountain	sop_code	242	4269776	MD(0x10)	1993-06-25 23:44:20	
+2013	temple statue.IMPT	import_dict	30	4270030	MT(0x0)	1993-06-25 23:44:20	
+2014	temple statue.EXPT	export_dict	81	4270072	MT(0x0)	1993-06-25 23:44:20	
+2015	temple statue	sop_code	175	4270165	MD(0x10)	1993-06-25 23:44:20	
+2016	mausoleum secret button.IMPT	import_dict	31	4270352	MT(0x0)	1993-06-25 23:44:20	
+2017	mausoleum secret button.EXPT	export_dict	90	4270395	MT(0x0)	1993-06-25 23:44:20	
+2018	mausoleum secret button	sop_code	89	4270497	MD(0x10)	1993-06-25 23:44:20	
+2019	marble secret button.IMPT	import_dict	31	4270598	MT(0x0)	1993-06-25 23:44:20	
+2020	marble secret button.EXPT	export_dict	87	4270641	MT(0x0)	1993-06-25 23:44:20	
+2021	marble secret button	sop_code	94	4270740	MD(0x10)	1993-06-25 23:44:20	
+2022	mausoleum nameplate.IMPT	import_dict	8	4270846	MT(0x0)	1993-06-25 23:44:20	
+2023	mausoleum nameplate.EXPT	export_dict	73	4270866	MT(0x0)	1993-06-25 23:44:20	
+2024	mausoleum nameplate	sop_code	92	4270951	MD(0x10)	1993-06-25 23:44:20	
+2025	ruins statue.IMPT	import_dict	60	4271055	MT(0x0)	1993-06-25 23:44:20	
+2026	ruins statue.EXPT	export_dict	79	4271127	MT(0x0)	1993-06-25 23:44:20	
+2027	ruins statue	sop_code	141	4271218	MD(0x10)	1993-06-25 23:44:20	
+2028	solid wall.IMPT	import_dict	170	4271371	MT(0x0)	1993-06-25 23:44:20	
+2029	solid wall.EXPT	export_dict	121	4271553	MT(0x0)	1993-06-25 23:44:20	
+2030	solid wall	sop_code	422	4271686	MD(0x10)	1993-06-25 23:44:20	
+2031	mausoleum glass wall.IMPT	import_dict	8	4272120	MT(0x0)	1993-06-25 23:44:20	
+2032	mausoleum glass wall.EXPT	export_dict	74	4272140	MT(0x0)	1993-06-25 23:44:20	
+2033	mausoleum glass wall	sop_code	69	4272226	MD(0x10)	1993-06-25 23:44:20	
+2034	marble ice wall.IMPT	import_dict	8	4272307	MT(0x0)	1993-06-25 23:44:20	
+2035	marble ice wall.EXPT	export_dict	69	4272327	MT(0x0)	1993-06-25 23:44:20	
+2036	marble ice wall	sop_code	69	4272408	MD(0x10)	1993-06-25 23:44:20	
+2037	marble floor spike trap.IMPT	import_dict	158	4272489	MT(0x0)	1993-06-25 23:44:20	
+2038	marble floor spike trap.EXPT	export_dict	144	4272659	MT(0x0)	1993-06-25 23:44:20	
+2039	marble floor spike trap	sop_code	332	4272815	MD(0x10)	1993-06-25 23:44:20	
+2040	illusionary wall.IMPT	import_dict	72	4273159	MT(0x0)	1993-06-25 23:44:20	
+2041	illusionary wall.EXPT	export_dict	83	4273243	MT(0x0)	1993-06-25 23:44:20	
+2042	illusionary wall	sop_code	165	4273338	MD(0x10)	1993-06-25 23:44:20	
+2043	mausoleum drawers.IMPT	import_dict	51	4273515	MT(0x0)	1993-06-25 23:44:20	
+2044	mausoleum drawers.EXPT	export_dict	98	4273578	MT(0x0)	1993-06-25 23:44:20	
+2045	mausoleum drawers	sop_code	203	4273688	MD(0x10)	1993-06-25 23:44:20	
+2046	mausoleum pedestal.IMPT	import_dict	30	4273903	MT(0x0)	1993-06-25 23:44:20	
+2047	mausoleum pedestal.EXPT	export_dict	86	4273945	MT(0x0)	1993-06-25 23:44:20	
+2048	mausoleum pedestal	sop_code	347	4274687	MD(0x10)	1993-06-25 23:44:20	
+2049	ruins rubble.IMPT	import_dict	43	4275046	MT(0x0)	1993-06-25 23:44:22	
+2050	ruins rubble.EXPT	export_dict	79	4275101	MT(0x0)	1993-06-25 23:44:22	
+2051	ruins rubble	sop_code	113	4275192	MD(0x10)	1993-06-25 23:44:22	
+2052	grave.IMPT	import_dict	312	4275317	MT(0x0)	1993-06-25 23:44:22	
+2053	grave.EXPT	export_dict	103	4275641	MT(0x0)	1993-06-25 23:44:22	
+2054	grave	sop_code	333	4275756	MD(0x10)	1993-06-25 23:44:22	
+2055	tree.IMPT	import_dict	232	4276101	MT(0x0)	1993-06-25 23:44:22	
+2056	tree.EXPT	export_dict	86	4276345	MT(0x0)	1993-06-25 23:44:22	
+2057	tree	sop_code	239	4276443	MD(0x10)	1993-06-25 23:44:22	
+2058	movable trees.IMPT	import_dict	195	4276694	MT(0x0)	1993-06-25 23:44:22	
+2059	movable trees.EXPT	export_dict	151	4276901	MT(0x0)	1993-06-25 23:44:22	
+2060	movable trees	sop_code	723	4277064	MD(0x10)	1993-06-25 23:44:22	
+2061	mausoleum gunk.IMPT	import_dict	78	4277799	MT(0x0)	1993-06-25 23:44:22	
+2062	mausoleum gunk.EXPT	export_dict	93	4277889	MT(0x0)	1993-06-25 23:44:22	
+2063	mausoleum gunk	sop_code	166	4277994	MD(0x10)	1993-06-25 23:44:22	
+2064	maze passage.IMPT	import_dict	265	4278172	MT(0x0)	1993-06-25 23:44:22	
+2065	maze passage.EXPT	export_dict	81	4278449	MT(0x0)	1993-06-25 23:44:22	
+2066	maze passage	sop_code	1266	4278542	MD(0x10)	1993-06-25 23:44:22	
+2067	temple dart hole	sop_code	85	4279820	MD(0x10)	1993-06-25 23:44:22	
+2068	temple dart hole.IMPT	import_dict	23	4279917	MT(0x0)	1993-06-25 23:44:22	
+2069	temple dart hole.EXPT	export_dict	82	4279952	MT(0x0)	1993-06-25 23:44:22	
+2070	mausoleum ceiling pit.IMPT	import_dict	8	4280046	MT(0x0)	1993-06-25 23:44:22	
+2071	mausoleum ceiling pit.EXPT	export_dict	75	4280066	MT(0x0)	1993-06-25 23:44:22	
+2072	mausoleum ceiling pit	sop_code	77	4280153	MD(0x10)	1993-06-25 23:44:22	
+2073	mausoleum illusionary pit.IMPT	import_dict	8	4280242	MT(0x0)	1993-06-25 23:44:22	
+2074	mausoleum illusionary pit.EXPT	export_dict	79	4280262	MT(0x0)	1993-06-25 23:44:22	
+2075	mausoleum illusionary pit	sop_code	77	4280353	MD(0x10)	1993-06-25 23:44:22	
+2076	mausoleum wall spikes.IMPT	import_dict	8	4280442	MT(0x0)	1993-06-25 23:44:22	
+2077	mausoleum wall spikes.EXPT	export_dict	75	4280462	MT(0x0)	1993-06-25 23:44:22	
+2078	mausoleum wall spikes	sop_code	77	4280549	MD(0x10)	1993-06-25 23:44:22	
+2079	marble wall spike holes.IMPT	import_dict	8	4280638	MT(0x0)	1993-06-25 23:44:22	
+2080	marble wall spike holes.EXPT	export_dict	77	4280658	MT(0x0)	1993-06-25 23:44:22	
+2081	marble wall spike holes	sop_code	77	4280747	MD(0x10)	1993-06-25 23:44:22	
+2082	marble valve.IMPT	import_dict	43	4280836	MT(0x0)	1993-06-25 23:44:22	
+2083	marble valve.EXPT	export_dict	79	4280891	MT(0x0)	1993-06-25 23:44:22	
+2084	marble valve	sop_code	106	4280982	MD(0x10)	1993-06-25 23:44:22	
+2085	monster wall.IMPT	import_dict	8	4281100	MT(0x0)	1993-06-25 23:44:22	
+2086	monster wall.EXPT	export_dict	66	4281120	MT(0x0)	1993-06-25 23:44:22	
+2087	monster wall	sop_code	99	4281198	MD(0x10)	1993-06-25 23:44:22	
+2088	marble air tapestry.IMPT	import_dict	43	4281309	MT(0x0)	1993-06-25 23:44:22	
+2089	marble air tapestry.EXPT	export_dict	86	4281364	MT(0x0)	1993-06-25 23:44:22	
+2090	marble air tapestry	sop_code	106	4281462	MD(0x10)	1993-06-25 23:44:22	
+2091	marble fire tapestry.IMPT	import_dict	43	4281580	MT(0x0)	1993-06-25 23:44:22	
+2092	marble fire tapestry.EXPT	export_dict	87	4281635	MT(0x0)	1993-06-25 23:44:22	
+2093	marble fire tapestry	sop_code	106	4281734	MD(0x10)	1993-06-25 23:44:22	
+2094	marble water tapestry.IMPT	import_dict	43	4281852	MT(0x0)	1993-06-25 23:44:22	
+2095	marble water tapestry.EXPT	export_dict	88	4281907	MT(0x0)	1993-06-25 23:44:22	
+2096	marble water tapestry	sop_code	106	4282007	MD(0x10)	1993-06-25 23:44:22	
+2097	marble earth tapestry.IMPT	import_dict	43	4282125	MT(0x0)	1993-06-25 23:44:22	
+2098	marble earth tapestry.EXPT	export_dict	88	4282180	MT(0x0)	1993-06-25 23:44:22	
+2099	marble earth tapestry	sop_code	106	4282280	MD(0x10)	1993-06-25 23:44:22	
+2100	marble elven tapestry.IMPT	import_dict	43	4282398	MT(0x0)	1993-06-25 23:44:22	
+2101	marble elven tapestry.EXPT	export_dict	88	4282453	MT(0x0)	1993-06-25 23:44:22	
+2102	marble elven tapestry	sop_code	106	4282553	MD(0x10)	1993-06-25 23:44:22	
+2103	marble censer.IMPT	import_dict	8	4282671	MT(0x0)	1993-06-25 23:44:22	
+2104	marble censer.EXPT	export_dict	67	4282691	MT(0x0)	1993-06-25 23:44:22	
+2105	marble censer	sop_code	77	4282770	MD(0x10)	1993-06-25 23:44:22	
+2106	temple beacon.IMPT	import_dict	85	4282859	MT(0x0)	1993-06-25 23:44:22	
+2107	temple beacon.EXPT	export_dict	95	4282956	MT(0x0)	1993-06-25 23:44:22	
+2108	temple beacon	sop_code	334	4283063	MD(0x10)	1993-06-25 23:44:22	
+2109	shadow of death.IMPT	import_dict	30	4283409	MT(0x0)	1993-06-25 23:44:22	
+2110	shadow of death.EXPT	export_dict	95	4283451	MT(0x0)	1993-06-25 23:44:22	
+2111	shadow of death	sop_code	144	4283558	MD(0x10)	1993-06-25 23:44:22	
+2112	sun mask feature.IMPT	import_dict	72	4283714	MT(0x0)	1993-06-25 23:44:22	
+2113	sun mask feature.EXPT	export_dict	97	4283798	MT(0x0)	1993-06-25 23:44:22	
+2114	sun mask feature	sop_code	178	4283907	MD(0x10)	1993-06-25 23:44:22	
+2115	marble scales.IMPT	import_dict	63	4284097	MT(0x0)	1993-06-25 23:44:22	
+2116	marble scales.EXPT	export_dict	94	4284172	MT(0x0)	1993-06-25 23:44:22	
+2117	marble scales	sop_code	170	4284278	MD(0x10)	1993-06-25 23:44:22	
+2118	temple altar.IMPT	import_dict	30	4284460	MT(0x0)	1993-06-25 23:44:22	
+2119	temple altar.EXPT	export_dict	80	4284502	MT(0x0)	1993-06-25 23:44:22	
+2120	temple altar	sop_code	175	4284594	MD(0x10)	1993-06-25 23:44:22	
+2121	screen sparkle.IMPT	import_dict	80	4284781	MT(0x0)	1993-06-25 23:44:22	
+2122	screen sparkle.EXPT	export_dict	82	4284873	MT(0x0)	1993-06-25 23:44:22	
+2123	screen sparkle	sop_code	215	4284967	MD(0x10)	1993-06-25 23:44:22	
+2124	wall of force.IMPT	import_dict	172	4285194	MT(0x0)	1993-06-25 23:44:22	
+2125	wall of force.EXPT	export_dict	176	4285378	MT(0x0)	1993-06-25 23:44:22	
+2126	wall of force	sop_code	478	4285566	MD(0x10)	1993-06-25 23:44:22	
+2127	ruins force field.IMPT	import_dict	140	4286056	MT(0x0)	1993-06-25 23:44:22	
+2128	ruins force field.EXPT	export_dict	111	4286208	MT(0x0)	1993-06-25 23:44:22	
+2129	ruins force field	sop_code	189	4286331	MD(0x10)	1993-06-25 23:44:22	
+2130	burning hands.IMPT	import_dict	68	4286532	MT(0x0)	1993-06-25 23:44:22	
+2131	burning hands.EXPT	export_dict	81	4286612	MT(0x0)	1993-06-25 23:44:22	
+2132	burning hands	sop_code	201	4286705	MD(0x10)	1993-06-25 23:44:22	
+2133	grates.IMPT	import_dict	180	4286918	MT(0x0)	1993-06-25 23:44:24	
+2134	grates.EXPT	export_dict	111	4287110	MT(0x0)	1993-06-25 23:44:24	
+2135	grates	sop_code	218	4287233	MD(0x10)	1993-06-25 23:44:24	
+2136	marble ceiling grate.IMPT	import_dict	64	4287463	MT(0x0)	1993-06-25 23:44:24	
+2137	marble ceiling grate.EXPT	export_dict	87	4287539	MT(0x0)	1993-06-25 23:44:24	
+2138	marble ceiling grate	sop_code	122	4287638	MD(0x10)	1993-06-25 23:44:24	
+2139	magelvl3	sop_code	3231	4287772	MD(0x10)	1993-04-15 23:45:22	
+2140	marble floor grate.IMPT	import_dict	285	4291015	MT(0x0)	1993-06-25 23:44:24	
+2141	marble floor grate.EXPT	export_dict	86	4291312	MT(0x0)	1993-06-25 23:44:24	
+2142	marble floor grate	sop_code	327	4291410	MD(0x10)	1993-06-25 23:44:24	
+2143	spell projectors.IMPT	import_dict	58	4291749	MT(0x0)	1993-06-25 23:44:24	
+2144	spell projectors.EXPT	export_dict	119	4291819	MT(0x0)	1993-06-25 23:44:24	
+2145	spell projectors	sop_code	179	4291950	MD(0x10)	1993-06-25 23:44:24	
+2146	mausoleum projector.IMPT	import_dict	8	4292141	MT(0x0)	1993-06-25 23:44:24	
+2147	mausoleum projector.EXPT	export_dict	73	4292161	MT(0x0)	1993-06-25 23:44:24	
+2148	mausoleum projector	sop_code	77	4292246	MD(0x10)	1993-06-25 23:44:24	
+2149	temple spell hole.IMPT	import_dict	8	4292335	MT(0x0)	1993-06-25 23:44:24	
+2150	temple spell hole.EXPT	export_dict	71	4292355	MT(0x0)	1993-06-25 23:44:24	
+2151	temple spell hole	sop_code	77	4292438	MD(0x10)	1993-06-25 23:44:24	
+2152	marble projector.IMPT	import_dict	8	4292527	MT(0x0)	1993-06-25 23:44:24	
+2153	marble projector.EXPT	export_dict	70	4292547	MT(0x0)	1993-06-25 23:44:24	
+2154	marble projector	sop_code	77	4292629	MD(0x10)	1993-06-25 23:44:24	
+2155	locks.IMPT	import_dict	84	4292718	MT(0x0)	1993-06-25 23:44:24	
+2156	locks.EXPT	export_dict	74	4292814	MT(0x0)	1993-06-25 23:44:24	
+2157	locks	sop_code	252	4292900	MD(0x10)	1993-06-25 23:44:24	
+2158	mausoleum holy lock.IMPT	import_dict	31	4293164	MT(0x0)	1993-06-25 23:44:24	
+2159	mausoleum holy lock.EXPT	export_dict	86	4293207	MT(0x0)	1993-06-25 23:44:24	
+2160	mausoleum holy lock	sop_code	97	4293305	MD(0x10)	1993-06-25 23:44:24	
+2161	ruins lock.IMPT	import_dict	8	4293414	MT(0x0)	1993-06-25 23:44:24	
+2162	ruins lock.EXPT	export_dict	64	4293434	MT(0x0)	1993-06-25 23:44:24	
+2163	ruins lock	sop_code	85	4293510	MD(0x10)	1993-06-25 23:44:24	
+2164	temple copper lock.IMPT	import_dict	31	4293607	MT(0x0)	1993-06-25 23:44:24	
+2165	temple copper lock.EXPT	export_dict	85	4293650	MT(0x0)	1993-06-25 23:44:24	
+2166	temple copper lock	sop_code	97	4293747	MD(0x10)	1993-06-25 23:44:24	
+2167	temple iron lock.IMPT	import_dict	31	4293856	MT(0x0)	1993-06-25 23:44:24	
+2168	temple iron lock.EXPT	export_dict	83	4293899	MT(0x0)	1993-06-25 23:44:24	
+2169	temple iron lock	sop_code	97	4293994	MD(0x10)	1993-06-25 23:44:24	
+2170	temple gold lock.IMPT	import_dict	31	4294103	MT(0x0)	1993-06-25 23:44:24	
+2171	temple gold lock.EXPT	export_dict	83	4294146	MT(0x0)	1993-06-25 23:44:24	
+2172	temple gold lock	sop_code	97	4294241	MD(0x10)	1993-06-25 23:44:24	
+2173	temple crystal lock.IMPT	import_dict	31	4294350	MT(0x0)	1993-06-25 23:44:24	
+2174	temple crystal lock.EXPT	export_dict	86	4294393	MT(0x0)	1993-06-25 23:44:24	
+2175	temple crystal lock	sop_code	97	4294491	MD(0x10)	1993-06-25 23:44:24	
+2176	temple fire lock.IMPT	import_dict	31	4295244	MT(0x0)	1993-06-25 23:44:24	
+2177	temple fire lock.EXPT	export_dict	83	4295287	MT(0x0)	1993-06-25 23:44:24	
+2178	temple fire lock	sop_code	97	4295382	MD(0x10)	1993-06-25 23:44:24	
+2179	temple frost lock.IMPT	import_dict	31	4295491	MT(0x0)	1993-06-25 23:44:24	
+2180	temple frost lock.EXPT	export_dict	84	4295534	MT(0x0)	1993-06-25 23:44:24	
+2181	temple frost lock	sop_code	97	4295630	MD(0x10)	1993-06-25 23:44:24	
+2182	marble crystal keyhole.IMPT	import_dict	8	4295739	MT(0x0)	1993-06-25 23:44:24	
+2183	marble crystal keyhole.EXPT	export_dict	76	4295759	MT(0x0)	1993-06-25 23:44:24	
+2184	marble crystal keyhole	sop_code	86	4295847	MD(0x10)	1993-06-25 23:44:24	
+2185	marble silver keyhole.IMPT	import_dict	8	4295945	MT(0x0)	1993-06-25 23:44:24	
+2186	marble silver keyhole.EXPT	export_dict	75	4295965	MT(0x0)	1993-06-25 23:44:24	
+2187	marble silver keyhole	sop_code	86	4296052	MD(0x10)	1993-06-25 23:44:24	
+2188	marble copper keyhole.IMPT	import_dict	8	4296150	MT(0x0)	1993-06-25 23:44:24	
+2189	marble copper keyhole.EXPT	export_dict	75	4296170	MT(0x0)	1993-06-25 23:44:24	
+2190	marble copper keyhole	sop_code	86	4296257	MD(0x10)	1993-06-25 23:44:24	
+2191	marble brass keyhole.IMPT	import_dict	8	4296355	MT(0x0)	1993-06-25 23:44:24	
+2192	marble brass keyhole.EXPT	export_dict	74	4296375	MT(0x0)	1993-06-25 23:44:24	
+2193	marble brass keyhole	sop_code	86	4296461	MD(0x10)	1993-06-25 23:44:24	
+2194	marble crystal grate lock.IMPT	import_dict	30	4296559	MT(0x0)	1993-06-25 23:44:24	
+2195	marble crystal grate lock.EXPT	export_dict	105	4296601	MT(0x0)	1993-06-25 23:44:24	
+2196	marble crystal grate lock	sop_code	155	4296718	MD(0x10)	1993-06-25 23:44:24	
+2197	marble silver grate lock.IMPT	import_dict	30	4296885	MT(0x0)	1993-06-25 23:44:24	
+2198	marble silver grate lock.EXPT	export_dict	104	4296927	MT(0x0)	1993-06-25 23:44:24	
+2199	marble silver grate lock	sop_code	155	4297043	MD(0x10)	1993-06-25 23:44:24	
+2200	marble brass grate lock.IMPT	import_dict	30	4297210	MT(0x0)	1993-06-25 23:44:24	
+2201	marble brass grate lock.EXPT	export_dict	103	4297252	MT(0x0)	1993-06-25 23:44:24	
+2202	marble brass grate lock	sop_code	155	4297367	MD(0x10)	1993-06-25 23:44:24	
+2203	doors.IMPT	import_dict	141	4297534	MT(0x0)	1993-06-25 23:44:24	
+2204	doors.EXPT	export_dict	205	4297687	MT(0x0)	1993-06-25 23:44:24	
+2205	doors	sop_code	815	4297904	MD(0x10)	1993-06-25 23:44:24	
+2206	mausoleum Star Trek(TM) door.IMPT	import_dict	31	4298731	MT(0x0)	1993-06-25 23:44:24	
+2207	mausoleum Star Trek(TM) door.EXPT	export_dict	95	4298774	MT(0x0)	1993-06-25 23:44:24	
+2208	mausoleum Star Trek(TM) door	sop_code	130	4298881	MD(0x10)	1993-06-25 23:44:24	
+2209	mausoleum skull door.IMPT	import_dict	31	4299023	MT(0x0)	1993-06-25 23:44:24	
+2210	mausoleum skull door.EXPT	export_dict	87	4299066	MT(0x0)	1993-06-25 23:44:24	
+2211	mausoleum skull door	sop_code	140	4299165	MD(0x10)	1993-06-25 23:44:24	
+2212	ruins crystal door.IMPT	import_dict	8	4299317	MT(0x0)	1993-06-25 23:44:24	
+2213	ruins crystal door.EXPT	export_dict	72	4299337	MT(0x0)	1993-06-25 23:44:24	
+2214	ruins crystal door	sop_code	128	4299421	MD(0x10)	1993-06-25 23:44:24	
+2215	temple gold door.IMPT	import_dict	111	4299561	MT(0x0)	1993-06-25 23:44:24	
+2216	temple gold door.EXPT	export_dict	96	4299684	MT(0x0)	1993-06-25 23:44:24	
+2217	temple gold door	sop_code	214	4299792	MD(0x10)	1993-06-25 23:44:24	
+2218	temple mask door.IMPT	import_dict	86	4300018	MT(0x0)	1993-06-25 23:44:24	
+2219	temple mask door.EXPT	export_dict	97	4300116	MT(0x0)	1993-06-25 23:44:24	
+2220	temple mask door	sop_code	232	4300225	MD(0x10)	1993-06-25 23:44:24	
+2221	ruins wooden door.IMPT	import_dict	64	4300469	MT(0x0)	1993-06-25 23:44:24	
+2222	ruins wooden door.EXPT	export_dict	97	4300545	MT(0x0)	1993-06-25 23:44:24	
+2223	ruins wooden door	sop_code	215	4300654	MD(0x10)	1993-06-25 23:44:24	
+2224	marble door.IMPT	import_dict	111	4300881	MT(0x0)	1993-06-25 23:44:24	
+2225	marble door.EXPT	export_dict	91	4301004	MT(0x0)	1993-06-25 23:44:24	
+2226	marble door	sop_code	214	4301107	MD(0x10)	1993-06-25 23:44:24	
+2227	marble gate.IMPT	import_dict	89	4301333	MT(0x0)	1993-06-25 23:44:24	
+2228	marble gate.EXPT	export_dict	79	4301434	MT(0x0)	1993-06-25 23:44:24	
+2229	marble gate	sop_code	248	4301525	MD(0x10)	1993-06-25 23:44:24	
+2230	pressure plates.IMPT	import_dict	115	4301785	MT(0x0)	1993-06-25 23:44:24	
+2231	pressure plates.EXPT	export_dict	115	4301912	MT(0x0)	1993-06-25 23:44:24	
+2232	pressure plates	sop_code	316	4302039	MD(0x10)	1993-06-25 23:44:24	
+2233	mausoleum pressure plate.IMPT	import_dict	31	4302367	MT(0x0)	1993-06-25 23:44:24	
+2234	mausoleum pressure plate.EXPT	export_dict	91	4302410	MT(0x0)	1993-06-25 23:44:24	
+2235	mausoleum pressure plate	sop_code	103	4302513	MD(0x10)	1993-06-25 23:44:24	
+2236	invisible pressure plate.IMPT	import_dict	8	4302628	MT(0x0)	1993-06-25 23:44:24	
+2237	invisible pressure plate.EXPT	export_dict	78	4302648	MT(0x0)	1993-06-25 23:44:24	
+2238	invisible pressure plate	sop_code	80	4302738	MD(0x10)	1993-06-25 23:44:24	
+2239	levers.IMPT	import_dict	127	4302830	MT(0x0)	1993-06-25 23:44:24	
+2240	levers.EXPT	export_dict	113	4302969	MT(0x0)	1993-06-25 23:44:24	
+2241	levers	sop_code	521	4303094	MD(0x10)	1993-06-25 23:44:24	
+2242	temple gold lever.IMPT	import_dict	31	4303627	MT(0x0)	1993-06-25 23:44:26	
+2243	temple gold lever.EXPT	export_dict	84	4303670	MT(0x0)	1993-06-25 23:44:26	
+2244	temple gold lever	sop_code	113	4303766	MD(0x10)	1993-06-25 23:44:26	
+2245	mausoleum lever.IMPT	import_dict	31	4303891	MT(0x0)	1993-06-25 23:44:26	
+2246	mausoleum lever.EXPT	export_dict	82	4303934	MT(0x0)	1993-06-25 23:44:26	
+2247	mausoleum lever	sop_code	113	4304028	MD(0x10)	1993-06-25 23:44:26	
+2248	marble lever.IMPT	import_dict	31	4304153	MT(0x0)	1993-06-25 23:44:26	
+2249	marble lever.EXPT	export_dict	79	4304196	MT(0x0)	1993-06-25 23:44:26	
+2250	marble lever	sop_code	113	4304287	MD(0x10)	1993-06-25 23:44:26	
+2251	marble magic lever.IMPT	import_dict	31	4304412	MT(0x0)	1993-06-25 23:44:26	
+2252	marble magic lever.EXPT	export_dict	85	4304455	MT(0x0)	1993-06-25 23:44:26	
+2253	marble magic lever	sop_code	113	4304552	MD(0x10)	1993-06-25 23:44:26	
+2254	marble rusted lever.IMPT	import_dict	31	4304677	MT(0x0)	1993-06-25 23:44:26	
+2255	marble rusted lever.EXPT	export_dict	86	4304720	MT(0x0)	1993-06-25 23:44:26	
+2256	marble rusted lever	sop_code	113	4304818	MD(0x10)	1993-06-25 23:44:26	
+2257	mausoleum 3-state lever.IMPT	import_dict	31	4304943	MT(0x0)	1993-06-25 23:44:26	
+2258	mausoleum 3-state lever.EXPT	export_dict	90	4304986	MT(0x0)	1993-06-25 23:44:26	
+2259	mausoleum 3-state lever	sop_code	114	4305088	MD(0x10)	1993-06-25 23:44:26	
+2260	mausoleum red lever.IMPT	import_dict	31	4305214	MT(0x0)	1993-06-25 23:44:26	
+2261	mausoleum red lever.EXPT	export_dict	86	4305257	MT(0x0)	1993-06-25 23:44:26	
+2262	mausoleum red lever	sop_code	113	4305355	MD(0x10)	1993-06-25 23:44:26	
+2263	buttons.IMPT	import_dict	105	4305480	MT(0x0)	1993-06-25 23:44:26	
+2264	buttons.EXPT	export_dict	116	4305597	MT(0x0)	1993-06-25 23:44:26	
+2265	buttons	sop_code	417	4305725	MD(0x10)	1993-06-25 23:44:26	
+2266	mausoleum door button.IMPT	import_dict	8	4306154	MT(0x0)	1993-06-25 23:44:26	
+2267	mausoleum door button.EXPT	export_dict	75	4306174	MT(0x0)	1993-06-25 23:44:26	
+2268	mausoleum door button	sop_code	92	4306261	MD(0x10)	1993-06-25 23:44:26	
+2269	temple secret handle.IMPT	import_dict	31	4306365	MT(0x0)	1993-06-25 23:44:26	
+2270	temple secret handle.EXPT	export_dict	87	4306408	MT(0x0)	1993-06-25 23:44:26	
+2271	temple secret handle	sop_code	103	4306507	MD(0x10)	1993-06-25 23:44:26	
+2272	temple high button.IMPT	import_dict	64	4306622	MT(0x0)	1993-06-25 23:44:26	
+2273	temple high button.EXPT	export_dict	111	4306698	MT(0x0)	1993-06-25 23:44:26	
+2274	temple high button	sop_code	156	4306821	MD(0x10)	1993-06-25 23:44:26	
+2275	mausoleum button.IMPT	import_dict	31	4306989	MT(0x0)	1993-06-25 23:44:26	
+2276	mausoleum button.EXPT	export_dict	96	4307032	MT(0x0)	1993-06-25 23:44:26	
+2277	mausoleum button	sop_code	128	4307140	MD(0x10)	1993-06-25 23:44:26	
+2278	marble button.IMPT	import_dict	31	4307280	MT(0x0)	1993-06-25 23:44:26	
+2279	marble button.EXPT	export_dict	93	4307323	MT(0x0)	1993-06-25 23:44:26	
+2280	marble button	sop_code	128	4307428	MD(0x10)	1993-06-25 23:44:26	
+2281	marble tassel.IMPT	import_dict	31	4307568	MT(0x0)	1993-06-25 23:44:26	
+2282	marble tassel.EXPT	export_dict	80	4307611	MT(0x0)	1993-06-25 23:44:26	
+2283	marble tassel	sop_code	104	4307703	MD(0x10)	1993-06-25 23:44:26	
+2284	teleporters.IMPT	import_dict	397	4307819	MT(0x0)	1993-06-25 23:44:26	
+2285	teleporters.EXPT	export_dict	169	4308228	MT(0x0)	1993-06-25 23:44:26	
+2286	teleporters	sop_code	1040	4308409	MD(0x10)	1993-06-25 23:44:26	
+2287	mausoleum floor pit.IMPT	import_dict	8	4309461	MT(0x0)	1993-06-25 23:44:26	
+2288	mausoleum floor pit.EXPT	export_dict	73	4309481	MT(0x0)	1993-06-25 23:44:26	
+2289	mausoleum floor pit	sop_code	90	4309566	MD(0x10)	1993-06-25 23:44:26	
+2290	mausoleum teleporter.IMPT	import_dict	31	4309668	MT(0x0)	1993-06-25 23:44:26	
+2291	mausoleum teleporter.EXPT	export_dict	114	4309711	MT(0x0)	1993-06-25 23:44:26	
+2292	mausoleum teleporter	sop_code	131	4309837	MD(0x10)	1993-06-25 23:44:26	
+2293	ruins teleporter.IMPT	import_dict	31	4309980	MT(0x0)	1993-06-25 23:44:26	
+2294	ruins teleporter.EXPT	export_dict	110	4310023	MT(0x0)	1993-06-25 23:44:26	
+2295	ruins teleporter	sop_code	130	4310145	MD(0x10)	1993-06-25 23:44:26	
+2296	marble teleporter.IMPT	import_dict	31	4310287	MT(0x0)	1993-06-25 23:44:26	
+2297	marble teleporter.EXPT	export_dict	111	4310330	MT(0x0)	1993-06-25 23:44:26	
+2298	marble teleporter	sop_code	131	4310453	MD(0x10)	1993-06-25 23:44:26	
+2299	valve teleporter.IMPT	import_dict	64	4310596	MT(0x0)	1993-06-25 23:44:26	
+2300	valve teleporter.EXPT	export_dict	83	4310672	MT(0x0)	1993-06-25 23:44:26	
+2301	valve teleporter	sop_code	164	4310767	MD(0x10)	1993-06-25 23:44:26	
+2302	mausoleum stairs down.IMPT	import_dict	8	4310943	MT(0x0)	1993-06-25 23:44:26	
+2303	mausoleum stairs down.EXPT	export_dict	75	4310963	MT(0x0)	1993-06-25 23:44:26	
+2304	mausoleum stairs down	sop_code	87	4311694	MD(0x10)	1993-06-25 23:44:26	
+2305	mausoleum stairs up.IMPT	import_dict	8	4311793	MT(0x0)	1993-06-25 23:44:26	
+2306	mausoleum stairs up.EXPT	export_dict	73	4311813	MT(0x0)	1993-06-25 23:44:26	
+2307	mausoleum stairs up	sop_code	87	4311898	MD(0x10)	1993-06-25 23:44:26	
+2308	marble stairs down.IMPT	import_dict	8	4311997	MT(0x0)	1993-06-25 23:44:26	
+2309	marble stairs down.EXPT	export_dict	72	4312017	MT(0x0)	1993-06-25 23:44:26	
+2310	marble stairs down	sop_code	87	4312101	MD(0x10)	1993-06-25 23:44:26	
+2311	mages' guild exit stairs.IMPT	import_dict	8	4312200	MT(0x0)	1993-06-25 23:44:26	
+2312	mages' guild exit stairs.EXPT	export_dict	78	4312220	MT(0x0)	1993-06-25 23:44:26	
+2313	mages' guild exit stairs	sop_code	91	4312310	MD(0x10)	1993-06-25 23:44:26	
+2314	temple exit stairs.IMPT	import_dict	8	4312413	MT(0x0)	1993-06-25 23:44:26	
+2315	temple exit stairs.EXPT	export_dict	72	4312433	MT(0x0)	1993-06-25 23:44:26	
+2316	temple exit stairs	sop_code	91	4312517	MD(0x10)	1993-06-25 23:44:26	
+2317	marble stairs up.IMPT	import_dict	8	4312620	MT(0x0)	1993-06-25 23:44:26	
+2318	marble stairs up.EXPT	export_dict	70	4312640	MT(0x0)	1993-06-25 23:44:26	
+2319	marble stairs up	sop_code	87	4312722	MD(0x10)	1993-06-25 23:44:26	
+2320	invisible teleporter.IMPT	import_dict	8	4312821	MT(0x0)	1993-06-25 23:44:26	
+2321	invisible teleporter.EXPT	export_dict	74	4312841	MT(0x0)	1993-06-25 23:44:26	
+2322	invisible teleporter	sop_code	105	4312927	MD(0x10)	1993-06-25 23:44:26	
+2323	invisible ground teleporter.IMPT	import_dict	8	4313044	MT(0x0)	1993-06-25 23:44:26	
+2324	invisible ground teleporter.EXPT	export_dict	81	4313064	MT(0x0)	1993-06-25 23:44:26	
+2325	invisible ground teleporter	sop_code	105	4313157	MD(0x10)	1993-06-25 23:44:26	
+2326	invisible pit.IMPT	import_dict	8	4313274	MT(0x0)	1993-06-25 23:44:26	
+2327	invisible pit.EXPT	export_dict	67	4313294	MT(0x0)	1993-06-25 23:44:26	
+2328	invisible pit	sop_code	93	4313373	MD(0x10)	1993-06-25 23:44:26	
+2329	forest to graveyard.IMPT	import_dict	8	4313478	MT(0x0)	1993-06-25 23:44:26	
+2330	forest to graveyard.EXPT	export_dict	73	4313498	MT(0x0)	1993-06-25 23:44:26	
+2331	forest to graveyard	sop_code	90	4313583	MD(0x10)	1993-06-25 23:44:26	
+2332	forest to ruins.IMPT	import_dict	235	4313685	MT(0x0)	1993-06-25 23:44:26	
+2333	forest to ruins.EXPT	export_dict	83	4313932	MT(0x0)	1993-06-25 23:44:26	
+2334	forest to ruins	sop_code	316	4314027	MD(0x10)	1993-06-25 23:44:26	
+2335	ruins to forest.IMPT	import_dict	8	4314355	MT(0x0)	1993-06-25 23:44:26	
+2336	ruins to forest.EXPT	export_dict	69	4314375	MT(0x0)	1993-06-25 23:44:26	
+2337	ruins to forest	sop_code	90	4314456	MD(0x10)	1993-06-25 23:44:26	
+2338	ruins to mages' guild.IMPT	import_dict	235	4314558	MT(0x0)	1993-06-25 23:44:26	
+2339	ruins to mages' guild.EXPT	export_dict	89	4314805	MT(0x0)	1993-06-25 23:44:26	
+2340	ruins to mages' guild	sop_code	316	4314906	MD(0x10)	1993-06-25 23:44:26	
+2341	ruins to temple.IMPT	import_dict	235	4315234	MT(0x0)	1993-06-25 23:44:26	
+2342	ruins to temple.EXPT	export_dict	83	4315481	MT(0x0)	1993-06-25 23:44:26	
+2343	ruins to temple	sop_code	316	4315576	MD(0x10)	1993-06-25 23:44:26	
+2344	graveyard to mausoleum.IMPT	import_dict	235	4315904	MT(0x0)	1993-06-25 23:44:26	
+2345	graveyard to mausoleum.EXPT	export_dict	90	4316151	MT(0x0)	1993-06-25 23:44:26	
+2346	graveyard to mausoleum	sop_code	320	4316253	MD(0x10)	1993-06-25 23:44:26	
+2347	graveyard to forest.IMPT	import_dict	235	4316585	MT(0x0)	1993-06-25 23:44:28	
+2348	graveyard to forest.EXPT	export_dict	87	4316832	MT(0x0)	1993-06-25 23:44:28	
+2349	graveyard to forest	sop_code	316	4316931	MD(0x10)	1993-06-25 23:44:28	
+2350	mausoleum to graveyard.IMPT	import_dict	8	4317259	MT(0x0)	1993-06-25 23:44:28	
+2351	mausoleum to graveyard.EXPT	export_dict	76	4317279	MT(0x0)	1993-06-25 23:44:28	
+2352	mausoleum to graveyard	sop_code	95	4317367	MD(0x10)	1993-06-25 23:44:28	
+2353	niches.IMPT	import_dict	321	4317474	MT(0x0)	1993-06-25 23:44:28	
+2354	niches.EXPT	export_dict	163	4317807	MT(0x0)	1993-06-25 23:44:28	
+2355	niches	sop_code	1508	4317982	MD(0x10)	1993-06-25 23:44:28	
+2356	crude ruins niche.IMPT	import_dict	8	4319502	MT(0x0)	1993-06-25 23:44:28	
+2357	crude ruins niche.EXPT	export_dict	71	4319522	MT(0x0)	1993-06-25 23:44:28	
+2358	crude ruins niche	sop_code	81	4319605	MD(0x10)	1993-06-25 23:44:28	
+2359	square ruins niche.IMPT	import_dict	8	4319698	MT(0x0)	1993-06-25 23:44:28	
+2360	square ruins niche.EXPT	export_dict	72	4319718	MT(0x0)	1993-06-25 23:44:28	
+2361	square ruins niche	sop_code	81	4319802	MD(0x10)	1993-06-25 23:44:28	
+2362	marble niche.IMPT	import_dict	8	4319895	MT(0x0)	1993-06-25 23:44:28	
+2363	marble niche.EXPT	export_dict	66	4319915	MT(0x0)	1993-06-25 23:44:28	
+2364	marble niche	sop_code	78	4319993	MD(0x10)	1993-06-25 23:44:28	
+2365	marble left niche.IMPT	import_dict	8	4320083	MT(0x0)	1993-06-25 23:44:28	
+2366	marble left niche.EXPT	export_dict	97	4320103	MT(0x0)	1993-06-25 23:44:28	
+2367	marble left niche	sop_code	90	4320212	MD(0x10)	1993-06-25 23:44:28	
+2368	marble right niche.IMPT	import_dict	8	4320314	MT(0x0)	1993-06-25 23:44:28	
+2369	marble right niche.EXPT	export_dict	98	4320334	MT(0x0)	1993-06-25 23:44:28	
+2370	marble right niche	sop_code	90	4320444	MD(0x10)	1993-06-25 23:44:28	
+2371	temple altar niche.IMPT	import_dict	8	4320546	MT(0x0)	1993-06-25 23:44:28	
+2372	temple altar niche.EXPT	export_dict	72	4320566	MT(0x0)	1993-06-25 23:44:28	
+2373	temple altar niche	sop_code	78	4320650	MD(0x10)	1993-06-25 23:44:28	
+2374	temple niche.IMPT	import_dict	8	4320740	MT(0x0)	1993-06-25 23:44:28	
+2375	temple niche.EXPT	export_dict	66	4320760	MT(0x0)	1993-06-25 23:44:28	
+2376	temple niche	sop_code	78	4320838	MD(0x10)	1993-06-25 23:44:28	
+2377	magic	sop_code	3032	4320928	MD(0x10)	1993-06-25 23:06:28	
+2378	PC.IMPT	import_dict	919	4323972	MT(0x0)	1993-06-25 23:25:14	
+2379	PC.EXPT	export_dict	1359	4324903	MT(0x0)	1993-06-25 23:25:14	
+2380	tables	sop_code	3436	4326274	MD(0x10)	1993-04-15 23:45:14	
+2381	kernel.IMPT	import_dict	1827	4329722	MT(0x0)	1993-04-15 23:45:02	
+2382	kernel.EXPT	export_dict	1280	4331561	MT(0x0)	1993-04-15 23:45:02	
+2383	test.IMPT	import_dict	299	4332853	MT(0x0)	1993-04-15 23:45:02	
+2384	test.EXPT	export_dict	50	4333164	MT(0x0)	1993-04-15 23:45:02	
+2385	test	sop_code	117	4333226	MD(0x10)	1993-04-15 23:45:02	
+2386	start.IMPT	import_dict	398	4333355	MT(0x0)	1993-04-15 23:45:02	
+2387	start.EXPT	export_dict	65	4333765	MT(0x0)	1993-04-15 23:45:02	
+2388	start	sop_code	735	4333842	MD(0x10)	1993-04-15 23:45:02	
+2389	dungeon.IMPT	import_dict	543	4334589	MT(0x0)	1993-04-15 23:45:04	
+2390	dungeon.EXPT	export_dict	557	4335144	MT(0x0)	1993-04-15 23:45:04	
+2391	spell	sop_code	12922	4335713	MD(0x10)	1993-06-25 23:06:30	
+2392	utils.IMPT	import_dict	1041	4348647	MT(0x0)	1993-04-15 23:45:06	
+2393	utils.EXPT	export_dict	426	4349700	MT(0x0)	1993-04-15 23:45:06	
+2394	input	sop_code	1398	4350138	MD(0x10)	1993-04-15 23:45:14	
+2395	camp.IMPT	import_dict	1944	4351548	MT(0x0)	1993-04-15 23:45:08	
+2396	camp.EXPT	export_dict	919	4353504	MT(0x0)	1993-04-15 23:45:08	
+2397	magic.IMPT	import_dict	1106	4354435	MT(0x0)	1993-06-25 23:06:28	
+2398	magic.EXPT	export_dict	243	4355553	MT(0x0)	1993-06-25 23:06:28	
+2399	spell.IMPT	import_dict	1079	4355808	MT(0x0)	1993-06-25 23:06:30	
+2400	spell.EXPT	export_dict	537	4356899	MT(0x0)	1993-06-25 23:06:30	
+2401	tables.IMPT	import_dict	206	4357448	MT(0x0)	1993-04-15 23:45:14	
+2402	tables.EXPT	export_dict	328	4357666	MT(0x0)	1993-04-15 23:45:14	
+2403	menu.IMPT	import_dict	364	4358006	MT(0x0)	1993-04-15 23:45:14	
+2404	menu.EXPT	export_dict	251	4358382	MT(0x0)	1993-04-15 23:45:14	
+2405	input.IMPT	import_dict	416	4358645	MT(0x0)	1993-04-15 23:45:14	
+2406	input.EXPT	export_dict	213	4359073	MT(0x0)	1993-04-15 23:45:14	
+2407	mauslvl1.IMPT	import_dict	374	4359298	MT(0x0)	1993-04-15 23:45:16	
+2408	mauslvl1.EXPT	export_dict	467	4359684	MT(0x0)	1993-04-15 23:45:16	
+2409	mauslvl1	sop_code	3064	4360163	MD(0x10)	1993-04-15 23:45:16	
+2410	mauslvl2.IMPT	import_dict	632	4363239	MT(0x0)	1993-04-15 23:45:18	
+2411	mauslvl2.EXPT	export_dict	443	4363883	MT(0x0)	1993-04-15 23:45:18	
+2412	mauslvl2	sop_code	4574	4364338	MD(0x10)	1993-04-15 23:45:18	
+2413	graveyrd.IMPT	import_dict	684	4368924	MT(0x0)	1993-04-15 23:45:18	
+2414	graveyrd.EXPT	export_dict	325	4369620	MT(0x0)	1993-04-15 23:45:18	
+2415	graveyrd	sop_code	1587	4369957	MD(0x10)	1993-04-15 23:45:18	
+2416	frstrail.IMPT	import_dict	738	4371556	MT(0x0)	1993-04-15 23:45:18	
+2417	frstrail.EXPT	export_dict	389	4372306	MT(0x0)	1993-04-15 23:45:18	
+2418	frstrail	sop_code	2912	4372707	MD(0x10)	1993-04-15 23:45:20	
+2419	ghqrtr.IMPT	import_dict	654	4375631	MT(0x0)	1993-04-15 23:45:20	
+2420	ghqrtr.EXPT	export_dict	310	4376297	MT(0x0)	1993-04-15 23:45:20	
+2421	ghqrtr	sop_code	1579	4376619	MD(0x10)	1993-04-15 23:45:20	
+2422	magelvl1.IMPT	import_dict	432	4378210	MT(0x0)	1993-04-15 23:45:20	
+2423	magelvl1.EXPT	export_dict	267	4378654	MT(0x0)	1993-04-15 23:45:20	
+2424	magelvl1	sop_code	1254	4378933	MD(0x10)	1993-04-15 23:45:20	
+2425	magelvl2.IMPT	import_dict	647	4380199	MT(0x0)	1993-04-15 23:45:22	
+2426	magelvl2.EXPT	export_dict	337	4380858	MT(0x0)	1993-04-15 23:45:22	
+2427	magelvl2	sop_code	2354	4381207	MD(0x10)	1993-04-15 23:45:22	
+2428	magelvl3.IMPT	import_dict	737	4383573	MT(0x0)	1993-04-15 23:45:22	
+2429	magelvl3.EXPT	export_dict	510	4384322	MT(0x0)	1993-04-15 23:45:22	
+2430	magelvl4.IMPT	import_dict	477	4384844	MT(0x0)	1993-04-15 23:45:24	
+2431	magelvl4.EXPT	export_dict	348	4385333	MT(0x0)	1993-04-15 23:45:24	
+2432	magelvl4	sop_code	1824	4386337	MD(0x10)	1993-04-15 23:45:24	
+2433	tmplqrtr.IMPT	import_dict	656	4388173	MT(0x0)	1993-04-15 23:45:24	
+2434	tmplqrtr.EXPT	export_dict	331	4388841	MT(0x0)	1993-04-15 23:45:24	
+2435	tmplqrtr	sop_code	1801	4389184	MD(0x10)	1993-04-15 23:45:24	
+2436	templvl1.IMPT	import_dict	726	4390997	MT(0x0)	1993-04-15 23:45:26	
+2437	templvl1.EXPT	export_dict	381	4391735	MT(0x0)	1993-04-15 23:45:26	
+2438	templvl1	sop_code	3625	4392128	MD(0x10)	1993-04-15 23:45:26	
+2439	templvl2.IMPT	import_dict	776	4395765	MT(0x0)	1993-04-15 23:45:26	
+2440	templvl2.EXPT	export_dict	349	4396553	MT(0x0)	1993-04-15 23:45:26	
+2441	templvl2	sop_code	1989	4396914	MD(0x10)	1993-04-15 23:45:28	
+2442	templvl3.IMPT	import_dict	758	4398915	MT(0x0)	1993-04-15 23:45:28	
+2443	templvl3.EXPT	export_dict	429	4399685	MT(0x0)	1993-04-15 23:45:28	
+2444	templvl3	sop_code	2475	4400126	MD(0x10)	1993-04-15 23:45:28	
+2445	templvl4.IMPT	import_dict	833	4402613	MT(0x0)	1993-04-15 23:45:28	
+2446	templvl4.EXPT	export_dict	336	4403458	MT(0x0)	1993-04-15 23:45:30	
+2447	templvl4	sop_code	1492	4403806	MD(0x10)	1993-04-15 23:45:30	
+2448	no spell items in niches	string	44	4405310	MD(0x10)	1993-07-06 15:11:48	

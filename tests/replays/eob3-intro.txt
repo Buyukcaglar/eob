@@ -1,0 +1,11 @@
+EOBREPLAY 1
+# EOB3 (GOG, AESOP/32), MCGA, Sound Blaster: power-on; the bootstrap launches CINE.EXE for the intro, which runs as the replay eob3-cine-intro on the 16-bit oracle (helpers=cine); the game starts again and shows its main menu (docs/99-phase5.md Q7).
+game  eob3-gog
+run   AESOP.EXE eye start
+config driver=MCGA sound=sb mouse=yes helpers=cine
+clock 1993-11-01T12:00:00
+cpu   ips=20000000
+pit0  divisor-at-start=65536
+start tick=0
+@124 mark menu
+end   @130

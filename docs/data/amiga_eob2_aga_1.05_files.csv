@@ -1,0 +1,440 @@
+path,size,crc32,provenance_by_crc,matching_files
+EOB2-AGA.README,2995,600BF584,new/modified (no match),
+EOB2-AGA.Slave,4452,3CB2B688,new/modified (no match),
+EyeOfTheBeholder2-AGA,26,10B0653C,new/modified (no match),
+EyeOfTheBeholder2-AGA-WHD.info,11763,48011F35,new/modified (no match),
+EyeOfTheBeholder2-AGA.info,11674,6E76AE7C,new/modified (no match),
+data-vga.info,1628,07934927,new/modified (no match),
+eob2-AGA.README.info,1990,C0FB0CB2,new/modified (no match),
+westwoodtool.README.info,1990,5C1CE6C8,new/modified (no match),
+westwoodtool.doc,23970,4AB2595D,new/modified (no match),
+westwoodtool.library,17872,D00FD535,new/modified (no match),
+westwoodtool.readme,1832,9674EC61,new/modified (no match),
+westwoodtool_lib.i,2188,7C870588,new/modified (no match),
+data-vga/AIRSEAL.CPS,21530,933112E9,PC-EOB2 (DOS) identical,DOS-EOB2:AIRSEAL.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/AIRSEAL.CPS
+data-vga/ALTAR.CPS,18510,602837AD,PC-EOB2 (DOS) identical,DOS-EOB2:ALTAR.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/ALTAR.CPS
+data-vga/ANT.CPS,7845,A1FF7688,PC-EOB2 (DOS) identical,DOS-EOB2:ANT.CPS | DOS-EOB2:gog.ico | PC-EOB2-VGA(zip-listing):.VGA_GFX/ANT.CPS
+data-vga/ASERVANT.CPS,6088,96B4D6F0,PC-EOB2 (DOS) identical,DOS-EOB2:ASERVANT.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/ASERVANT.CPS
+data-vga/AZURE.DEC,5112,CB1715B5,PC-EOB2 (DOS) identical,DOS-EOB2:AZURE.DEC | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/AZURE.DEC | PC-EOB2-VGA(zip-listing):.VGA_others/AZURE.DEC
+data-vga/AZURE.OUT,813,E5BBEBC8,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/AZURE.OUT | SRC-data-ecs(zip-listing):data-ecs/AZURE.OUT
+data-vga/AZURE.spr,20,9E64A0C2,new/modified (no match),
+data-vga/AZURE1.CPS,23256,7817AD7F,PC-EOB2 (DOS) identical,DOS-EOB2:AZURE1.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/AZURE1.CPS
+data-vga/AZURE1.spr,20,9E64A0C2,new/modified (no match),
+data-vga/AZURE2.CPS,3545,93D98587,PC-EOB2 (DOS) identical,DOS-EOB2:AZURE2.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/AZURE2.CPS
+data-vga/AZURE2.spr,20,9E64A0C2,new/modified (no match),
+data-vga/Altar.spr,20,D0787CB2,new/modified (no match),
+data-vga/AutoMap.CPS,9193,0D70D294,new/modified (no match),
+data-vga/BADMOOD.CPS,20437,F712D6E3,PC-EOB2 (DOS) identical,DOS-EOB2:BADMOOD.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/BADMOOD.CPS
+data-vga/BADMOOD.spr,20,0444EC75,new/modified (no match),
+data-vga/BASILISK.CPS,9283,A4A60292,PC-EOB2 (DOS) identical,DOS-EOB2:BASILISK.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/BASILISK.CPS
+data-vga/BASSGUITAR1.CPS,4516,17C201AB,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/BASSGUITAR1.CPS | SRC-data-ecs(zip-listing):data-ecs/BASSGUITAR1.CPS
+data-vga/BEASTATK.CPS,4996,CC6FF6B4,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/BEASTATK.CPS | SRC-data-ecs(zip-listing):data-ecs/BEASTATK.CPS
+data-vga/BEHOLDER.CPS,9918,807C3D5B,PC-EOB2 (DOS) identical,DOS-EOB2:BEHOLDER.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/BEHOLDER.CPS
+data-vga/BEHOLDER.DCR,38,7F86A651,PC-EOB2 (DOS) identical,DOS-EOB2:BEHOLDER.DCR | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/BEHOLDER.DCR | PC-EOB2-VGA(zip-listing):.VGA_others/BEHOLDER.DCR
+data-vga/BIGPIPE3A.CPS,54602,42310E29,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/BIGPIPE3A.CPS | SRC-data-ecs(zip-listing):data-ecs/BIGPIPE3A.CPS
+data-vga/BLADE.CPS,4414,848C2EC1,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/BLADE.CPS | SRC-data-ecs(zip-listing):data-ecs/BLADE.CPS
+data-vga/BLOOD.CPS,13344,3D7FF75A,PC-EOB2 (DOS) identical,DOS-EOB2:BLOOD.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/BLOOD.CPS
+data-vga/BORDER.CPS,3328,894E49B4,PC-EOB2 (DOS) identical,DOS-EOB2:BORDER.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/BORDER.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/BORDER2.CPS
+data-vga/BORDER2.CPS,3328,894E49B4,PC-EOB2 (DOS) identical,DOS-EOB2:BORDER.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/BORDER.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/BORDER2.CPS
+data-vga/BORDER3.CPS,3328,894E49B4,PC-EOB2 (DOS) identical,DOS-EOB2:BORDER.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/BORDER.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/BORDER2.CPS
+data-vga/BORDER4.CPS,3328,894E49B4,PC-EOB2 (DOS) identical,DOS-EOB2:BORDER.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/BORDER.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/BORDER2.CPS
+data-vga/BROWN.DEC,6048,13D189AC,PC-EOB2 (DOS) identical,DOS-EOB2:BROWN.DEC | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/BROWN.DEC | PC-EOB2-VGA(zip-listing):.VGA_others/BROWN.DEC
+data-vga/BROWN1.CPS,27229,E0ADD9F3,PC-EOB2 (DOS) identical,DOS-EOB2:BROWN1.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/BROWN1.CPS
+data-vga/BROWN2.CPS,18978,0724A694,PC-EOB2 (DOS) identical,DOS-EOB2:BROWN2.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/BROWN2.CPS
+data-vga/BROWN3.CPS,7434,726552AE,PC-EOB2 (DOS) identical,DOS-EOB2:BROWN3.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/BROWN3.CPS
+data-vga/BULETTE.CPS,8588,D89F2153,PC-EOB2 (DOS) identical,DOS-EOB2:BULETTE.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/BULETTE.CPS
+data-vga/CHARGEN.CPS,25914,11D794BC,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:CHARGEN.CPS | DOS-EOB2:CHARGEN.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/CHARGEN.CPS
+data-vga/CHARGEN2.CPS,662,76993BC7,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/CHARGEN2.CPS | SRC-data-ecs(zip-listing):data-ecs/CHARGEN2.CPS
+data-vga/CHARGEN3.CPS,946,2134F5EB,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/CHARGEN3.CPS | SRC-data-ecs(zip-listing):data-ecs/CHARGEN3.CPS
+data-vga/CHARGENA.CPS,33141,65278ED0,PC-EOB2 (DOS) identical,DOS-EOB2:CHARGENA.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/CHARGENA.CPS
+data-vga/CHARGENB.CPS,7888,CC1661D7,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:CHARGENB.CPS | DOS-EOB2:CHARGENB.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/CHARGENB.CPS
+data-vga/CHOICE.CPS,23794,C0A039AF,PC-EOB2 (DOS) identical,DOS-EOB2:CHOICE.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/CHOICE.CPS
+data-vga/CHOICE.spr,20,E254A3EB,new/modified (no match),
+data-vga/CLAW.CPS,2702,1737A8E7,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/CLAW.CPS | SRC-data-ecs(zip-listing):data-ecs/CLAW.CPS
+data-vga/CLERIC1.CPS,7279,DEEF1C9B,PC-EOB2 (DOS) identical,DOS-EOB2:CLERIC1.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/CLERIC1.CPS
+data-vga/CLERIC1.DCR,110,A5E2BF9E,PC-EOB2 (DOS) identical,DOS-EOB2:CLERIC1.DCR | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/CLERIC1.DCR | PC-EOB2-VGA(zip-listing):.VGA_others/CLERIC1.DCR
+data-vga/CLERIC2.CPS,8689,B202E9DA,PC-EOB2 (DOS) identical,DOS-EOB2:CLERIC2.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/CLERIC2.CPS
+data-vga/CLERIC2.DCR,110,E8D5E8A9,PC-EOB2 (DOS) identical,DOS-EOB2:CLERIC2.DCR | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/CLERIC2.DCR | PC-EOB2-VGA(zip-listing):.VGA_others/CLERIC2.DCR
+data-vga/CLERIC3.CPS,8102,ABE9897D,PC-EOB2 (DOS) identical,DOS-EOB2:CLERIC3.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/CLERIC3.CPS
+data-vga/CLERIC3.DCR,110,A922FD53,PC-EOB2 (DOS) identical,DOS-EOB2:CLERIC3.DCR | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/CLERIC3.DCR | PC-EOB2-VGA(zip-listing):.VGA_others/CLERIC3.DCR
+data-vga/COIN.CPS,5815,8A3B9050,PC-EOB2 (DOS) identical,DOS-EOB2:COIN.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/COIN.CPS
+data-vga/CREDITS.CPS,3340,7FB862BE,PC-EOB2 (DOS) identical,DOS-EOB2:CREDITS.CPS | PC-EOB2-VGA(zip-listing):.VGA.GFX_En_plus/CREDITS.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/CREDITS.CPS
+data-vga/CREDITS.TXT,2116,BF873ED1,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/CREDITS.TXT | SRC-data-ecs(zip-listing):data-ecs/CREDITS.TXT
+data-vga/CREDITS2.CPS,8251,A730BD90,PC-EOB2 (DOS) identical,DOS-EOB2:CREDITS2.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/CREDITS2.CPS
+data-vga/CREDITS3.CPS,2007,8A21E1F7,PC-EOB2 (DOS) identical,DOS-EOB2:CREDITS3.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/CREDITS3.CPS
+data-vga/CRIMRING.CPS,16047,4561F6D1,PC-EOB2 (DOS) identical,DOS-EOB2:CRIMRING.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/CRIMRING.CPS
+data-vga/CRIMSON.CPS,18617,A4E818FF,PC-EOB2 (DOS) identical,DOS-EOB2:CRIMSON.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/CRIMSON.CPS
+data-vga/CRIMSON.DEC,4832,814A2569,PC-EOB2 (DOS) identical,DOS-EOB2:CRIMSON.DEC | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/CRIMSON.DEC | PC-EOB2-VGA(zip-listing):.VGA_others/CRIMSON.DEC
+data-vga/CRIMSON.OUT,1255,7F3EF294,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/CRIMSON.OUT | SRC-data-ecs(zip-listing):data-ecs/CRIMSON.OUT
+data-vga/CRIMSON.PAL,768,EADCE21A,PC-EOB2 (DOS) identical,DOS-EOB2:CRIMSON.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.new/altar.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.new/ant.PAL
+data-vga/CRIMSON.VCN,23699,C929971E,PC-EOB2 (DOS) identical,DOS-EOB2:CRIMSON.VCN | PC-EOB2-VGA(zip-listing):.VGA_VCN_VMP/CRIMSON.VCN
+data-vga/CRIMSON.VMP,5834,CC85D49C,PC-EOB2 (DOS) identical,DOS-EOB2:CRIMSON.VMP | PC-EOB2-VGA(zip-listing):.VGA_VCN_VMP/CRIMSON.VMP
+data-vga/CRIMSON2.CPS,1871,C9B468D0,PC-EOB2 (DOS) identical,DOS-EOB2:CRIMSON2.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/CRIMSON2.CPS
+data-vga/CRYSTAL.CPS,23279,E438B072,PC-EOB2 (DOS) identical,DOS-EOB2:CRYSTAL.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/CRYSTAL.CPS
+data-vga/CUBE.CPS,5491,AC4E8690,PC-EOB2 (DOS) identical,DOS-EOB2:CUBE.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/CUBE.CPS
+data-vga/DARKMOON.CPS,9047,059A990C,PC-EOB2 (DOS) identical,DOS-EOB2:DARKMOON.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/DARKMOON.CPS
+data-vga/DECORATE.CPS,4929,616680AE,PC-EOB2 (DOS) identical,DOS-EOB2:DECORATE.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/DECORATE.CPS
+data-vga/DESTROY0.CPS,11029,EF656391,PC-EOB2 (DOS) identical,DOS-EOB2:DESTROY0.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/DESTROY0.CPS
+data-vga/DESTROY1.CPS,11739,9B465CCA,PC-EOB2 (DOS) identical,DOS-EOB2:DESTROY1.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/DESTROY1.CPS
+data-vga/DESTROY2.CPS,13747,3DE5FADF,PC-EOB2 (DOS) identical,DOS-EOB2:DESTROY2.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/DESTROY2.CPS
+data-vga/DESTROY3.CPS,15998,33866943,PC-EOB2 (DOS) identical,DOS-EOB2:DESTROY3.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/DESTROY3.CPS
+data-vga/DOOR1.CPS-old,17000,5590440F,PC-EOB2 (DOS) identical,DOS-EOB2:DOOR1.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/DOOR1.CPS
+data-vga/DOOR2.CPS-old,12117,DE462A2C,PC-EOB2 (DOS) identical,DOS-EOB2:DOOR2.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/DOOR2.CPS
+data-vga/DOORWAY1.CPS,9974,CA6C9C0A,PC-EOB2 (DOS) identical,DOS-EOB2:DOORWAY1.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/DOORWAY1.CPS
+data-vga/DOORWAY2.CPS,13154,E3555F81,PC-EOB2 (DOS) identical,DOS-EOB2:DOORWAY2.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/DOORWAY2.CPS
+data-vga/DRAGON.CPS,15706,13F4E997,PC-EOB2 (DOS) identical,DOS-EOB2:DRAGON.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/DRAGON.CPS
+data-vga/DRAGON.DCR,74,3D82AEDC,PC-EOB2 (DOS) identical,DOS-EOB2:DRAGON.DCR | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/DRAGON.DCR | PC-EOB2-VGA(zip-listing):.VGA_others/DRAGON.DCR
+data-vga/DRAGON1.CPS,16493,0C5F83FD,PC-EOB2 (DOS) identical,DOS-EOB2:DRAGON1.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/DRAGON1.CPS
+data-vga/DRAGON2.CPS,21760,CDABFB5B,PC-EOB2 (DOS) identical,DOS-EOB2:DRAGON2.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/DRAGON2.CPS
+data-vga/DRAN.CPS,6742,28CC6DCF,PC-EOB2 (DOS) identical,DOS-EOB2:DRAN.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/DRAN.CPS
+data-vga/DRANAZ3.CPS,10967,B194B73F,PC-EOB2 (DOS) identical,DOS-EOB2:DRANAZ3.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/DRANAZ3.CPS
+data-vga/DRANSL2.CPS,9738,38D04186,PC-EOB2 (DOS) identical,DOS-EOB2:DRANSL2.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/DRANSL2.CPS
+data-vga/DRANX.CPS,17206,EE6D2B64,PC-EOB2 (DOS) identical,DOS-EOB2:DRANX.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/DRANX.CPS
+data-vga/DRANX.spr,20,57DEB7F1,new/modified (no match),
+data-vga/DREAM.CPS,23919,5DC769A6,PC-EOB2 (DOS) identical,DOS-EOB2:DREAM.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/DREAM.CPS
+data-vga/DUNG.OUT,975,7E8C2575,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/DUNG.OUT | SRC-data-ecs(zip-listing):data-ecs/DUNG.OUT
+data-vga/DUNG.PAL,768,E4D16DED,PC-EOB2 (DOS) identical,DOS-EOB2:DUNG.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.new/brown1.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.new/brown2.PAL
+data-vga/DUNG.VCN,41549,7F1B159F,PC-EOB2 (DOS) identical,DOS-EOB2:DUNG.VCN | PC-EOB2-VGA(zip-listing):.VGA_VCN_VMP/DUNG.VCN
+data-vga/DUNG.VMP,5834,BB692F6E,PC-EOB2 (DOS) identical,DOS-EOB2:DUNG.VMP | PC-EOB2-VGA(zip-listing):.VGA_VCN_VMP/DUNG.VMP
+data-vga/Dragon1.spr,20,DA9CDFE0,new/modified (no match),
+data-vga/Dranaz3.spr,20,D0787CB2,new/modified (no match),
+data-vga/Dransl2.spr,20,D0787CB2,new/modified (no match),
+data-vga/EOBDATA.SAV,33107,90D75793,new/modified (no match),
+data-vga/EOBDATA.SAV-bj,33107,90D75793,new/modified (no match),
+data-vga/EOBDATA0.SAV,46897,90FDC7CF,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/EOBDATA0.SAV | SRC-data-ecs(zip-listing):data-ecs/EOBDATA0.SAV
+data-vga/EOBDATA1.MSK,4129,43451CBE,new/modified (no match),
+data-vga/EOBDATA1.SAV,46897,9F7C4978,new/modified (no match),
+data-vga/EOBDATA2.SAV,46897,58A4D2E5,new/modified (no match),
+data-vga/EOBDATA3.SAV,46897,297FF8A1,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/EOBDATA3.SAV | SRC-data-ecs(zip-listing):data-ecs/EOBDATA3.SAV
+data-vga/EOBDATA4.MSK,4129,87B88814,new/modified (no match),
+data-vga/EOBDATA4.SAV,46897,F087D6DB,new/modified (no match),
+data-vga/EOBDATA5.SAV,46897,0301AC2D,new/modified (no match),
+data-vga/EOBII-AGA,336936,C90E8E1A,new/modified (no match),
+data-vga/EOBII-aga.inf,4328,074B6B55,new/modified (no match),
+data-vga/EOBII-aga.info,4328,074B6B55,new/modified (no match),
+data-vga/FIN.SAM,945,115F6918,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/FIN.SAM | SRC-data-ecs(zip-listing):data-ecs/FIN.SAM
+data-vga/FINAL.SAV,46897,CE0AE05A,new/modified (no match),
+data-vga/FINALE.CPS,3292,72CADE35,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/FINALE.CPS | AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/FINALE.SAM | SRC-data-ecs(zip-listing):data-ecs/FINALE.CPS
+data-vga/FINALE.PAL,384,797D8122,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_GFX/.pal-orig/FINALE.PAL | SRC-data-ecs(zip-listing):data-ecs/FINALE.PAL
+data-vga/FINALE.SAM,3292,72CADE35,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/FINALE.CPS | AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/FINALE.SAM | SRC-data-ecs(zip-listing):data-ecs/FINALE.CPS
+data-vga/FINALE_1.PAL,768,781137B7,PC-EOB2 (DOS) identical,DOS-EOB2:FINALE_1.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.orig/FINALE_1.PAL
+data-vga/FINALE_2.PAL,768,615114AA,PC-EOB2 (DOS) identical,DOS-EOB2:FINALE_2.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.orig/FINALE_2.PAL
+data-vga/FINALE_3.PAL,768,F97CDFD5,PC-EOB2 (DOS) identical,DOS-EOB2:FINALE_3.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.orig/FINALE_3.PAL
+data-vga/FINALE_4.PAL,768,D4A958C3,PC-EOB2 (DOS) identical,DOS-EOB2:FINALE_4.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.orig/FINALE_4.PAL
+data-vga/FINALE_5.PAL,768,8C49A428,PC-EOB2 (DOS) identical,DOS-EOB2:FINALE_5.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.new/destroy0.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.new/destroy1.PAL
+data-vga/FINALE_6.PAL,768,0762E01B,PC-EOB2 (DOS) identical,DOS-EOB2:FINALE_6.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.orig/FINALE_6.PAL
+data-vga/FINALE_7.PAL,768,A327BF36,PC-EOB2 (DOS) identical,DOS-EOB2:FINALE_7.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.new/credits3.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.orig/FINALE_7.PAL
+data-vga/FLAP.CPS,3954,6D3EB661,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/FLAP.CPS | SRC-data-ecs(zip-listing):data-ecs/FLAP.CPS
+data-vga/FLAYERATK.CPS,4222,0CA65A65,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/FLAYERATK.CPS | SRC-data-ecs(zip-listing):data-ecs/FLAYERATK.CPS
+data-vga/FLINDATK.CPS,4748,EA3C2FDE,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/FLINDATK.CPS | SRC-data-ecs(zip-listing):data-ecs/FLINDATK.CPS
+data-vga/FLUTE3C.CPS,54798,788C9020,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/INTRO2.CPS | AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/FLUTE3C.CPS | SRC-data-ecs(zip-listing):data-ecs/FLUTE3C.CPS
+data-vga/FOREST.CPS,10687,F1C01BAE,PC-EOB2 (DOS) identical,DOS-EOB2:FOREST.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/FOREST.CPS
+data-vga/FOREST.DEC,248,D5FA8DB8,PC-EOB2 (DOS) identical,DOS-EOB2:FOREST.DEC | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/FOREST.DEC | PC-EOB2-VGA(zip-listing):.VGA_others/FOREST.DEC
+data-vga/FOREST.OUT,633,220C78CB,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/FOREST.OUT | SRC-data-ecs(zip-listing):data-ecs/FOREST.OUT
+data-vga/FOREST.PAL,768,D6F2A62E,PC-EOB2 (DOS) identical,DOS-EOB2:FOREST.PAL | DOS-EOB2:PALETTE.COL | PC-EOB2-VGA(zip-listing):.VGA.GFX_En_plus/head.COL
+data-vga/FOREST.VCN,22139,8E668BAB,PC-EOB2 (DOS) identical,DOS-EOB2:FOREST.VCN | PC-EOB2-VGA(zip-listing):.VGA_VCN_VMP/FOREST.VCN
+data-vga/FOREST.VMP,2386,A9161424,PC-EOB2 (DOS) identical,DOS-EOB2:FOREST.VMP | PC-EOB2-VGA(zip-listing):.VGA_VCN_VMP/FOREST.VMP
+data-vga/FRGIANT.CPS,10761,5FBB7C65,PC-EOB2 (DOS) identical,DOS-EOB2:FRGIANT.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/FRGIANT.CPS
+data-vga/FSNAKE.CPS,7269,A1566B46,PC-EOB2 (DOS) identical,DOS-EOB2:FSNAKE.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/FSNAKE.CPS
+data-vga/Forest.spr,20,7205F530,new/modified (no match),
+data-vga/GARGOYLE.CPS,9434,6F44BE8E,PC-EOB2 (DOS) identical,DOS-EOB2:GARGOYLE.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/GARGOYLE.CPS
+data-vga/GASSPORE.CPS,6556,00C868B1,PC-EOB2 (DOS) identical,DOS-EOB2:GASSPORE.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/GASSPORE.CPS
+data-vga/GLASS.CPS,16870,C0A4674B,PC-EOB2 (DOS) identical,DOS-EOB2:GLASS.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/GLASS.CPS
+data-vga/GROWL.CPS,4136,11E24720,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/GROWL.CPS | SRC-data-ecs(zip-listing):data-ecs/GROWL.CPS
+data-vga/GUARD1.CPS,8715,40B07A70,PC-EOB2 (DOS) identical,DOS-EOB2:GUARD1.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/GUARD1.CPS
+data-vga/GUARD1.DCR,110,E92A143E,PC-EOB2 (DOS) identical,DOS-EOB2:GUARD1.DCR | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/GUARD1.DCR | PC-EOB2-VGA(zip-listing):.VGA_others/GUARD1.DCR
+data-vga/GUARD2.CPS,7252,C2E2EEB5,PC-EOB2 (DOS) identical,DOS-EOB2:GUARD2.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/GUARD2.CPS
+data-vga/GUARD2.DCR,74,71EA1B74,PC-EOB2 (DOS) identical,DOS-EOB2:GUARD2.DCR | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/GUARD2.DCR | PC-EOB2-VGA(zip-listing):.VGA_others/GUARD2.DCR
+data-vga/GUARDIAN.CPS,13436,3DA379AE,PC-EOB2 (DOS) identical,DOS-EOB2:GUARDIAN.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/GUARDIAN.CPS
+data-vga/HEAD.CPS,526,C5E8343D,PC-EOB2 (DOS) identical,DOS-EOB2:HEAD.CPS | PC-EOB2-VGA(zip-listing):.VGA.GFX_En_plus/HEAD.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/HEAD.CPS
+data-vga/HELLHND.CPS,5595,47394452,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA6.PAK:HELLHND.CPS | DOS-EOB2:HELLHND.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/HELLHND.CPS
+data-vga/HEROES.CPS,18322,B6184491,PC-EOB2 (DOS) identical,DOS-EOB2:HEROES.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/HEROES.CPS
+data-vga/HOUNDATK.CPS,5568,DCE6A347,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/HOUNDATK.CPS | SRC-data-ecs(zip-listing):data-ecs/HOUNDATK.CPS
+data-vga/HURRY1.CPS,18291,3C691906,PC-EOB2 (DOS) identical,DOS-EOB2:HURRY1.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/HURRY1.CPS
+data-vga/HURRY2.CPS,6954,399C436E,PC-EOB2 (DOS) identical,DOS-EOB2:HURRY2.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/HURRY2.CPS
+data-vga/IMPLODE.CPS,15391,8BD8DCB7,PC-EOB2 (DOS) identical,DOS-EOB2:IMPLODE.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/IMPLODE.CPS
+data-vga/INTRO.CPS,16479,06CA3262,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:INTRO.CPS | DOS-EOB2:INTRO.CPS | PC-EOB2-VGA(zip-listing):.VGA.GFX_En_plus/INTRO.CPS
+data-vga/INTRO.SAM,1194,B53E4B12,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/INTRO.SAM | SRC-data-ecs(zip-listing):data-ecs/INTRO.SAM
+data-vga/INVENT.CPS,2450,7898C869,PC-EOB2 (DOS) identical,DOS-EOB2:INVENT.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/INVENT.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/INVENT2.CPS
+data-vga/INVENT2.CPS,2450,7898C869,PC-EOB2 (DOS) identical,DOS-EOB2:INVENT.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/INVENT.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/INVENT2.CPS
+data-vga/INVENT3.CPS,2450,7898C869,PC-EOB2 (DOS) identical,DOS-EOB2:INVENT.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/INVENT.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/INVENT2.CPS
+data-vga/INVENT4.CPS,2450,7898C869,PC-EOB2 (DOS) identical,DOS-EOB2:INVENT.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/INVENT.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/INVENT2.CPS
+data-vga/ITEM.DAT,10385,61375545,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/ITEM.DAT | SRC-data-ecs(zip-listing):data-ecs/ITEM.DAT
+data-vga/ITEMICN.CPS.new,15615,7C639BE9,new/modified (no match),
+data-vga/ITEMICN.CPS.old,11056,78F375A5,PC-EOB2 (DOS) identical,DOS-EOB2:ITEMICN.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/ITEMICN.CPS
+data-vga/ITEML1.CPS,3685,BCC215F6,PC-EOB2 (DOS) identical,DOS-EOB2:ITEML1.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/ITEML1.CPS
+data-vga/ITEMS1.CPS,3981,D0B9EC2C,PC-EOB2 (DOS) identical,DOS-EOB2:ITEMS1.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/ITEMS1.CPS
+data-vga/ITEMTYPE.DAT,1026,7D1370EA,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/ITEMTYPE.DAT | SRC-data-ecs(zip-listing):data-ecs/ITEMTYPE.DAT
+data-vga/KHELBAN1.CPS,15572,8B1FCA4D,PC-EOB2 (DOS) identical,DOS-EOB2:KHELBAN1.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/KHELBAN1.CPS
+data-vga/KHELBAN2.CPS,9163,74FCC5CC,PC-EOB2 (DOS) identical,DOS-EOB2:KHELBAN2.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/KHELBAN2.CPS
+data-vga/KHELBAN3.CPS,11259,C00A522A,PC-EOB2 (DOS) identical,DOS-EOB2:KHELBAN3.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/KHELBAN3.CPS
+data-vga/KHELBAN4.CPS,14137,2EEF13EC,PC-EOB2 (DOS) identical,DOS-EOB2:KHELBAN4.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/KHELBAN4.CPS
+data-vga/KHELBAN5.CPS,8093,F728EADE,PC-EOB2 (DOS) identical,DOS-EOB2:KHELBAN5.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/KHELBAN5.CPS
+data-vga/KHELBAN6.CPS,13355,E90DF451,PC-EOB2 (DOS) identical,DOS-EOB2:KHELBAN6.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/KHELBAN6.CPS
+data-vga/KHELBEN.CPS,7075,2EEB0026,PC-EOB2 (DOS) identical,DOS-EOB2:KHELBEN.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/KHELBEN.CPS
+data-vga/KHELDRAN.CPS,17575,99773E7E,PC-EOB2 (DOS) identical,DOS-EOB2:KHELDRAN.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/KHELDRAN.CPS
+data-vga/Khelben.spr,20,774CCBBA,new/modified (no match),
+data-vga/Kheldran.spr,20,F0EA00F9,new/modified (no match),
+data-vga/LEECHMOV.CPS,3890,13899B4C,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/LEECHMOV.CPS | SRC-data-ecs(zip-listing):data-ecs/LEECHMOV.CPS
+data-vga/LEVEL1.INF,4711,19E8246B,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL1.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL1.INF
+data-vga/LEVEL1.MAZ,4102,563EEC10,PC-EOB2 (DOS) identical,DOS-EOB2:LEVEL1.MAZ | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL1.MAZ | PC-EOB2-VGA(zip-listing):.VGA_others/LEVEL1.MAZ
+data-vga/LEVEL1.SAM,298,08456E8E,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/LEVEL1.SAM | SRC-data-ecs(zip-listing):data-ecs/LEVEL1.SAM
+data-vga/LEVEL10.INF,867,99D38BB1,PC-EOB2 (DOS) identical,DOS-EOB2:LEVEL10.INF | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL10.INF | PC-EOB2-VGA(zip-listing):.VGA_others/LEVEL10.INF
+data-vga/LEVEL10.MAZ,4102,9777A7B9,PC-EOB2 (DOS) identical,DOS-EOB2:LEVEL10.MAZ | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL10.MAZ | PC-EOB2-VGA(zip-listing):.VGA_others/LEVEL10.MAZ
+data-vga/LEVEL11.INF,5558,9A9FE50F,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL11.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL11.INF
+data-vga/LEVEL11.MAZ,4102,EA0592BF,PC-EOB2 (DOS) identical,DOS-EOB2:LEVEL11.MAZ | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL11.MAZ | PC-EOB2-VGA(zip-listing):.VGA_others/LEVEL11.MAZ
+data-vga/LEVEL11.SAM,366,D087063A,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/LEVEL11.SAM | SRC-data-ecs(zip-listing):data-ecs/LEVEL11.SAM
+data-vga/LEVEL11A.SAM,298,5F735B01,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/LEVEL11A.SAM | AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/LEVEL12.SAM | SRC-data-ecs(zip-listing):data-ecs/LEVEL11A.SAM
+data-vga/LEVEL12.INF,5332,7BA5CE27,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL12.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL12.INF
+data-vga/LEVEL12.MAZ,4102,02745F51,PC-EOB2 (DOS) identical,DOS-EOB2:LEVEL12.MAZ | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL12.MAZ | PC-EOB2-VGA(zip-listing):.VGA_others/LEVEL12.MAZ
+data-vga/LEVEL12.SAM,298,5F735B01,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/LEVEL11A.SAM | AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/LEVEL12.SAM | SRC-data-ecs(zip-listing):data-ecs/LEVEL11A.SAM
+data-vga/LEVEL13.INF,3746,EA0B5348,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL13.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL13.INF
+data-vga/LEVEL13.MAZ,4102,08B915DD,PC-EOB2 (DOS) identical,DOS-EOB2:LEVEL13.MAZ | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL13.MAZ | PC-EOB2-VGA(zip-listing):.VGA_others/LEVEL13.MAZ
+data-vga/LEVEL13.SAM,358,F2094A32,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/LEVEL13.SAM | SRC-data-ecs(zip-listing):data-ecs/LEVEL13.SAM
+data-vga/LEVEL14.INF,4259,3C0EA3E5,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL14.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL14.INF
+data-vga/LEVEL14.MAZ,4102,45527DDA,PC-EOB2 (DOS) identical,DOS-EOB2:LEVEL14.MAZ | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL14.MAZ | PC-EOB2-VGA(zip-listing):.VGA_others/LEVEL14.MAZ
+data-vga/LEVEL14.SAM,302,E93C1167,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/LEVEL14.SAM | SRC-data-ecs(zip-listing):data-ecs/LEVEL14.SAM
+data-vga/LEVEL15.INF,4580,74A86594,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL15.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL15.INF
+data-vga/LEVEL15.MAZ,4102,9D094827,PC-EOB2 (DOS) identical,DOS-EOB2:LEVEL15.MAZ | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL15.MAZ | PC-EOB2-VGA(zip-listing):.VGA_others/LEVEL15.MAZ
+data-vga/LEVEL15.SAM,538,67F3E8B8,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/LEVEL15.SAM | SRC-data-ecs(zip-listing):data-ecs/LEVEL15.SAM
+data-vga/LEVEL16.INF,1769,4ACEEB6F,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL16.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL16.INF
+data-vga/LEVEL16.SAM,594,EFD2CC68,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/LEVEL16.SAM | SRC-data-ecs(zip-listing):data-ecs/LEVEL16.SAM
+data-vga/LEVEL16A.SAM,538,9725075F,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/LEVEL16A.SAM | SRC-data-ecs(zip-listing):data-ecs/LEVEL16A.SAM
+data-vga/LEVEL1A.SAM,330,E1ECDB44,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/LEVEL1A.SAM | AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/LEVEL3A.SAM | SRC-data-ecs(zip-listing):data-ecs/LEVEL1A.SAM
+data-vga/LEVEL2.INF,5048,B6B5E424,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL2.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL2.INF
+data-vga/LEVEL2.MAZ,4102,8C2EEDCE,PC-EOB2 (DOS) identical,DOS-EOB2:LEVEL2.MAZ | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL2.MAZ | PC-EOB2-VGA(zip-listing):.VGA_others/LEVEL2.MAZ
+data-vga/LEVEL2.SAM,362,9FB6945A,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/LEVEL2.SAM | SRC-data-ecs(zip-listing):data-ecs/LEVEL2.SAM
+data-vga/LEVEL3.INF,4415,71C9D7C5,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL3.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL3.INF
+data-vga/LEVEL3.MAZ,4102,E8CEBE1D,PC-EOB2 (DOS) identical,DOS-EOB2:LEVEL3.MAZ | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL3.MAZ | PC-EOB2-VGA(zip-listing):.VGA_others/LEVEL3.MAZ
+data-vga/LEVEL3.SAM,606,F1B7A9A0,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/LEVEL3.SAM | SRC-data-ecs(zip-listing):data-ecs/LEVEL3.SAM
+data-vga/LEVEL3A.SAM,330,E1ECDB44,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/LEVEL1A.SAM | AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/LEVEL3A.SAM | SRC-data-ecs(zip-listing):data-ecs/LEVEL1A.SAM
+data-vga/LEVEL4.INF,1512,7DB6E87B,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL4.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL4.INF
+data-vga/LEVEL4.MAZ,4102,672490D8,PC-EOB2 (DOS) identical,DOS-EOB2:LEVEL4.MAZ | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL4.MAZ | PC-EOB2-VGA(zip-listing):.VGA_others/LEVEL4.MAZ
+data-vga/LEVEL4.SAM,306,98048174,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/LEVEL4.SAM | SRC-data-ecs(zip-listing):data-ecs/LEVEL4.SAM
+data-vga/LEVEL5.MAZ,4102,531C579F,PC-EOB2 (DOS) identical,DOS-EOB2:LEVEL5.MAZ | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL5.MAZ | PC-EOB2-VGA(zip-listing):.VGA_others/LEVEL5.MAZ
+data-vga/LEVEL5.SAM,302,CB434DD1,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/LEVEL5.SAM | SRC-data-ecs(zip-listing):data-ecs/LEVEL5.SAM
+data-vga/LEVEL6.INF,5774,28B9E595,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL6.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL6.INF
+data-vga/LEVEL6.MAZ,4102,511CA5E1,PC-EOB2 (DOS) identical,DOS-EOB2:LEVEL6.MAZ | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL6.MAZ | PC-EOB2-VGA(zip-listing):.VGA_others/LEVEL6.MAZ
+data-vga/LEVEL6.SAM,306,F65EA0AB,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/LEVEL6.SAM | SRC-data-ecs(zip-listing):data-ecs/LEVEL6.SAM
+data-vga/LEVEL7.INF,5619,B49AE2DB,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL7.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL7.INF
+data-vga/LEVEL7.MAZ,4102,BDC7E5BE,PC-EOB2 (DOS) identical,DOS-EOB2:LEVEL7.MAZ | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL7.MAZ | PC-EOB2-VGA(zip-listing):.VGA_others/LEVEL7.MAZ
+data-vga/LEVEL7.SAM,326,6448F4CC,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/LEVEL7.SAM | SRC-data-ecs(zip-listing):data-ecs/LEVEL7.SAM
+data-vga/LEVEL7A.SAM,302,BFB2191E,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/LEVEL7A.SAM | SRC-data-ecs(zip-listing):data-ecs/LEVEL7A.SAM
+data-vga/LEVEL8.INF,5111,F1BB8301,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL8.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL8.INF
+data-vga/LEVEL8.MAZ,4102,C9CFEF84,PC-EOB2 (DOS) identical,DOS-EOB2:LEVEL8.MAZ | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL8.MAZ | PC-EOB2-VGA(zip-listing):.VGA_others/LEVEL8.MAZ
+data-vga/LEVEL8.SAM,302,1192731C,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/LEVEL8.SAM | SRC-data-ecs(zip-listing):data-ecs/LEVEL8.SAM
+data-vga/LEVEL9.INF,4301,C6FB4BD8,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL9.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL9.INF
+data-vga/LEVEL9.MAZ,4102,880BDB5D,PC-EOB2 (DOS) identical,DOS-EOB2:LEVEL9.MAZ | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL9.MAZ | PC-EOB2-VGA(zip-listing):.VGA_others/LEVEL9.MAZ
+data-vga/LEVEL9.SAM,70,DBD839D7,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/LEVEL9.SAM | SRC-data-ecs(zip-listing):data-ecs/LEVEL9.SAM
+data-vga/LEVELS.TMP,36210,6637093E,new/modified (no match),
+data-vga/MAGE.CPS,6341,251109C3,PC-EOB2 (DOS) identical,DOS-EOB2:MAGE.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/MAGE.CPS
+data-vga/MAGE.DCR,38,575E90E8,PC-EOB2 (DOS) identical,DOS-EOB2:MAGE.DCR | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/MAGE.DCR | PC-EOB2-VGA(zip-listing):.VGA_others/MAGE.DCR
+data-vga/MAGIC.CPS,3564,2F17761B,PC-EOB2 (DOS) identical,DOS-EOB2:MAGIC.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/MAGIC.CPS
+data-vga/MAGICK.CPS,4682,E002D646,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/MAGICK.CPS | SRC-data-ecs(zip-listing):data-ecs/MAGICK.CPS
+data-vga/MANTIS.CPS,8830,D89B470D,PC-EOB2 (DOS) identical,DOS-EOB2:MANTIS.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/MANTIS.CPS
+data-vga/MANTIS.DCR,110,1893EBF4,PC-EOB2 (DOS) identical,DOS-EOB2:MANTIS.DCR | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/MANTIS.DCR | PC-EOB2-VGA(zip-listing):.VGA_others/MANTIS.DCR
+data-vga/MANTISMOV.CPS,1534,3DF5EDCF,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/MANTISMOV.CPS | SRC-data-ecs(zip-listing):data-ecs/MANTISMOV.CPS
+data-vga/MAP.CPS,9166,6E7D833D,PC-EOB2 (DOS) identical,DOS-EOB2:MAP.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/MAP.CPS
+data-vga/MEDUSA.CPS,6506,AEEE3F02,PC-EOB2 (DOS) identical,DOS-EOB2:MEDUSA.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/MEDUSA.CPS
+data-vga/MENU.CPS,24493,41D2BA70,PC-EOB2 (DOS) identical,DOS-EOB2:MENU.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/MENU.CPS
+data-vga/MEZZ.DEC,4476,8D15B570,PC-EOB2 (DOS) identical,DOS-EOB2:MEZZ.DEC | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/MEZZ.DEC | PC-EOB2-VGA(zip-listing):.VGA_others/MEZZ.DEC
+data-vga/MEZZ.OUT,1039,33869D52,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/MEZZ.OUT | SRC-data-ecs(zip-listing):data-ecs/MEZZ.OUT
+data-vga/MEZZ.VCN,25585,1C0DFA1E,PC-EOB2 (DOS) identical,DOS-EOB2:MEZZ.VCN | PC-EOB2-VGA(zip-listing):.VGA_VCN_VMP/MEZZ.VCN
+data-vga/MEZZ.VMP,5834,B2E68C1C,PC-EOB2 (DOS) identical,DOS-EOB2:MEZZ.VMP | PC-EOB2-VGA(zip-listing):.VGA_VCN_VMP/MEZZ.VMP
+data-vga/MEZZ1.CPS,22527,EF6FFFCC,PC-EOB2 (DOS) identical,DOS-EOB2:MEZZ1.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/MEZZ1.CPS
+data-vga/MEZZ2.CPS,16354,D405FCCC,PC-EOB2 (DOS) identical,DOS-EOB2:MEZZ2.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/MEZZ2.CPS
+data-vga/MINDFLAY.CPS,8890,6CA804E9,PC-EOB2 (DOS) identical,DOS-EOB2:MINDFLAY.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/MINDFLAY.CPS
+data-vga/MMOUTH1.CPS,8999,DFEA006E,PC-EOB2 (DOS) identical,DOS-EOB2:MMOUTH1.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/MMOUTH1.CPS
+data-vga/MMOUTH2.CPS,10658,AF630BD7,PC-EOB2 (DOS) identical,DOS-EOB2:MMOUTH2.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/MMOUTH2.CPS
+data-vga/MOVE.CPS,4654,20B00DE4,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/MOVE.CPS | SRC-data-ecs(zip-listing):data-ecs/MOVE.CPS
+data-vga/MOVE2.CPS,4916,BC76EA91,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/MOVE2.CPS | SRC-data-ecs(zip-listing):data-ecs/MOVE2.CPS
+data-vga/MOVE3.CPS,2248,1329AD7D,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/MOVE3.CPS | SRC-data-ecs(zip-listing):data-ecs/MOVE3.CPS
+data-vga/Mmouth1.spr,20,F0EA00F9,new/modified (no match),
+data-vga/Mmouth2.spr,20,F0EA00F9,new/modified (no match),
+data-vga/OUTPORTS.CPS.old,4315,D0587C96,PC-EOB2 (DOS) identical,DOS-EOB2:OUTPORTS.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/OUTPORTS.CPS
+data-vga/OUTTAKE.CPS,3583,89D2253E,PC-EOB2 (DOS) identical,DOS-EOB2:OUTTAKE.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/OUTTAKE.CPS
+data-vga/OUTTAKES1.CPS,44531,1F890A98,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/OUTTAKES1.CPS | SRC-data-ecs(zip-listing):data-ecs/OUTTAKES1.CPS
+data-vga/OUTTAKES2.CPS,33403,804D7997,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/OUTTAKES2.CPS | SRC-data-ecs(zip-listing):data-ecs/OUTTAKES2.CPS
+data-vga/OUTTAKES3.CPS,856,334E9CF1,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/OUTTAKES3.CPS | SRC-data-ecs(zip-listing):data-ecs/OUTTAKES3.CPS
+data-vga/PALETTE.COL,768,D6F2A62E,PC-EOB2 (DOS) identical,DOS-EOB2:FOREST.PAL | DOS-EOB2:PALETTE.COL | PC-EOB2-VGA(zip-listing):.VGA.GFX_En_plus/head.COL
+data-vga/PALETTE0.PAL,768,5A0CFDAB,PC-EOB2 (DOS) identical,DOS-EOB2:PALETTE0.PAL | PC-EOB2-VGA(zip-listing):.VGA.GFX_En_plus/credits.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.orig/PALETTE0.PAL
+data-vga/PALETTE1.PAL,768,E30D871F,PC-EOB2 (DOS) identical,DOS-EOB2:PALETTE1.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.new/westwood1.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.orig/PALETTE1.PAL
+data-vga/PALETTE2.PAL,768,CF9D2CB6,PC-EOB2 (DOS) identical,DOS-EOB2:PALETTE2.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.new/coin.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.orig/PALETTE2.PAL
+data-vga/PALETTE3.PAL,768,4D3705CA,PC-EOB2 (DOS) identical,DOS-EOB2:PALETTE3.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.new/doorway1.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.new/doorway2.PAL
+data-vga/PALETTE4.PAL,768,0C75F506,PC-EOB2 (DOS) identical,DOS-EOB2:PALETTE4.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.new/khelban1.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.new/khelban2.PAL
+data-vga/PANFLUTE5.CPS,45808,0C64BAB8,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/INTRO4.CPS | AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/PANFLUTE5.CPS | SRC-data-ecs(zip-listing):data-ecs/PANFLUTE5.CPS
+data-vga/PLAYFLD.CPS,8821,2545CF61,PC-EOB2 (DOS) identical,DOS-EOB2:PLAYFLD.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/PLAYFLD.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/PLAYFLD2.CPS
+data-vga/PLAYFLD2.CPS,8821,2545CF61,PC-EOB2 (DOS) identical,DOS-EOB2:PLAYFLD.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/PLAYFLD.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/PLAYFLD2.CPS
+data-vga/PLAYFLD3.CPS,8821,2545CF61,PC-EOB2 (DOS) identical,DOS-EOB2:PLAYFLD.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/PLAYFLD.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/PLAYFLD2.CPS
+data-vga/PLAYFLD4.CPS,8821,2545CF61,PC-EOB2 (DOS) identical,DOS-EOB2:PLAYFLD.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/PLAYFLD.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/PLAYFLD2.CPS
+data-vga/PORTALA.CPS,13225,C6E7E2EB,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA6.PAK:PORTALA.CPS | DOS-EOB2:PORTALA.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/PORTALA.CPS
+data-vga/PORTALB.CPS,16861,BBAC5654,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA6.PAK:PORTALB.CPS | DOS-EOB2:PORTALB.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/PORTALB.CPS
+data-vga/PUNCH.CPS,4120,C55962B8,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/PUNCH.CPS | SRC-data-ecs(zip-listing):data-ecs/PUNCH.CPS
+data-vga/RUSTATK.CPS,2426,B62F7AB1,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/RUSTATK.CPS | SRC-data-ecs(zip-listing):data-ecs/RUSTATK.CPS
+data-vga/SALAMNDR.CPS,11154,978F4ABE,PC-EOB2 (DOS) identical,DOS-EOB2:SALAMNDR.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/SALAMNDR.CPS
+data-vga/SFX1.CPS,14476,50F64709,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/SFX1.CPS | AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/SFX1.CPS | SRC-data-ecs(zip-listing):data-ecs/SFX1.CPS
+data-vga/SFX2.CPS,17410,F0DFD6D0,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/SFX2.CPS | AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/SFX2.CPS | SRC-data-ecs(zip-listing):data-ecs/SFX2.CPS
+data-vga/SFX3.CPS,17888,AA207009,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/SFX3.CPS | AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/SFX3.CPS | SRC-data-ecs(zip-listing):data-ecs/SFX3.CPS
+data-vga/SFX4.CPS,23306,B5B62148,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/SFX4.CPS | AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/SFX4.CPS | SRC-data-ecs(zip-listing):data-ecs/SFX4.CPS
+data-vga/SHRUNKEN.CPS,7430,85BC9599,PC-EOB2 (DOS) identical,DOS-EOB2:SHRUNKEN.CPS | PC-EOB2-VGA(zip-listing):.VGA.GFX_En_plus/SHRUNKEN.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/SHRUNKEN.CPS
+data-vga/SILVER.DEC,4692,CF12658E,PC-EOB2 (DOS) identical,DOS-EOB2:SILVER.DEC | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/SILVER.DEC | PC-EOB2-VGA(zip-listing):.VGA_others/SILVER.DEC
+data-vga/SILVER.OUT,1176,AADD3913,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/SILVER.OUT | SRC-data-ecs(zip-listing):data-ecs/SILVER.OUT
+data-vga/SILVER.PAL,768,A2C6BB7E,PC-EOB2 (DOS) identical,DOS-EOB2:SILVER.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.new/SILVER1.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.new/SILVER2.PAL
+data-vga/SILVER.VCN,24936,CDF669C4,PC-EOB2 (DOS) identical,DOS-EOB2:SILVER.VCN | PC-EOB2-VGA(zip-listing):.VGA_VCN_VMP/SILVER.VCN
+data-vga/SILVER.VMP,5834,A565B138,PC-EOB2 (DOS) identical,DOS-EOB2:SILVER.VMP | PC-EOB2-VGA(zip-listing):.VGA_VCN_VMP/SILVER.VMP
+data-vga/SILVER1.CPS,20543,06A90BA5,PC-EOB2 (DOS) identical,DOS-EOB2:SILVER1.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/SILVER1.CPS
+data-vga/SILVER2.CPS,7094,4BB75324,PC-EOB2 (DOS) identical,DOS-EOB2:SILVER2.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/SILVER2.CPS
+data-vga/SKELWAR.CPS,6955,2D37BA0F,new/modified (no match),
+data-vga/SKELWAR.CPS.new,6955,2D37BA0F,new/modified (no match),
+data-vga/SKELWAR.CPS.old,14703,298AE638,PC-EOB2 (DOS) identical,DOS-EOB2:SKELWAR.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/SKELWAR.CPS
+data-vga/SLOSHSUCK.CPS,3430,D840C502,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/SLOSHSUCK.CPS | SRC-data-ecs(zip-listing):data-ecs/SLOSHSUCK.CPS
+data-vga/SOUT1.CPS,29935,E0791236,PC-EOB2 (DOS) identical,DOS-EOB2:SOUT1.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/SOUT1.CPS
+data-vga/SOUT1.spr,20,2DA2F2C3,new/modified (no match),
+data-vga/SOUT2.CPS,24759,8859A8A7,PC-EOB2 (DOS) identical,DOS-EOB2:SOUT2.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/SOUT2.CPS
+data-vga/SOUT2.spr,20,F0EA00F9,new/modified (no match),
+data-vga/SOUT3.CPS,22232,361D754E,PC-EOB2 (DOS) identical,DOS-EOB2:SOUT3.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/SOUT3.CPS
+data-vga/SOUT3.spr,20,F0EA00F9,new/modified (no match),
+data-vga/SOUT4.CPS,27829,4952015B,PC-EOB2 (DOS) identical,DOS-EOB2:SOUT4.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/SOUT4.CPS
+data-vga/SOUT4.spr,20,F0EA00F9,new/modified (no match),
+data-vga/SOUT5.CPS,19589,27934701,PC-EOB2 (DOS) identical,DOS-EOB2:SOUT5.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/SOUT5.CPS
+data-vga/SOUT5.spr,20,48B660B3,new/modified (no match),
+data-vga/SPEAR.CPS,2870,69A70983,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/SPEAR.CPS | SRC-data-ecs(zip-listing):data-ecs/SPEAR.CPS
+data-vga/SPIDER.CPS,6581,75918832,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:SPIDER1.CPS | DOS-EOB2:SPIDER.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/SPIDER.CPS
+data-vga/SPIDERMOV.CPS,4982,2BB9A9FA,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/SPIDERMOV.CPS | SRC-data-ecs(zip-listing):data-ecs/SPIDERMOV.CPS
+data-vga/STONEGIA.CPS,10632,34C98CDA,PC-EOB2 (DOS) identical,DOS-EOB2:STONEGIA.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/STONEGIA.CPS
+data-vga/STREET1.CPS,13961,CB104FDD,PC-EOB2 (DOS) identical,DOS-EOB2:STREET1.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/STREET1.CPS
+data-vga/STREET2.CPS,13026,5FB415E4,PC-EOB2 (DOS) identical,DOS-EOB2:STREET2.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/STREET2.CPS
+data-vga/SUICIDE.CPS,18251,53AB87BA,PC-EOB2 (DOS) identical,DOS-EOB2:SUICIDE.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/SUICIDE.CPS
+data-vga/Street1.spr,20,DA9CDFE0,new/modified (no match),
+data-vga/Suicide.spr,20,F0EA00F9,new/modified (no match),
+data-vga/TANGLOR.CPS,9048,566C5D9E,PC-EOB2 (DOS) identical,DOS-EOB2:TANGLOR.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/TANGLOR.CPS
+data-vga/TELEPORT.CPS,7840,53014E8A,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/TELEPORT.CPS | SRC-data-ecs(zip-listing):data-ecs/TELEPORT.CPS
+data-vga/TEXT.CPS,11869,970810F4,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/TEXT.CPS | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/TEXT2.CPS | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/TEXT4.CPS
+data-vga/TEXT.DGB,11869,970810F4,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/TEXT.CPS | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/TEXT2.CPS | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/TEXT4.CPS
+data-vga/TEXT2.CPS,11869,970810F4,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/TEXT.CPS | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/TEXT2.CPS | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/TEXT4.CPS
+data-vga/TEXT4.CPS,11869,970810F4,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/TEXT.CPS | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/TEXT2.CPS | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/TEXT4.CPS
+data-vga/THANKS.CPS,15017,4BDD3CCA,PC-EOB2 (DOS) identical,DOS-EOB2:THANKS.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/THANKS.CPS
+data-vga/THROWN.CPS,4957,0DA7F815,PC-EOB2 (DOS) identical,DOS-EOB2:THROWN.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/THROWN.CPS
+data-vga/TIMPBASS.CPS,10982,30024F61,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/TIMPBASS.CPS | SRC-data-ecs(zip-listing):data-ecs/TIMPBASS.CPS
+data-vga/Tanglor.spr,20,F0EA00F9,new/modified (no match),
+data-vga/WASP.CPS,5194,FACAA1F1,PC-EOB2 (DOS) identical,DOS-EOB2:WASP.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/WASP.CPS
+data-vga/WESTWOOD.CPS,2451,0E78BEA3,PC-EOB2 (DOS) identical,DOS-EOB2:WESTWOOD.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/WESTWOOD.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/WESTWOOD1.CPS
+data-vga/WESTWOOD1.CPS,5934,60702D34,new/modified (no match),
+data-vga/WESTWOOD2.CPS,6855,B6DD2853,new/modified (no match),
+data-vga/WESTWOOD3.CPS,4521,B6771AB5,new/modified (no match),
+data-vga/WESTWOOD4.CPS,3330,15190219,new/modified (no match),
+data-vga/WILLOWIS.CPS,6377,0B350F02,PC-EOB2 (DOS) identical,DOS-EOB2:WILLOWIS.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/WILLOWIS.CPS
+data-vga/WINDING.CPS,23188,17320B13,PC-EOB2 (DOS) identical,DOS-EOB2:WINDING.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/WINDING.CPS
+data-vga/WOLF.CPS,5952,0256D3F1,PC-EOB2 (DOS) identical,DOS-EOB2:WOLF.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/WOLF.CPS
+data-vga/automap.pal,768,7AD83515,new/modified (no match),
+data-vga/azure.pal,768,4CB97E34,new/modified (no match),
+data-vga/azure1.pal,768,4CB97E34,new/modified (no match),
+data-vga/azure2.pal,768,4CB97E34,new/modified (no match),
+data-vga/crimson.spr,20,49F8D8DC,new/modified (no match),
+data-vga/destroy0.PAL,768,615114AA,PC-EOB2 (DOS) identical,DOS-EOB2:FINALE_2.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.orig/FINALE_2.PAL
+data-vga/door1.CPS,17036,41544220,new/modified (no match),
+data-vga/door2.CPS,12211,81FF8CA5,new/modified (no match),
+data-vga/dragon1.PAL,768,13DD5525,PC-EOB2 (DOS) identical,DOS-EOB2:FINALE_0.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.new/thanks.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.orig/FINALE_0.PAL
+data-vga/dung.spr,20,7205F530,new/modified (no match),
+data-vga/itemICn.CPS,20856,9FFB9367,new/modified (no match),
+data-vga/khelban1.PAL,768,4D3705CA,PC-EOB2 (DOS) identical,DOS-EOB2:PALETTE3.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.new/doorway1.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.new/doorway2.PAL
+data-vga/level5.inf,2691,1AA6E561,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/level5.inf | SRC-data-ecs(zip-listing):data-ecs/level5.inf
+data-vga/menu.spr,20,7205F530,new/modified (no match),
+data-vga/mezz.pal,1,D202EF8D,new/modified (no match),
+data-vga/mezz.pal-removeFixAzure,768,AA339A62,new/modified (no match),
+data-vga/mezz.spr-RemoveFixAzure,20,9D07F339,new/modified (no match),
+data-vga/mezz1.pal,768,AA339A62,new/modified (no match),
+data-vga/mezz1.spr,20,9D07F339,new/modified (no match),
+data-vga/mezz2.pal,768,AA339A62,new/modified (no match),
+data-vga/mezz2.spr,20,9D07F339,new/modified (no match),
+data-vga/outports.CPS,4199,2F7AB9E7,new/modified (no match),
+data-vga/silver.spr,20,7205F530,new/modified (no match),
+data-vga/skelwar.CPS-wizard,16738,18BC8B8E,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/WIZARD.CPS
+data-vga/skelwar.pal,768,D6F2A62E,PC-EOB2 (DOS) identical,DOS-EOB2:FOREST.PAL | DOS-EOB2:PALETTE.COL | PC-EOB2-VGA(zip-listing):.VGA.GFX_En_plus/head.COL
+data-vga/street1.PAL,768,E30D871F,PC-EOB2 (DOS) identical,DOS-EOB2:PALETTE1.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.new/westwood1.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.orig/PALETTE1.PAL
+data-vga/text.DDE,12149,F2A573BE,new/modified (no match),
+data-vga/westwood1.PAL,768,E30D871F,PC-EOB2 (DOS) identical,DOS-EOB2:PALETTE1.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.new/westwood1.PAL | PC-EOB2-VGA(zip-listing):.VGA_GFX/.pal.orig/PALETTE1.PAL
+data-vga/fonts/EOBF6.FONT,524,430374AE,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/fonts/eobf6.font | SRC-data-ecs(zip-listing):data-ecs/fonts/EOBF6.FONT
+data-vga/fonts/EOBF8.FONT,524,3C21EBEF,new/modified (no match),
+data-vga/fonts/eobf6.font.old,524,430374AE,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/fonts/eobf6.font | SRC-data-ecs(zip-listing):data-ecs/fonts/EOBF6.FONT
+data-vga/fonts/eobf8.font.old,264,B365A151,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/fonts/eobf8.font | SRC-data-ecs(zip-listing):data-ecs/fonts/EOBF8.FONT
+data-vga/fonts/eobf6/6,2100,0A0BF50C,new/modified (no match),
+data-vga/fonts/eobf6/6-old,892,84609049,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/fonts/eobf6/6 | SRC-data-ecs(zip-listing):data-ecs/fonts/eobf6/6
+data-vga/fonts/eobf8/8,3272,45406947,new/modified (no match),
+data-vga/fonts/eobf8/8.old,1464,44FF0CD7,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/fonts/eobf8/8
+data-vga/languages/CHARGENB.CGB,7888,CC1661D7,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:CHARGENB.CPS | DOS-EOB2:CHARGENB.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/CHARGENB.CPS
+data-vga/languages/CREDITS.TDE,2660,922433F0,new/modified (no match),
+data-vga/languages/CREDITS.TGb,2116,BF873ED1,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/CREDITS.TXT | SRC-data-ecs(zip-listing):data-ecs/CREDITS.TXT
+data-vga/languages/EOB2.DE,12412,44D4BCED,new/modified (no match),
+data-vga/languages/EOB2.FR,11679,202B8B1D,new/modified (no match),
+data-vga/languages/EOB2.GB,11648,E6309723,new/modified (no match),
+data-vga/languages/EOB2.GB.test,13026,BB980D03,new/modified (no match),
+data-vga/languages/EOB2.IT,11670,353A4C8E,new/modified (no match),
+data-vga/languages/EOB2.PO,11700,8C32E013,new/modified (no match),
+data-vga/languages/EOB2.language1,2,D37A2DE1,new/modified (no match),
+data-vga/languages/EOB2.language2,2,D37A2DE1,new/modified (no match),
+data-vga/languages/INVENT.CGB,2450,7898C869,PC-EOB2 (DOS) identical,DOS-EOB2:INVENT.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/INVENT.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/INVENT2.CPS
+data-vga/languages/INVENT.CPS,2450,7898C869,PC-EOB2 (DOS) identical,DOS-EOB2:INVENT.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/INVENT.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/INVENT2.CPS
+data-vga/languages/LEVEL1.IDE,4785,3A3AE841,new/modified (no match),
+data-vga/languages/LEVEL1.IFR,4848,C5CC355A,new/modified (no match),
+data-vga/languages/LEVEL1.IGB,4711,19E8246B,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL1.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL1.INF
+data-vga/languages/LEVEL10.IDE,880,A1151D27,new/modified (no match),
+data-vga/languages/LEVEL10.IFR,885,45EEE656,new/modified (no match),
+data-vga/languages/LEVEL10.IGB,867,99D38BB1,PC-EOB2 (DOS) identical,DOS-EOB2:LEVEL10.INF | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL10.INF | PC-EOB2-VGA(zip-listing):.VGA_others/LEVEL10.INF
+data-vga/languages/LEVEL11.IDE,5519,E27E71E0,new/modified (no match),
+data-vga/languages/LEVEL11.IFR,5716,A4FFA4FD,new/modified (no match),
+data-vga/languages/LEVEL11.IGB,5558,9A9FE50F,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL11.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL11.INF
+data-vga/languages/LEVEL12.IDE,5403,A44CD5B2,new/modified (no match),
+data-vga/languages/LEVEL12.IFR,5516,E7918672,new/modified (no match),
+data-vga/languages/LEVEL12.IGB,5332,7BA5CE27,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL12.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL12.INF
+data-vga/languages/LEVEL13.IDE,3788,3D4CB984,new/modified (no match),
+data-vga/languages/LEVEL13.IFR,3821,CDA281A1,new/modified (no match),
+data-vga/languages/LEVEL13.IGB,3746,EA0B5348,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL13.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL13.INF
+data-vga/languages/LEVEL14.IDE,4266,5F9FD2FF,new/modified (no match),
+data-vga/languages/LEVEL14.IFR,4277,11153B8C,new/modified (no match),
+data-vga/languages/LEVEL14.IGB,4259,3C0EA3E5,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL14.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL14.INF
+data-vga/languages/LEVEL15.IDE,4662,EBA060AF,new/modified (no match),
+data-vga/languages/LEVEL15.IFR,4755,E4D38E97,new/modified (no match),
+data-vga/languages/LEVEL15.IGB,4580,74A86594,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL15.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL15.INF
+data-vga/languages/LEVEL16.IDE,1823,0DADD092,new/modified (no match),
+data-vga/languages/LEVEL16.IFR,1795,5DB7EF89,new/modified (no match),
+data-vga/languages/LEVEL16.IGB,1769,4ACEEB6F,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL16.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL16.INF
+data-vga/languages/LEVEL2.IDE,5041,59FF1058,new/modified (no match),
+data-vga/languages/LEVEL2.IFR,5268,B2400E8F,new/modified (no match),
+data-vga/languages/LEVEL2.IGB,5048,B6B5E424,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL2.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL2.INF
+data-vga/languages/LEVEL3.IDE,4444,CA390D2C,new/modified (no match),
+data-vga/languages/LEVEL3.IFR,4531,F685B586,new/modified (no match),
+data-vga/languages/LEVEL3.IGB,4415,71C9D7C5,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL3.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL3.INF
+data-vga/languages/LEVEL4.IDE,1565,18FF97AE,new/modified (no match),
+data-vga/languages/LEVEL4.IFR,1600,3B0D3353,new/modified (no match),
+data-vga/languages/LEVEL4.IGB,1512,7DB6E87B,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL4.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL4.INF
+data-vga/languages/LEVEL5.IDE,2707,E689AF83,new/modified (no match),
+data-vga/languages/LEVEL5.IFR,2794,942E6F10,new/modified (no match),
+data-vga/languages/LEVEL6.IDE,5804,087A0A18,new/modified (no match),
+data-vga/languages/LEVEL6.IFR,5902,30F82F2D,new/modified (no match),
+data-vga/languages/LEVEL6.IGB,5774,28B9E595,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL6.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL6.INF
+data-vga/languages/LEVEL7.IDE,5619,89C80C54,new/modified (no match),
+data-vga/languages/LEVEL7.IFR,5757,427153B8,new/modified (no match),
+data-vga/languages/LEVEL7.IGB,5619,B49AE2DB,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL7.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL7.INF
+data-vga/languages/LEVEL8.IDE,5107,211CA9C1,new/modified (no match),
+data-vga/languages/LEVEL8.IFR,5365,573F3414,new/modified (no match),
+data-vga/languages/LEVEL8.IGB,5111,F1BB8301,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL8.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL8.INF
+data-vga/languages/LEVEL9.IDE,4295,A4B3E2EC,new/modified (no match),
+data-vga/languages/LEVEL9.IFR,4525,91EAF7EA,new/modified (no match),
+data-vga/languages/LEVEL9.IGB,4301,C6FB4BD8,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/LEVEL9.INF | SRC-data-ecs(zip-listing):data-ecs/LEVEL9.INF
+data-vga/languages/TEXT.DDE,12171,FE7EAB31,new/modified (no match),
+data-vga/languages/TEXT.DFR,13071,E6748B11,new/modified (no match),
+data-vga/languages/TEXT.DGB,11869,970810F4,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/TEXT.CPS | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/TEXT2.CPS | AMIGA-EOB2-ECS(zip-listing):.ECS_Others/TEXT4.CPS
+data-vga/languages/TEXT.DIT,12745,EA355E38,new/modified (no match),
+data-vga/languages/UnCPS-AGA,8676,62EEC05E,PC-EOB2 (DOS) identical,AMIGA-EOB2-ECS(zip-listing):.ECS_GFX/.UnCPS-AGA | AMIGA-EOB2-ECS(zip-listing):.ECS_VCN_VMP/.UnCPS-AGA | PC-EOB2-VGA(zip-listing):.VGA_GFX/.UnCPS-AGA
+data-vga/languages/chargenB.CDE,8063,EC2D656E,new/modified (no match),
+data-vga/languages/chargenB.CIT,7936,A7907615,new/modified (no match),
+data-vga/languages/chargenB.CPo,7963,E8C76C86,new/modified (no match),
+data-vga/languages/chargenB.cfr,9786,4E853856,new/modified (no match),
+data-vga/languages/invent.CDE,2471,5E86BD98,new/modified (no match),
+data-vga/languages/invent.CFR,2472,A9AE5544,new/modified (no match),
+data-vga/languages/invent.CIT,2469,D4845A14,new/modified (no match),
+data-vga/languages/level5.iGB,2691,1AA6E561,Amiga-EOB2 original identical,AMIGA-EOB2-ECS(zip-listing):.ECS_Others/level5.inf | SRC-data-ecs(zip-listing):data-ecs/level5.inf
+data-vga/libs/diskfont.library,4964,CEBFD8C2,other match: SRC-data-ecs(zip-listing),SRC-data-ecs(zip-listing):data-ecs/libs/diskfont.library
+data-vga/libs/lowlevel.library,6920,495E7B1A,new/modified (no match),
+data-vga/libs/westwoodtool.library,17872,D00FD535,new/modified (no match),

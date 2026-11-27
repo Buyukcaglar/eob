@@ -1,0 +1,14 @@
+EOBREPLAY 1
+# Smoke test of EOB3 in eob.exe (tools/aesop/hostrun.py --chgen build/port/runs/eob3-chgen/events.txt): the main menu, Gather a New Party; CHGEN (WP11, in process) makes the party of tests/replays/eob3-chgen.txt, the game starts with it (after1, after2: the forest).
+game  eob3-gog
+run   AESOP.EXE eye start
+config driver=MCGA sound=sb mouse=yes helpers=skip
+clock 1993-11-01T12:00:00
+cpu   ips=20000000
+pit0  divisor-at-start=65536
+start tick=0
+@124 mark menu
+@125 click 160 129 L
+@4700 mark after1
+@5600 mark after2
+end   @5700

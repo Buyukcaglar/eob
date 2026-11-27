@@ -1,0 +1,116 @@
+== _extracted/eob1/cd_eye_pak/EOB.EXE (264480 bytes)
+   hdr=10240 relocs=2504 @0x3e  load=201552  min/max alloc=0x0/0xffff  CS:IP=0000:0000 SS:SP=312d:0080 ovno=0
+   OVERLAY/appended data: 52688 bytes at 0x33b50, starts 46424f56c0cd00001034020063000000 b'FBOV\xc0\xcd\x00\x00'
+   [Turbo C++ RTL] @0x23ae4 'Turbo C++ - Copyright 1990 Borland Intl.'
+   [Borland VROOMM overlays (FBOV)] @0x33b50 'FBOV'
+   [Borland/TC abort msg] @0x23b1b 'Abnormal program termination'
+   [C RTL divide error] @0x23b0d 'Divide error'
+   [SSI string] @0x25eaf 'SSI.CMP'
+   entry bytes: ba 2e 21 2e 89 16 08 02 b4 30 cd 21 8b 2e 02 00 8b 1e 2c 00 8e da a3 7b
+== _extracted/eob1/cd_eye_pak/INTRO.EXE (88032 bytes)
+   hdr=3584 relocs=806 @0x3e  load=72160  min/max alloc=0x0/0xffff  CS:IP=0000:0000 SS:SP=1196:0080 ovno=0
+   OVERLAY/appended data: 12288 bytes at 0x127e0, starts 46424f56f02f000080f5000036000000 b'FBOV\xf0/\x00\x00'
+   [Turbo C++ RTL] @0xf7f4 'Turbo C++ - Copyright 1990 Borland Intl.'
+   [Borland VROOMM overlays (FBOV)] @0x127e0 'FBOV'
+   [Borland/TC abort msg] @0xf82b 'Abnormal program termination'
+   [C RTL divide error] @0xf81d 'Divide error'
+   [SSI string] @0x10e0e 'SSI.CMP'
+   entry bytes: ba 9f 0e 2e 89 16 08 02 b4 30 cd 21 8b 2e 02 00 8b 1e 2c 00 8e da a3 7b
+== _extracted/eob1/cd_eye_pak/START.EXE (8652 bytes)
+   hdr=512 relocs=3 @0x3e  load=8140  min/max alloc=0x19/0xffff  CS:IP=0000:0000 SS:SP=020d:0080 ovno=0
+   [Turbo C++ RTL] @0x1ca4 'Turbo C++ - Copyright 1990 Borland Intl.'
+   [Borland/TC abort msg] @0x1cf4 'Abnormal program termination'
+   [C small/medium-model null check] @0x1ccd 'Null pointer assignment'
+   [C RTL divide error] @0x1ce6 'Divide error'
+   entry bytes: ba aa 01 2e 89 16 35 02 b4 30 cd 21 8b 2e 02 00 8b 1e 2c 00 8e da a3 90
+== _extracted/eob1/cd_eye_pak/CGA.OVL (13271 bytes)
+   hdr=512 relocs=40 @0x3e  load=12759  min/max alloc=0x1/0xffff  CS:IP=0000:0000 SS:SP=0000:0000 ovno=0
+   entry bytes: e9 65 11 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+== _extracted/eob1/cd_eye_pak/EGA.OVL (10594 bytes)
+   hdr=512 relocs=40 @0x3e  load=10082  min/max alloc=0x0/0xffff  CS:IP=0000:0000 SS:SP=0000:0000 ovno=0
+   entry bytes: e9 ba 0f 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+== _extracted/eob1/cd_eye_pak/MCGA.OVL (11832 bytes)
+   hdr=512 relocs=40 @0x3e  load=11320  min/max alloc=0x0/0xffff  CS:IP=0000:0000 SS:SP=0000:0000 ovno=0
+   entry bytes: e9 3c 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+== _extracted/eob1/cd_eye_pak/TGA.OVL (11440 bytes)
+   hdr=512 relocs=40 @0x3e  load=10928  min/max alloc=0x0/0xffff  CS:IP=0000:0000 SS:SP=0000:0000 ovno=0
+   entry bytes: e9 59 0f 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+== _extracted/eob2/gog/en-US/SETUP.EXE (16866 bytes)
+   hdr=512 relocs=4 @0x3e  load=16354  min/max alloc=0x17/0xffff  CS:IP=0000:0000 SS:SP=040d:0080 ovno=0
+   [Borland C++ RTL] @0x3604 'Borland C++ - Copyright 1991 Borland Intl.'
+   [Borland/TC abort msg] @0x3656 'Abnormal program termination'
+   [C small/medium-model null check] @0x362f 'Null pointer assignment'
+   [C RTL divide error] @0x3648 'Divide error'
+   entry bytes: ba 40 03 2e 89 16 35 02 b4 30 cd 21 8b 2e 02 00 8b 1e 2c 00 8e da a3 92
+== _extracted/eob2/gog/en-US/START.EXE (333328 bytes)
+   hdr=12800 relocs=3102 @0x3e  load=238800  min/max alloc=0x0/0xffff  CS:IP=0000:0000 SS:SP=3a45:0080 ovno=0
+   OVERLAY/appended data: 81728 bytes at 0x3d6d0, starts 46424f56303f010020d502000d010000 b'FBOV0?\x01\x00'
+   [Borland C++ RTL] @0x2e364 'Borland C++ - Copyright 1991 Borland Intl.'
+   [Borland VROOMM overlays (FBOV)] @0x3d6d0 'FBOV'
+   [Borland/TC abort msg] @0x2e39d 'Abnormal program termination'
+   [C RTL divide error] @0x2e38f 'Divide error'
+   entry bytes: ba 16 2b 2e 89 16 13 02 b4 30 cd 21 8b 2e 02 00 8b 1e 2c 00 8e da a3 7d
+== _extracted/eob2/gog/en-US/MGA.OVL (9994 bytes)
+   hdr=512 relocs=48 @0x3e  load=9482  min/max alloc=0x21/0xffff  CS:IP=0000:0000 SS:SP=0000:0000 ovno=0
+   entry bytes: e9 44 11 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+== _extracted/eob2/gog/en-US/XGA.OVL (12587 bytes)
+   hdr=512 relocs=48 @0x3e  load=12075  min/max alloc=0x61/0xffff  CS:IP=0000:0000 SS:SP=0000:0000 ovno=0
+   entry bytes: e9 5f 14 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+== _extracted/eob2/floppy_1.0/START.EXE (333296 bytes)
+   hdr=12800 relocs=3105 @0x3e  load=238832  min/max alloc=0x0/0xffff  CS:IP=0000:0000 SS:SP=3a47:0080 ovno=0
+   OVERLAY/appended data: 81664 bytes at 0x3d6f0, starts 46424f56f03e010030d502000d010000 b'FBOV\xf0>\x01\x00'
+   [Borland C++ RTL] @0x2e374 'Borland C++ - Copyright 1991 Borland Intl.'
+   [Borland VROOMM overlays (FBOV)] @0x3d6f0 'FBOV'
+   [Borland/TC abort msg] @0x2e3ad 'Abnormal program termination'
+   [C RTL divide error] @0x2e39f 'Divide error'
+   entry bytes: ba 17 2b 2e 89 16 13 02 b4 30 cd 21 8b 2e 02 00 8b 1e 2c 00 8e da a3 7d
+== _extracted/eob3/gog/AESOP.EXE (52857 bytes)
+   hdr=2560 relocs=288 @0x3e  load=40352  min/max alloc=0x0/0xffff  CS:IP=0000:0000 SS:SP=09d2:0080 ovno=0
+   OVERLAY/appended data: 9945 bytes at 0xa7a0, starts fb520104df0e00002901000022000000 b'\xfbR\x01\x04\xdf\x0e\x00\x00'
+   [Borland C++ RTL] @0x9970 'Borland C++ - Copyright 1993 Borland Intl.'
+   [Borland/TC abort msg] @0x9bd4 'Abnormal program termination'
+   [C RTL divide error] @0x999b 'Divide error'
+   entry bytes: ba f5 08 2e 89 16 6d 02 b4 30 cd 21 8b 2e 02 00 8b 1e 2c 00 8e da a3 7c
+== _extracted/eob3/gog/CHARCOPY.EXE (21504 bytes)
+   hdr=32 relocs=0 @0x1c  load=21024  min/max alloc=0x771/0xffff  CS:IP=04ed:000e SS:SP=0c55:0080 ovno=0
+   OVERLAY/appended data: 448 bytes at 0x5240, starts 1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a b'\x1a\x1a\x1a\x1a\x1a\x1a\x1a\x1a'
+   [LZEXE] @0x1c 'LZ91'
+   [SSI string] @0x4769 'SSIT\x19ñ3\x04\x81?à'
+   entry bytes: 06 0e 1f 8b 0e 0c 00 8b f1 4e 89 f7 8c db 03 1e 0a 00 8e c3 fd f3 a4 53
+== _extracted/eob3/gog/CINE.EXE (106752 bytes)
+   hdr=8192 relocs=1594 @0x3e  load=98560  min/max alloc=0x0/0xffff  CS:IP=0000:0000 SS:SP=1808:0080 ovno=0
+   [Borland C++ RTL] @0x18b74 'Borland C++ - Copyright 1991 Borland Intl.'
+   [Borland/TC abort msg] @0x18bc6 'Abnormal program termination'
+   [C small/medium-model null check] @0x18b9f 'Null pointer assignment'
+   [C RTL divide error] @0x18bb8 'Divide error'
+   entry bytes: ba b7 16 2e 89 16 c4 02 b4 30 cd 21 8b 2e 02 00 8b 1e 2c 00 8e da a3 92
+== _extracted/eob3/gog/DOS4GW.EXE (265396 bytes)
+   hdr=512 relocs=78 @0x1e  load=62068  min/max alloc=0x1/0xffff  CS:IP=01bd:2382 SS:SP=0121:0340 ovno=0
+   OVERLAY/appended data: 202816 bytes at 0xf474, starts 42578001300000000000010000049000 b'BW\x80\x010\x00\x00\x00'
+   [Microsoft C RTL] @0x1e81c 'MS Run-Time Library - Copyright (c) 1990, Microsoft Corp\x18'
+   [Microsoft C?] @0x1e846 'Microsoft Corp\x18'
+   [Watcom] @0x3f0ad 'WATCOM program '
+   [DOS/4G] @0x25c 'DOS/4G  Copyright (C) Rational Systems, Inc. 1'
+   [Rational DOS/16M?] @0x272 'Rational Systems, Inc. 1987 - 1993'
+   [MSC runtime errors] @0x153f0 'R6000'
+   entry bytes: bf 00 00 8e d7 81 c4 0e 12 be bd 01 2b f7 8b c6 b1 04 d3 e0 48 36 a3 e6
+== _extracted/eob3/gog/INTERP.EXE (160629 bytes)
+   hdr=96 relocs=6 @0x40  load=10322  min/max alloc=0x86/0xffff  CS:IP=0000:0210 SS:SP=028b:0800 ovno=0
+   OVERLAY/appended data: 150211 bytes at 0x28b2, starts 0000000000004c450000000000000200 b'\x00\x00\x00\x00\x00\x00LE'
+   extended header LE at 0x28b8
+   possible LE/LX header at 0x28b8
+   [Watcom] @0x273 'WATCOM C Run-Time system code is provided on an "as is" basis and '
+   [Miles string] @0x24445 'Miles Design, Inc.  All rights reserved.  '
+   entry bytes: e9 c2 00 57 41 54 43 4f 4d 20 43 20 52 75 6e 2d 54 69 6d 65 20 73 79 73
+== _extracted/eob3/gog/SOUND.EXE (34681 bytes)
+   hdr=32 relocs=0 @0x1c  load=34649  min/max alloc=0x1193/0xffff  CS:IP=0824:000e SS:SP=19ae:0080 ovno=0
+   [LZEXE] @0x1c 'LZ91'
+   entry bytes: 06 0e 1f 8b 0e 0c 00 8b f1 4e 89 f7 8c db 03 1e 0a 00 8e c3 fd f3 a4 53
+== _extracted/eob3/gog/CHARGEN/CHGEN.EXE (152512 bytes)
+   hdr=4096 relocs=805 @0x3e  load=132848  min/max alloc=0x0/0xffff  CS:IP=0000:0000 SS:SP=2067:0080 ovno=0
+   OVERLAY/appended data: 15568 bytes at 0x216f0, starts 46424f56c03c00000066010064000000 b'FBOV\xc0<\x00\x00'
+   [Borland C++ RTL] @0x16aa4 'Borland C++ - Copyright 1991 Borland Intl.'
+   [Borland VROOMM overlays (FBOV)] @0x216f0 'FBOV'
+   [Borland/TC abort msg] @0x16add 'Abnormal program termination'
+   [C RTL divide error] @0x16acf 'Divide error'
+   entry bytes: ba aa 15 2e 89 16 91 02 b4 30 cd 21 8b 2e 02 00 8b 1e 2c 00 8e da a3 7d

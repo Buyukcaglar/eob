@@ -1,0 +1,91 @@
+# AESOP bytecode opcodes (RT.ASM op_dispatch table, aesop/runtime/RT.ASM:2194ff; names/descriptions from the 1993 AESOP manual appendix).
+# operands are little-endian and follow the opcode byte; count = static occurrences in the 376 code resources of GOG EYE.RES (recursive-descent decode, 0 undecodable bytes on reachable paths).
+opcode	mnemonic	operands	description	count_EYE_RES
+0x00	BRT	u16 target	BRanch if True	428
+0x01	BRF	u16 target	BRanch if False	2074
+0x02	BRA	u16 target	BRanch Always	2444
+0x03	CASE	u16 n; n x {i32 value, u16 target}; u16 default	CASE selection	517
+0x04	PUSH	-	PUSH 0 onto stack	15860
+0x05	DUP	-	DUPlicate top of stack	139
+0x06	NOT	-	Logical NOT (unary)	297
+0x07	SETB	-	SET Boolean value (unary)	423
+0x08	NEG	-	NEGate (unary)	1174
+0x09	ADD	-	ADD (binary)	686
+0x0A	SUB	-	SUBtract (binary)	170
+0x0B	MUL	-	MULtiply (binary)	149
+0x0C	DIV	-	DIVide (binary)	38
+0x0D	MOD	-	MODulus (binary)	9
+0x0E	EXP	-	EXPonent (binary)	2
+0x0F	BAND	-	Bitwise AND (binary)	510
+0x10	BOR	-	Bitwise OR (binary)	1055
+0x11	XOR	-	Bitwise XOR (binary)	23
+0x12	BNOT	-	Bitwise NOT (unary)	70
+0x13	SHL	-	SHift Left (binary)	90
+0x14	SHR	-	SHift Right (binary)	39
+0x15	LT	-	Less Than (binary)	308
+0x16	LE	-	Less than or Equal (binary)	84
+0x17	EQ	-	EQual (binary)	608
+0x18	NE	-	Not Equal (binary)	323
+0x19	GE	-	Greater than or Equal (binary)	68
+0x1A	GT	-	Greather Than (binary)	101
+0x1B	INC	-	INCrement (unary)	312
+0x1C	DEC	-	DECrement (unary)	320
+0x1D	SHTC	u8 value	Load SHorT Constant (0-256)	14015
+0x1E	INTC	u16 value	Load INTeger Constant (256-64K)	3360
+0x1F	LNGC	u32 value	Load LoNG Constant (64K-4G)	264
+0x20	RCRS	u16 extern-list index (code resource)	Reference Code ReSource address	2443
+0x21	CALL	u8 argc	CALL code resource handler	2443
+0x22	SEND	u8 argc, u16 message	SEND message	2296
+0x23	PASS	u8 argc	PASS message to parent class	82
+0x24	JSR	u16 target	Jump to SubRoutine	362
+0x25	RTS	-	ReTurn from Subroutine	96
+0x26	AIM	u16 multiplier	Array Index Multiply	119
+0x27	AIS	u8 shift	Array Index Shift	851
+0x28	LTBA	u16 code offset (table)	Load Table Byte Array	249
+0x29	LTWA	u16 code offset (table)	Load Table Word Array	112
+0x2A	LTDA	u16 code offset (table)	Load Table Dword Array	30
+0x2B	LETA	u16 code offset (table)	Load Effective Table Address	21
+0x2C	LAB	u16 auto offset (fptr - n)	Load Auto Byte	478
+0x2D	LAW	u16 auto offset (fptr - n)	Load Auto Word	4506
+0x2E	LAD	u16 auto offset (fptr - n)	Load Auto Dword	2380
+0x2F	SAB	u16 auto offset (fptr - n)	Store Auto Byte	178
+0x30	SAW	u16 auto offset (fptr - n)	Store Auto Word	1523
+0x31	SAD	u16 auto offset (fptr - n)	Store Auto Dword	149
+0x32	LABA	u16 auto offset (fptr - n)	Load Auto Byte Array	4
+0x33	LAWA	u16 auto offset (fptr - n)	Load Auto Word Array	15
+0x34	LADA	u16 auto offset (fptr - n)	Load Auto Dword Array	0
+0x35	SABA	u16 auto offset (fptr - n)	Store Auto Byte Array	3
+0x36	SAWA	u16 auto offset (fptr - n)	Store Auto Word Array	15
+0x37	SADA	u16 auto offset (fptr - n)	Store Auto Dword Array	0
+0x38	LEAA	u16 auto offset (fptr - n)	Load Effective Auto Address	0
+0x39	LSB	u16 static offset	Load Static Byte	537
+0x3A	LSW	u16 static offset	Load Static Word	840
+0x3B	LSD	u16 static offset	Load Static Dword	72
+0x3C	SSB	u16 static offset	Store Static Byte	252
+0x3D	SSW	u16 static offset	Store Static Word	237
+0x3E	SSD	u16 static offset	Store Static Dword	68
+0x3F	LSBA	u16 static offset	Load Static Byte Array	85
+0x40	LSWA	u16 static offset	Load Static Word Array	157
+0x41	LSDA	u16 static offset	Load Static Dword Array	54
+0x42	SSBA	u16 static offset	Store Static Byte Array	81
+0x43	SSWA	u16 static offset	Store Static Word Array	51
+0x44	SSDA	u16 static offset	Store Static Dword Array	77
+0x45	LESA	u16 static offset	Load Effective Static Address	17
+0x46	LXB	u16 extern-list index	Load eXtern Byte	746
+0x47	LXW	u16 extern-list index	Load eXtern Word	348
+0x48	LXD	u16 extern-list index	Load eXtern Dword	162
+0x49	SXB	u16 extern-list index	Store eXtern Byte	132
+0x4A	SXW	u16 extern-list index	Store eXtern Word	129
+0x4B	SXD	u16 extern-list index	Store eXtern Dword	85
+0x4C	LXBA	u16 extern-list index	Load eXtern Byte Array	56
+0x4D	LXWA	u16 extern-list index	Load eXtern Word Array	86
+0x4E	LXDA	u16 extern-list index	Load eXtern Dword Array	0
+0x4F	SXBA	u16 extern-list index	Store eXtern Byte Array	35
+0x50	SXWA	u16 extern-list index	Store eXtern Word Array	53
+0x51	SXDA	u16 extern-list index	Store eXtern Dword Array	34
+0x52	LEXA	u16 extern-list index	Load Effective eXtern Address	8
+0x53	SXAS	-	Set eXtern Array Source	257
+0x54	LECA	u16 code offset (table)	Load Effective Code Address	75
+0x55	SOLE	-	Selector for Object List Entry	16
+0x56	END	-	END of handler	4758
+0x57	BRK	-	BReaKpoint for debugging	0

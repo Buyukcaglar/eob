@@ -1,0 +1,107 @@
+# _extracted/eob3/gog/CHARGEN/CHGEN.EXE
+load image 132848 bytes, header 4096, relocations 805, entry 0000:0000, stack 2067:0080
+DGROUP = 15aa (file 0x16aa0): b'Borland C++ - Copyright 1991 Borland Intl.\x00D'
+FBOV: overlay data 15552 bytes at 0x216f0, segment table at 0x16600, 100 entries
+segments: 100 (code 50, overlay 3, data 14, other 33)
+totals: overlay_code=15001, overlay_prologues=54, resident_code=79415, resident_prologues=404
+  0 0000 code    size=16741 prologues=124
+  1 0416 code    size=25135 prologues=76
+  2 0a38 code    size= 3089 prologues=26
+  3 0af9 code    size=    1 prologues=0
+  4 0af9 code    size= 1743 prologues=18
+  5 0b65 code    size=  602 prologues=1
+  6 0b8a code    size= 1438 prologues=6
+  7 0be3 code    size= 4705 prologues=14
+  8 0d09 code    size=  751 prologues=4
+  9 0d37 code    size= 1376 prologues=11
+ 10 0d8d code    size=  137 prologues=1
+ 11 0d95 code    size=   54 prologues=2
+ 12 0d98 code    size=   93 prologues=1
+ 13 0d9d code    size=  699 prologues=10
+ 14 0dc8 code    size= 5815 prologues=29
+ 15 0f33 code    size=   95 prologues=2
+ 16 0f38 code    size=   71 prologues=2
+ 17 0f3c code    size=   46 prologues=2
+ 18 0f3e code    size=  214 prologues=1
+ 19 0f4b code    size= 3497 prologues=5
+ 20 1025 code    size=   63 prologues=1
+ 21 1028 code    size=   15 prologues=0
+ 22 1028 code    size=  580 prologues=4
+ 23 104c code    size=  155 prologues=1
+ 24 1055 code    size=   35 prologues=1
+ 25 1057 code    size=  449 prologues=3
+ 26 1073 code    size=  790 prologues=1
+ 27 10a4 code    size=  128 prologues=1
+ 28 10ac code    size=  104 prologues=1
+ 29 10b2 code    size=   33 prologues=5
+ 30 10b4 code    size=  777 prologues=5
+ 31 10e4 code    size=  432 prologues=1
+ 32 10ff code    size=  441 prologues=0
+ 33 111a code    size=  115 prologues=2
+ 34 1121 code    size= 2294 prologues=13
+ 35 11b0 code    size=  115 prologues=2
+ 36 11b7 code    size=    4 prologues=0
+ 37 11b7 code    size=   39 prologues=1
+ 38 11b9 code    size=  110 prologues=2
+ 39 11bf code    size=  709 prologues=5
+ 40 11eb code    size=    6 prologues=0
+ 41 11eb code    size= 3578 prologues=3
+ 42 12ca code    size=  150 prologues=2
+ 43 12d3 code    size=  240 prologues=1
+ 44 12e2 code    size=  859 prologues=6
+ 45 1317 code    size=  246 prologues=2
+ 46 1326 code    size=  186 prologues=2
+ 47 1331 code    size=  401 prologues=2
+ 48 134a code    size=   59 prologues=2
+ 49 134e seg     size=    0 
+ 50 134e seg     size=  328 
+ 51 1363 seg     size=   60 
+ 52 1367 seg     size=  153 
+ 53 1371 seg     size=   38 
+ 54 1374 seg     size=   14 
+ 55 1375 seg     size=   26 
+ 56 1377 seg     size=   26 
+ 57 1379 seg     size=   19 
+ 58 137b seg     size= 2509 
+ 59 1418 seg     size=    2 
+ 60 1419 seg     size=    8 
+ 61 141a seg     size=    8 
+ 62 141b seg     size=    8 
+ 63 141c seg     size=    8 
+ 64 141d seg     size=    8 
+ 65 141e seg     size=    8 
+ 66 141f seg     size=    8 
+ 67 1420 seg     size=    8 
+ 68 1421 seg     size=    8 
+ 69 1422 seg     size=    8 
+ 70 1423 seg     size=    8 
+ 71 1424 seg     size=    8 
+ 72 1425 seg     size=    8 
+ 73 1426 seg     size=    8 
+ 74 1427 seg     size=    8 
+ 75 1428 seg     size=    8 
+ 76 1429 seg     size= 4558 
+ 77 1546 seg     size=    0 
+ 78 1546 seg     size=    0 
+ 79 1546 seg     size= 1232 
+ 80 1557 data    size=    0 
+ 81 1559 data    size=    0 
+ 82 155a data    size=    0 
+ 83 155b data    size=    0 
+ 84 1560 data    size=    0 
+ 85 1593 code    size=    0 prologues=0
+ 86 1593 OVERLAY size=  162 ovl fileoff=+0x0 code=10305 relocs=188 entries=26 prologues=30
+ 87 159e OVERLAY size=   72 ovl fileoff=+0x29d0 code=1828 relocs=17 entries=8 prologues=9
+ 88 15a3 OVERLAY size=  102 ovl fileoff=+0x3120 code=2868 relocs=48 entries=14 prologues=15
+ 89 15aa seg     size=43972 
+ 90 1806 data    size=    5 
+ 91 1806 data    size=    7 
+ 92 1806 data    size=   13 
+ 93 1806 data    size=   13 
+ 94 1808 data    size=   11 
+ 95 1808 data    size=   11 
+ 96 1809 data    size=    1 
+ 97 1809 data    size=    1 
+ 98 2066 data    size=    3 
+ 99 2067 seg     size=  128 
+data-file names in DGROUP (7): CHGEN.EXE CREATE.SAV EOSPREFS.DAT FONT6.FNT FONT8.FNT ITEM.DAT ITEMTYPE.DAT

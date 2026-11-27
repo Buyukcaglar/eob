@@ -1,0 +1,28 @@
+EOBREPLAY 1
+# EOB3 (GOG) character generator CHGEN.EXE, MCGA: the first character, MODIFY, raise strength (to its percent), then the INT row (the read through the null percent pointer, as eob1-modify and eob2-modify), lower it, OK.
+game  eob3-gog-chargen
+run   CHGEN.EXE
+seed  EOSPREFS.DAT 030000000100
+seed  CREATE.SAV sha1=e41464663e1e70aec1ab40612fcc861175084478
+config driver=MCGA sound=none mouse=yes
+clock 1992-01-01T12:00:00
+cpu   ips=4000000
+pit0  divisor-at-start=65536
+start tick=0
+@32 mark chargen
+@33 click 35 75 L
+@62 click 180 81 L
+@91 click 180 81 L
+@120 click 180 81 L
+@149 click 192 82 L
+@178 click 283 163 L
+@206 mark modify
+@207 click 226 179 L
+@236 click 226 179 L
+@265 click 226 179 L
+@294 click 160 140 L
+@322 mark int
+@323 click 250 179 L
+@352 click 283 179 L
+@380 mark done
+end   @400

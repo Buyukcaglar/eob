@@ -1,0 +1,5 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Refuse commits that stage game data, user originals or binary blobs (tools/check_tree.py).
+# Enable once per clone: git config core.hooksPath tools/hooks
+exec python -I "$(git rev-parse --show-toplevel)/tools/check_tree.py"

@@ -1,0 +1,31 @@
+# User-supplied originals and everything extracted from them: never committed
+/_references/
+/_extracted/
+
+# Game data must never enter the repository, wherever it ends up
+*.RES
+*.PAK
+*.SAV
+*.GFF
+*.CPS
+*.MAZ
+*.INF
+
+# Build and tool output
+/build/
+/out/
+__pycache__/
+*.py[cod]
+*.obj
+*.OBJ
+*.exe
+*.EXE
+*.map
+.vs/
+CMakeUserPresets.json
+
+# Downloaded toolchain (installed locally, never committed; see tools/toolchain.lock)
+/tools/external/
+
+# Local test configuration (paths to the user's installations)
+/tests/local.cfg

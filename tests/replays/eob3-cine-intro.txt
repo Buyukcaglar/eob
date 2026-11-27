@@ -1,0 +1,10 @@
+EOBREPLAY 1
+# EOB3 (GOG): CINE.EXE plays INTRO.GFF (scene 1) as the game launches it, MCGA, Sound Blaster and AdLib music, on a very fast CPU (its wait loops idle, tools/oracle/cine.py); OUT/cine.txt holds the screen at every music trigger, the reference of the native player (tools/aesop/cine_check.py, docs/99-phase5.md WP10, Q6).
+game  eob3-gog
+run   CINE.EXE 1 1
+config driver=MCGA sound=sb mouse=yes
+clock 1993-11-01T12:00:00
+cpu   ips=2000000000
+pit0  divisor-at-start=65536
+start tick=0
+end   @16000

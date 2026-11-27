@@ -1,0 +1,13 @@
+# Copy to tests/local.cfg (ignored by git) and adjust. Paths are relative to the repository root or absolute.
+# Environment variables override single entries: EOB_REFERENCES, EOB_EOB1, EOB_EOB2, EOB_EOB3, EOB_WORK.
+[paths]
+# root searched for installations by tests/unit/test_gamedir.py
+references = _extracted
+# installations the replays run against (any directory gamedir.py identifies; EOB1 GOG installs work too,
+# the pristine CD files are taken from EYE.PAK)
+eob1 = _extracted/eob1/gog/en-US
+eob2 = _extracted/eob2/gog/en-US
+# EOB3 (GOG): only the character generator runs in the harness, from the installation's CHARGEN folder
+eob3 = _extracted/eob3/gog
+# scratch area for materialized working copies, writable game files and run outputs
+work = build/work

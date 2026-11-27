@@ -1,0 +1,109 @@
+ASE3.exe v0.12 - address map from static analysis (no execution)
+==================================================================
+File: _extracted/ase/ase3/ASE3/ASE3.exe, 438,784 bytes,
+SHA-256 584318ca5aa0aafc8e4afd0f3def821ec6831a76f43acc927a5ed717810987a9.
+Delphi 5 VCL, PE32 GUI, image base 0x400000. Application code is at 0x44c000-0x458850.
+Names come from the Delphi RTTI method tables (TXxx_Form.Handler) or were given by
+the analyst from behaviour (ase.Xxx, marked "role"). See docs/60-ase3.md for the narrative.
+
+-- Delphi RTL/VCL routines (identified from usage) --------------------------------
+402cd4 RangeError ({$R+} checks)    403a1c LStrClr        403ab4 LStrAsg
+403ca4 LStrCat                      403f88 Pos            404da8 DynArraySetLength
+404bf4 DynArrayHigh                 407f70 StrToIntDef    408a30 Format
+409b2c FormatDateTime               4080c0 FileExists     408058 FileAge
+42bf88 TControl.GetText             42bfb8 TControl.SetText
+4268b4 TCustomListBox.GetItemIndex  4268f0 TCustomListBox.SetItemIndex
+44cdc4 TTimer.SetEnabled            449a8c TApplication.ProcessMessages
+44e560 DirectoryExists (role)       44e584 ForceDirectories (role)
+4545e4 ShellExecute wrapper (verb open, SW_SHOW)
+
+-- Win32 imports used by the application code -----------------------------------
+GetWindow / GetWindowTextA (window enumeration), GetWindowThreadProcessId,
+OpenProcess(0x1F0FFF), ReadProcessMemory, WriteProcessMemory, CloseHandle,
+GetWindowRect (docking), ShellExecuteA, SHBrowseForFolderA, SHGetPathFromIDListA.
+RegOpenKeyExA/RegQueryValueExA/VirtualQuery are imported by the RTL only (no call
+from application code).
+
+-- Forms (RTTI) ----------------------------------------------------------------------
+44e8f8 TLocation_Form.FormShow            44e964 TLocation_Form.Location_TimerTimer (500 ms)
+44eb98 TLocation_Form.Location_ListBoxDblClick   44ec24 ...Location_ListBoxKeyDown
+44ee5c TDialog_Form.FormShow              44ef14 TDialog_Form.Start_TimerTimer
+                                          ("Please wait, trying to locate characters in memory...")
+44f070 TDialog_Form.Close_TimerTimer
+45108c TEditor_Form.FormShow              4511ac TEditor_Form.Characters_ListBoxClick
+451930 TEditor_Form.ApplyChanges_ButtonClick
+451984 TEditor_Form.IncreaseMageSpell_ButtonClick (also used by "-", by Tag)
+451a60 TEditor_Form.IncreaseClericSpell_ButtonClick
+451b3c TEditor_Form.Filter_EditChange     451b88 TEditor_Form.SetItem_ButtonClick
+451c7c TEditor_Form.ClearItem_ButtonClick 451cdc TEditor_Form.Equipment_ListBoxDblClick
+45233c TMap_Form.FormShow                 45238c TMap_Form.FormClose
+453090 TMap_Form.Map_TimerTimer (200 ms)  453760 TMap_Form.Map_PaintBoxMouseMove
+453880 TMap_Form.Teleport_PopupClick      453988 TMap_Form.Explore_PopupClick
+4539ec TMap_Form.UnExplore_PopupClick     453a50 TMap_Form.ToggleDocking_PopupClick
+453a80 / 453a98 Increase/DecreaseSize     453ad8 TMap_Form.Editor_PopupClick
+455a5c TStart_Form.FormCreate             455e34 TStart_Form.Preview_PaintBoxPaint
+455e54 TStart_Form.SetFolder_ButtonClick  455f98 TStart_Form.Saves_ListBoxClick
+456144 TStart_Form.StartGame_ButtonClick (button Tag 1..5 selects the GOG helper file)
+45622c TStart_Form.Search_ButtonClick (two-stage memory scan)
+4570a0 TStart_Form.Preview_PaintBoxMouseDown
+457314 TStart_Form.ApplyLocation_ButtonClick (writes ITEMS_nn.BIN 0xFC/0xFD/0xFF)
+45747c TStart_Form.ClearExplored_ButtonClick
+4577a4 TStart_Form.UseCloudSaves_CheckBoxClick
+
+-- Application helpers (role names by analyst) --------------------------------------
+452420 UpdateMapCaption ('%s   [%2.2d,%2.2d]')
+45265c DrawMap
+452de8 ReadMapToGrid(fromFile): 1024 bytes from Maps\NN.dat or from game memory;
+       byte index = (y-1)*32 + (x-1), 0xFF = open
+452fc0 DockToDOSBoxWindow (GetWindowRect of the DOSBox window)
+454644 LoadMapFile(level)  -> <exe>\Maps\%2.2d.dat into 0x467f34
+454758 LoadSaveFile(slot)  -> <save>\ITEMS_%2.2d.BIN into dynamic array 0x468734
+454900 SaveSaveFile(slot)
+4549e8 LoadSlotInfo(slot): FileAge + bytes 0xFC..0xFF of ITEMS_nn.BIN
+454ccc RefreshSaveList: SAVEGAME.DIR -> Saves_ListBox, selects newest slot
+454f1c AutoDetectGameFolder (2 built-in GOG paths)
+454f70 UpdateGOGButtons (enables buttons whose target file exists)
+455260 NewestItemsFileAge           455314 NewestSlot
+4553d0 LoadExplored(slot)           45552c SaveExplored(slot; 0 = newest slot)
+455650 SetLevelExplored(level,val)  45569c RefreshSaves (save folder composition)
+455920 LoadSettings (ASE3.dat)      4559d0 SaveSettings (ASE3.dat)
+45027c / 4502a0 editor field offset / size lookup (table 0x459b6c)
+450578 write value into loaded save buffer
+450778 GetSpell  45083c SetSpell  450ab0 GetItem
+457924 FindWindowByTitleSubstr (case-insensitive substring of window title)
+4579e4 OpenDOSBoxProcess (GetWindowThreadProcessId + OpenProcess 0x1F0FFF)
+457a78 ReadMem(title,addr,len) -> buffer 0x476874
+457b48 WriteMemValue(title,addr,value,nbytes)
+457d64 WriteMemBytes(title,addr,bytes)
+457e30 FindPattern(buf,pattern,limit,start) (naive byte compare)
+457f38 GetLE(buf,pos,n)             457fb0 GetZString(buf,pos,maxlen)
+45806c CheckCharsAtPrevAddrs        458184 VerifyCharNamesNear(n,addr) (window 0x2800)
+45842c SearchCharsInMemory (0x7800-byte chunks)
+
+-- Data ----------------------------------------------------------------------------
+459b6c + 8*(i-1)  editor field table, 21 x {offset rel. to name, size}:
+                  name(0,20) race(20,1) class(21,1) alignment(25,1) portrait(22,1)
+                  hp(34,2) hpmax(36,2) food(40,1) STR(54) INT(56) WIS(57) DEX(58)
+                  CON(59) CHA(60) excSTR(55) level1..3(26..28) xp1..3(42,46,50; 4 bytes)
+459c14            mage spell names (44, 'Firebal' typo), 459cc4 their offsets rel. to
+                  name (282 + 10*(level-1) + index); cleric names/offsets follow (382 + ...)
+45a070..45a0d8    equipment slot names (Helmet, Armor, Medallion, Bracers, Ring 1/2,
+                  Boots, Ammunition, Belt 1..3, Hand 1/2, Backpack 01..14)
+45a0dc            default game folders (2)
+45a0e4..45a0f4    GOG helper files by button Tag 1..5: launcher .lnk, Manual.pdf,
+                  Cluebook.pdf, DOSBOX\GOGDOSConfig.exe (argument '1432576327'),
+                  dosbox_eob3.conf
+45a0f8            level names [0..14] ('-' then 14 names)
+45a134            facing letters N, E, S, W
+
+-- Globals ---------------------------------------------------------------------------
+467970  save folder (GameFolder [+ 'cloud_saves\'] + 'SAVEGAME\')
+467974  settings record (0xE0 bytes, written raw to ASE3.dat): GameFolder string[200]
+        at +0; search range, map size, docking at +0xCC..+0xDB; cloud-saves flag +0xDC
+467a54 + 0x30*slot  save slot table (slot 0..12): +0 valid, +8 file time (TDateTime),
+        +0x10 date text, +0x14 name, +0x18 x, +0x1C y, +0x20 facing, +0x24 level,
+        +0x28 level name
+467f34  1024-byte map pattern          468734  ITEMS_nn.BIN image
+468740  location candidates (max 10)   468790  location address   468794  map address
+4687c4  explored flags (14*32*32)      46bfc4  all-zero flags     46f7c4  all-one flags
+472fc4  explored flags as last saved   476874  ReadMem buffer

@@ -1,0 +1,106 @@
+# _extracted/eob1/cd_eye_pak/EOB.EXE
+load image 201552 bytes, header 10240, relocations 2504, entry 0000:0000, stack 312d:0080
+DGROUP = 212e (file 0x23ae0): b'Turbo C++ - Copyright 1990 Borland Intl.\x00Div'
+FBOV: overlay data 52672 bytes at 0x33b50, segment table at 0x23410, 99 entries
+segments: 99 (code 58, overlay 7, data 12, other 22)
+totals: overlay_code=50641, overlay_prologues=143, resident_code=127829, resident_prologues=637
+  0 0000 code    size=31386 prologues=104
+  1 07a9 code    size=  497 prologues=2
+  2 07c8 code    size=    1 prologues=0
+  3 07c8 code    size= 1611 prologues=5
+  4 082c code    size= 2987 prologues=28
+  5 08e6 code    size= 6342 prologues=36
+  6 0a72 code    size= 1464 prologues=15
+  7 0acd code    size= 4190 prologues=35
+  8 0bd2 code    size= 4695 prologues=23
+  9 0cf7 code    size=  598 prologues=6
+ 10 0d1c code    size= 3271 prologues=26
+ 11 0de8 code    size= 4286 prologues=20
+ 12 0ef3 code    size=13233 prologues=104
+ 13 122e code    size= 7776 prologues=42
+ 14 1414 code    size= 3511 prologues=19
+ 15 14ef code    size= 1417 prologues=6
+ 16 1547 code    size= 4371 prologues=9
+ 17 1658 code    size= 1241 prologues=12
+ 18 16a5 code    size= 3466 prologues=5
+ 19 177d code    size=   10 prologues=0
+ 20 177d code    size=  656 prologues=4
+ 21 17a6 code    size= 6694 prologues=12
+ 22 1948 code    size= 1153 prologues=7
+ 23 1990 code    size=  711 prologues=3
+ 24 19bc code    size=  735 prologues=5
+ 25 19ea code    size=   34 prologues=1
+ 26 19ec code    size=  126 prologues=3
+ 27 19f3 code    size=  151 prologues=1
+ 28 19fc code    size=  427 prologues=1
+ 29 1a16 code    size=   54 prologues=2
+ 30 1a19 code    size=  108 prologues=2
+ 31 1a1f code    size=  175 prologues=1
+ 32 1a29 code    size=  485 prologues=7
+ 33 1a47 code    size=  452 prologues=3
+ 34 1a63 code    size=   46 prologues=2
+ 35 1a65 code    size=  214 prologues=1
+ 36 1a72 code    size=  847 prologues=5
+ 37 1aa6 code    size=   69 prologues=1
+ 38 1aaa code    size=   60 prologues=1
+ 39 1aad code    size=   12 prologues=0
+ 40 1aad code    size= 3417 prologues=3
+ 41 1b82 code    size=    9 prologues=0
+ 42 1b82 code    size=  556 prologues=4
+ 43 1ba4 code    size=   69 prologues=1
+ 44 1ba8 code    size=  145 prologues=2
+ 45 1bb1 code    size=  209 prologues=1
+ 46 1bbe code    size=  861 prologues=6
+ 47 1bf3 code    size=  209 prologues=2
+ 48 1c00 code    size=  236 prologues=2
+ 49 1c0e code    size= 6111 prologues=31
+ 50 1d8c code    size=   50 prologues=1
+ 51 1d8f code    size=  187 prologues=2
+ 52 1d9a code    size= 1078 prologues=4
+ 53 1ddd code    size=  112 prologues=2
+ 54 1de4 code    size=   57 prologues=2
+ 55 1de7 code    size= 2628 prologues=9
+ 56 1e8b code    size= 2333 prologues=6
+ 57 1f1d seg     size=    0 
+ 58 1f1d seg     size=   12 
+ 59 1f1e seg     size=  160 
+ 60 1f28 seg     size= 3500 
+ 61 2003 seg     size= 1587 
+ 62 2067 seg     size=   32 
+ 63 2069 seg     size=   32 
+ 64 206b seg     size=  328 
+ 65 2080 seg     size=   60 
+ 66 2084 seg     size=  153 
+ 67 208e seg     size=  324 
+ 68 20a3 seg     size=   32 
+ 69 20a5 seg     size=   32 
+ 70 20a7 seg     size=   32 
+ 71 20a9 seg     size=   32 
+ 72 20ab seg     size=  156 
+ 73 20b5 seg     size=    0 
+ 74 20b5 seg     size= 1000 
+ 75 20bf data    size=    0 
+ 76 20c1 data    size=    0 
+ 77 20c1 data    size=    0 
+ 78 20c1 data    size=    0 
+ 79 20c1 data    size=    0 
+ 80 20f3 seg     size=   32 
+ 81 20f4 data    size=    7 
+ 82 20f5 seg     size=    6 
+ 83 20f5 data    size=    5 
+ 84 20f6 code    size=    0 prologues=0
+ 85 20f6 OVERLAY size=  182 ovl fileoff=+0x0 code=10873 relocs=200 entries=30 prologues=35
+ 86 2102 OVERLAY size=   62 ovl fileoff=+0x2c20 code=9864 relocs=207 entries=6 prologues=16
+ 87 2106 OVERLAY size=   87 ovl fileoff=+0x5470 code=3332 relocs=86 entries=11 prologues=13
+ 88 210c OVERLAY size=  147 ovl fileoff=+0x6220 code=6961 relocs=135 entries=23 prologues=23
+ 89 2116 OVERLAY size=  122 ovl fileoff=+0x7e70 code=8259 relocs=41 entries=18 prologues=17
+ 90 211e OVERLAY size=  187 ovl fileoff=+0x9f10 code=8094 relocs=179 entries=31 prologues=31
+ 91 212a OVERLAY size=   62 ovl fileoff=+0xc020 code=3258 relocs=102 entries=6 prologues=8
+ 92 212e seg     size=65508 
+ 93 29b8 data    size=    5 
+ 94 29b8 data    size=    5 
+ 95 29b8 data    size=    5 
+ 96 29d4 data    size=   11 
+ 97 312c data    size=    3 
+ 98 312d seg     size=  128 
+data-file names in DGROUP (179): ADLIB.DAT ADVENTUR.CMP AND.CMP AVALANCH.CMP BLUE.CPS BLUE.DAT BLUE.EGA BLUE.PAL BLUE.VCN BLUE.VMP BRICK.DAT BRICK.PAL BRICK.VCN BRICK.VMP BRICK1.CPS BRICK1.EGA BRICK2.CPS BRICK2.EGA BRICK3.CPS BRICK3.EGA CHARGEN.CPS CHARGEN.EGA CHARGENA.CPS CHARGENA.EGA CHARGENB.CPS CHARGENB.EGA DAND.CMP DECORATE.CPS DECORATE.EGA DISBEAST.CPS DISBEAST.EGA DOOR.CPS DOOR.EGA DRIDER1.CPS DRIDER1.EGA DROW.CPS DROW.DAT DROW.EGA DROW.PAL DROW.VCN DROW.VMP DROWELF.CPS DROWELF.EGA DWARF.CPS DWARF.EGA E.CMP EOB.EXE EOBDATA.SAV EOBPAL.COL EOBTITLE.CMP FLIND.CPS FLIND.EGA FONT6.FNT GOLEM.CPS GOLEM.EGA GREEN.CPS GREEN.DAT GREEN.EGA GREEN.PAL GREEN.VCN GREEN.VMP HANDS.CMP HELLHND.CPS HELLHND.EGA INTRO.CPS INTRO.EGA INTRO.EXE INVENT.CPS INVENT.EGA ITEM.DAT ITEMICN.CPS ITEMICN.EGA ITEML1.CPS ITEML1.EGA ITEMRMP.EGA ITEMS1.CPS ITEMS1.EGA ITEMTYPE.DAT KENKU.CPS KENKU.EGA KING.CMP KOBOLD.CPS KOBOLD.EGA KUOTOA.CPS KUOTOA.EGA LEECH.CPS LEECH.EGA LEVEL1.INF LEVEL1.MAZ LEVEL10.INF LEVEL10.MAZ LEVEL11.INF LEVEL11.MAZ LEVEL12.INF LEVEL12.MAZ LEVEL2.INF LEVEL2.MAZ LEVEL3.INF LEVEL3.MAZ LEVEL4.INF LEVEL4.MAZ LEVEL5.INF LEVEL5.MAZ LEVEL6.INF LEVEL6.MAZ LEVEL7.INF LEVEL7.MAZ LEVEL8.INF LEVEL8.MAZ LEVEL9.INF LEVEL9.MAZ LEVELS.TMP MAGE.CPS MAGE.EGA MANTIS1.CPS MANTIS1.EGA MFLAYER.CPS MFLAYER.EGA ORB.CMP ORB.COL OUTTAKE.CPS OUTTAKE.EGA PALETTE.COL PCGAMESN.DAT PCSOUND.DAT PLAYFLD.CPS PLAYFLD.EGA PORTALA.CPS PORTALA.EGA PORTALB.CPS PORTALB.EGA PRESENT.CMP RUST1.CPS RUST1.EGA SHINDIA.CPS SHINDIA.EGA SKELETON.CPS SKELETON.EGA SKELWAR.CPS SKELWAR.EGA SOUND.DAT SPIDER1.CPS SPIDER1.EGA SSI.CMP TEXT.CMP TEXT.DAT THROWN.CPS THROWN.EGA TOWRMAGE.CMP TOWRMAGE.COL TUNNEL.CMP V.CMP V.COL WESTWOOD.CMP WESTWOOD.COL WTRDP1.CMP WTRDP2.CMP WTRDP2.COL WTRDP3.CMP XANATH1.CPS XANATH1.EGA XANATHA.CPS XANATHA.DAT XANATHA.EGA XANATHA.PAL XANATHA.VCN XANATHA.VMP XDEATH1.CPS XDEATH1.EGA XDEATH2.CPS XDEATH2.EGA XDEATH3.CPS XDEATH3.EGA XORN1.CPS XORN1.EGA ZOMBIE.CPS ZOMBIE.EGA ZOOMTUNL.CMP ZOOMTUNL.COL

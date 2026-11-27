@@ -1,0 +1,15 @@
+EOBREPLAY 1
+# EOB1 1.7 (CD): answer START's three questions (MCGA, AdLib, mouse) and let the intro play untouched.
+# Used for the DOSBox-X cross-check (tools/oracle/compare_frames.py, docs/91-phase0.md E3).
+game  eob1-1.7-cd
+run   START.EXE
+config driver=MCGA sound=adlib mouse=yes
+clock 1992-01-01T12:00:00
+cpu   ips=4000000
+pit0  divisor-at-start=65536
+start tick=0
+@20 type "4"
+@40 type "1"
+@60 type "y"
+@40000 mark intro
+end @40000

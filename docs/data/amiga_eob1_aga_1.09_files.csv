@@ -1,0 +1,388 @@
+path,size,crc32,provenance_by_crc,matching_files
+DOCS.info,1628,21E6D03C,new/modified (no match),
+EOB-AGA.Slave,4920,59D74B6C,new/modified (no match),
+EOB1-AGA.README,2784,92E10D3B,new/modified (no match),
+EOB1-AGA.README.info,1990,F9E21B09,new/modified (no match),
+EyeOfTheBeholder-AGA,20,EC5A9E5F,new/modified (no match),
+EyeOfTheBeholder-AGA-WHD.info,11762,BAC1FC88,new/modified (no match),
+EyeOfTheBeholder-AGA.info,11674,2CF36BCA,new/modified (no match),
+data-vga.info,1628,DDD68A31,new/modified (no match),
+westwoodtool.doc,23970,4AB2595D,new/modified (no match),
+westwoodtool.library,17072,227AB814,new/modified (no match),
+westwoodtool.readme,1792,2056BE21,new/modified (no match),
+westwoodtool_lib.i,2188,7C870588,new/modified (no match),
+data-vga/ADVENTUR.CMP,8078,1EF6003A,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA1.PAK:ADVENTUR.CMP
+data-vga/AND.CMP,364,007D2896,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:AND.CMP
+data-vga/AVALANCH.CMP,20524,27D52D29,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA1.PAK:AVALANCH.CMP
+data-vga/AutoMap.CPS,9193,0D70D294,new/modified (no match),
+data-vga/BEASTATK1.CPS,4996,1B6A6911,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/BEASTATK1.CPS
+data-vga/BLADE1.CPS,4414,67E00CB2,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/BLADE1.CPS
+data-vga/BLUE.CPS,22787,557ADE58,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:BLUE.CPS
+data-vga/BLUE.DAT,3228,B1BA6A0D,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/BLUE.DAT
+data-vga/BLUE.PAL,768,9B350C71,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:BLUE.PAL
+data-vga/BLUE.VCN,40822,E4AC0C87,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:BLUE.VCN
+data-vga/BLUE.VMP,5834,69AA6981,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:BLUE.VMP
+data-vga/BRICK.DAT,4540,2CCE0045,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:BRICK.DAT | nested:eob1loaderjavasrc/eob1loader/data/BRICK.DAT
+data-vga/BRICK.PAL,768,7920A08C,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:BRICK.PAL
+data-vga/BRICK.PAL.orig,768,7920A08C,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:BRICK.PAL
+data-vga/BRICK.VCN,34847,92181BFE,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:BRICK.VCN
+data-vga/BRICK.VMP,5834,D7FDBB1A,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:BRICK.VMP
+data-vga/BRICK1.CPS,11543,DE1660E8,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:BRICK1.CPS
+data-vga/BRICK2.CPS,7337,EAC308A4,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:BRICK2.CPS
+data-vga/BRICK3.CPS,3303,BCEB30BF,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:BRICK3.CPS
+data-vga/Brick.pal.new,768,AD7A221C,new/modified (no match),
+data-vga/CHARGEN.CPS,25914,11D794BC,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:CHARGEN.CPS | DOS-EOB2:CHARGEN.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/CHARGEN.CPS
+data-vga/CHARGENA-old.CPS,27474,52223670,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:CHARGENA.CPS
+data-vga/CHARGENA.CPS,27474,52223670,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:CHARGENA.CPS
+data-vga/CHARGENB.CPS,7888,CC1661D7,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:CHARGENB.CPS | DOS-EOB2:CHARGENB.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/CHARGENB.CPS
+data-vga/CharGen1.cps,4184,ACFCBFEE,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/CharGen1.cps
+data-vga/Council.Cps,47232,C027BB92,new/modified (no match),
+data-vga/DAND.CMP,5800,0A389BD9,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:DAND.CMP
+data-vga/DECORATE.CPS,2967,64EEF2D2,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA6.PAK:DECORATE.CPS
+data-vga/DISBEAST.CPS,5159,F58CC84D,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA6.PAK:DISBEAST.CPS
+data-vga/DOOR.CPS,25232,24A57550,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:DOOR.CPS
+data-vga/DRIDER1.CPS,8983,A5179A3F,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA6.PAK:DRIDER1.CPS
+data-vga/DROW.CPS,14722,8F02756C,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA6.PAK:DROW.CPS
+data-vga/DROW.DAT,2744,B7565A21,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA6.PAK:DROW.DAT | nested:eob1loaderjavasrc/eob1loader/data/DROW.DAT
+data-vga/DROW.PAL,768,E554AB93,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA6.PAK:DROW.PAL
+data-vga/DROW.VCN,38539,01FD87C1,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA6.PAK:DROW.VCN
+data-vga/DROW.VMP,5834,1F624925,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA6.PAK:DROW.VMP
+data-vga/DROWELF.CPS,7115,6D2C47CB,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA6.PAK:DROWELF.CPS
+data-vga/DWARF.CPS,5051,A711E9C6,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:DWARF.CPS
+data-vga/EOB1,55012,2427F57F,new/modified (no match),
+data-vga/EOBDATA.MSK,1569,AE3BE8FF,new/modified (no match),
+data-vga/EOBDATA.SAV,33107,7B4B2842,new/modified (no match),
+data-vga/EOBDATA.SAV-,33107,FF065F98,new/modified (no match),
+data-vga/EOBDATA.SAV--,33107,5E9425A4,new/modified (no match),
+data-vga/EOBDATA.SAV---,33107,8A46A51B,new/modified (no match),
+data-vga/EOBDATA.SAV-L1,33107,C1AC0EF7,other match: nested,nested:eob levels/level 1/EOBDATA.SAV
+data-vga/EOBDATA.SAV-bj,33107,90D75793,new/modified (no match),
+data-vga/EOBDATA.SAV-l1-end,33107,BC0CF7C8,new/modified (no match),
+data-vga/EOBDATA.SAV-l2,33107,5BC381D6,other match: nested,nested:eob levels/level 2/EOBDATA.SAV
+data-vga/EOBDATA.SAV-l2bug,33107,4D606B24,new/modified (no match),
+data-vga/EOBDATA.SAV-l3,33107,4B7CD9C8,other match: nested,nested:eob levels/level 3/EOBDATA.SAV
+data-vga/EOBDATA.SAV-l4,33107,F310629F,other match: nested,nested:eob levels/level 4/EOBDATA.SAV
+data-vga/EOBDATA.SAV-l5,33107,1257488D,other match: nested,nested:eob levels/level 5/EOBDATA.SAV
+data-vga/EOBDATA.SAV-l6,33107,00890382,other match: nested,nested:eob levels/level 6/EOBDATA.SAV
+data-vga/EOBDATA.SAV-l7,33107,DCFFB273,other match: nested,nested:eob levels/level 7/EOBDATA.SAV
+data-vga/EOBDATA.SAV-lendtest,33107,FFC98C81,new/modified (no match),
+data-vga/EOBPAL.COL,768,23E1001B,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA2.PAK:EOBPAL.COL | DOS-EOB1-PAK:EOBDATA4.PAK:EOBPAL.COL
+data-vga/FINALE.CPS,1286,8654548A,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/FINALE.CPS
+data-vga/FINALE1.CPS,31564,4EC69798,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/FINALE1.CPS
+data-vga/FINALE2.CPS,10244,88D60543,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/FINALE2.CPS
+data-vga/FLAYERATK1.CPS,3799,324DEFEE,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/FLAYERATK1.CPS
+data-vga/FLIND.CPS,7944,163B60CC,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:FLIND.CPS
+data-vga/GOLEM.CPS,8973,91CCEF65,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA5.PAK:GOLEM.CPS
+data-vga/GREEN.CPS,13680,6E3BD058,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA5.PAK:GREEN.CPS
+data-vga/GREEN.DAT,2820,EEAC9EAA,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA5.PAK:GREEN.DAT | nested:eob1loaderjavasrc/eob1loader/data/GREEN.DAT
+data-vga/GREEN.PAL,768,403AA812,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA5.PAK:GREEN.PAL
+data-vga/GREEN.VCN,42770,48369784,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA5.PAK:GREEN.VCN
+data-vga/GREEN.VMP,5834,CF52DDFB,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA5.PAK:GREEN.VMP
+data-vga/HANDS.CMP,12854,1EA1CC0D,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA1.PAK:HANDS.CMP
+data-vga/HELLHND.CPS,5595,47394452,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA6.PAK:HELLHND.CPS | DOS-EOB2:HELLHND.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/HELLHND.CPS
+data-vga/HOUNDATK1.CPS,5568,EDF8F18B,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/HOUNDATK1.CPS
+data-vga/HUM1.CPS,4748,63CAB9B8,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/HUM1.CPS
+data-vga/INTRO.CPS,16479,06CA3262,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:INTRO.CPS | DOS-EOB2:INTRO.CPS | PC-EOB2-VGA(zip-listing):.VGA.GFX_En_plus/INTRO.CPS
+data-vga/INTRO1.CPS,60399,0DED2CB8,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/INTRO1.CPS
+data-vga/INTRO2.CPS,54798,788C9020,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/INTRO2.CPS | AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/FLUTE3C.CPS | SRC-data-ecs(zip-listing):data-ecs/FLUTE3C.CPS
+data-vga/INTRO4.CPS,45808,0C64BAB8,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/INTRO4.CPS | AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/PANFLUTE5.CPS | SRC-data-ecs(zip-listing):data-ecs/PANFLUTE5.CPS
+data-vga/INTRO5.CPS,38328,31DD0CD3,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/INTRO5.CPS
+data-vga/INVENT.CPS,2481,BCF0B580,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:INVENT.CPS
+data-vga/ITEM.DAT,9601,F6F9391C,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/ITEM.DAT
+data-vga/ITEMICN.CPSaga,8655,B7E287B8,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA6.PAK:ITEMICN.CPS
+data-vga/ITEMICN.CPSecs,14998,88D483C2,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/ITEMICN.CPS
+data-vga/ITEML1.CPS,9645,D04279E8,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA6.PAK:ITEML1.CPS
+data-vga/ITEMS1.CPS,6497,76780A2C,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA6.PAK:ITEMS1.CPS
+data-vga/ITEMTYPE.DAT,914,255D119C,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/ITEMTYPE.DAT
+data-vga/ItemICN.CPS,13453,6821DBC1,new/modified (no match),
+data-vga/ItemICN.CPSAgaNew2,13453,6821DBC1,new/modified (no match),
+data-vga/KENKU.CPS,7220,5CC03F79,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:KENKU.CPS
+data-vga/KING.CMP,13685,6F3FEBD1,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA1.PAK:KING.CMP
+data-vga/KOBOLD.CPS,4072,54CB6DF6,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:KOBOLD.CPS
+data-vga/KUOTOA.CPS,9990,83DBEDFE,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:KUOTOA.CPS
+data-vga/KUOTOAMOV1.CPS,1673,E60CC6F8,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/KUOTOAMOV1.CPS
+data-vga/LEECH.CPS,4485,06C9A1E0,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:LEECH.CPS
+data-vga/LEECHMOV1.CPS,3890,D519AD82,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEECHMOV1.CPS
+data-vga/LEVEL1.INF,1971,DC18258C,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVEL1.INF
+data-vga/LEVEL1.MAZ,4102,729D63DD,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:LEVEL1.MAZ | nested:eob1loaderjavasrc/eob1loader/data/LEVEL1.MAZ
+data-vga/LEVEL10.INF,2369,BF923F56,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVEL10.INF
+data-vga/LEVEL10.MAZ,4102,D0B98B61,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA5.PAK:LEVEL10.MAZ | nested:eob1loaderjavasrc/eob1loader/data/LEVEL10.MAZ
+data-vga/LEVEL11.INF,2482,CAB0977B,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVEL11.INF
+data-vga/LEVEL11.MAZ,4102,06DC2E62,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA5.PAK:LEVEL11.MAZ | nested:eob1loaderjavasrc/eob1loader/data/LEVEL11.MAZ
+data-vga/LEVEL12.INF,2106,C5D0B2C0,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVEL12.INF
+data-vga/LEVEL12.MAZ,4102,E9C68CED,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA5.PAK:LEVEL12.MAZ | nested:eob1loaderjavasrc/eob1loader/data/LEVEL12.MAZ
+data-vga/LEVEL2.INF,4118,BF5099C3,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVEL2.INF
+data-vga/LEVEL2.MAZ,4102,2847A509,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:LEVEL2.MAZ | nested:eob1loaderjavasrc/eob1loader/data/LEVEL2.MAZ
+data-vga/LEVEL3.INF,3828,9B481DCF,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVEL3.INF
+data-vga/LEVEL3.MAZ,4102,C87E4138,new/modified (no match),
+data-vga/LEVEL3.MAZ.fixedMap,4102,C87E4138,new/modified (no match),
+data-vga/LEVEL3.MAZ.old,4102,F89C38A6,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVEL3.MAZ
+data-vga/LEVEL4.INF,3692,51B0C05B,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVEL4.INF
+data-vga/LEVEL4.MAZ,4102,BE1092DB,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:LEVEL4.MAZ | nested:eob1loaderjavasrc/eob1loader/data/LEVEL4.MAZ
+data-vga/LEVEL5.INF,4599,1EFB915A,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVEL5.INF
+data-vga/LEVEL5.MAZ,4102,4DBFBF69,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:LEVEL5.MAZ | nested:eob1loaderjavasrc/eob1loader/data/LEVEL5.MAZ
+data-vga/LEVEL6.INF,4149,71058A4D,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVEL6.INF
+data-vga/LEVEL6.MAZ,4102,86FE0513,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:LEVEL6.MAZ | nested:eob1loaderjavasrc/eob1loader/data/LEVEL6.MAZ
+data-vga/LEVEL7.INF,3663,CD1DA2BB,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVEL7.INF
+data-vga/LEVEL7.MAZ,4102,CCDF263B,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA6.PAK:LEVEL7.MAZ | nested:eob1loaderjavasrc/eob1loader/data/LEVEL7.MAZ
+data-vga/LEVEL8.INF,3402,3864966D,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVEL8.INF
+data-vga/LEVEL8.MAZ,4102,0ADE7C5D,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA6.PAK:LEVEL8.MAZ | nested:eob1loaderjavasrc/eob1loader/data/LEVEL8.MAZ
+data-vga/LEVEL9.INF,3734,2F0132C5,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVEL9.INF
+data-vga/LEVEL9.MAZ,4102,F91FA1A6,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA6.PAK:LEVEL9.MAZ | nested:eob1loaderjavasrc/eob1loader/data/LEVEL9.MAZ
+data-vga/LEVELS.TMP,24480,2A08AB3A,new/modified (no match),
+data-vga/LEVELSAM1.CPS,638,3A7C6560,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVELSAM1.CPS
+data-vga/LEVELSAM10.CPS,658,9ACA3B3E,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVELSAM10.CPS
+data-vga/LEVELSAM11.CPS,394,7FD79D5A,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVELSAM11.CPS
+data-vga/LEVELSAM12.CPS,330,4312CA18,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVELSAM12.CPS
+data-vga/LEVELSAM2.CPS,630,C417B862,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVELSAM2.CPS
+data-vga/LEVELSAM3.CPS,662,3E59986F,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVELSAM3.CPS
+data-vga/LEVELSAM4.CPS,342,D6D29D32,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVELSAM4.CPS
+data-vga/LEVELSAM5.CPS,658,A9036A8C,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVELSAM5.CPS
+data-vga/LEVELSAM6.CPS,310,8CE0B5EF,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVELSAM6.CPS
+data-vga/LEVELSAM7.CPS,618,1EF0864B,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVELSAM7.CPS
+data-vga/LEVELSAM8.CPS,638,369A3466,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVELSAM8.CPS
+data-vga/LEVELSAM9.CPS,614,20AF4DC7,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVELSAM9.CPS
+data-vga/MAGE.CPS,6171,A0DA971B,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:MAGE.CPS
+data-vga/MANTIS1.CPS,9163,37123ED6,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA5.PAK:MANTIS1.CPS
+data-vga/MANTISMOV1.CPS,1534,7B58ABDA,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/MANTISMOV1.CPS
+data-vga/MFLAYER.CPS,8837,7174AD0C,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA5.PAK:MFLAYER.CPS
+data-vga/MOVE1.CPS,1677,DBEF1ECA,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/MOVE1.CPS
+data-vga/MOVE21.CPS,1865,2F57050D,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/MOVE21.CPS
+data-vga/MOVE31.CPS,2138,933F7E2C,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/MOVE31.CPS
+data-vga/NewIntro1.cps,4666,1F447CEB,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/NewIntro1.cps
+data-vga/ORB.CMP,17252,5FB7171E,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA1.PAK:ORB.CMP
+data-vga/ORB.COL,768,76529F76,new/modified (no match),
+data-vga/OUTTAKE.CPS,21234,5E23F167,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:OUTTAKE.CPS
+data-vga/PALETTE.COL,768,55B96C62,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:PALETTE.COL | DOS-EOB1-PAK:EOBDATA4.PAK:PALETTE.COL
+data-vga/PLAYFLD.CPS,9983,B1F7FA2F,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA5.PAK:PLAYFLD.CPS
+data-vga/PORTALA.CPS,13225,C6E7E2EB,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA6.PAK:PORTALA.CPS | DOS-EOB2:PORTALA.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/PORTALA.CPS
+data-vga/PORTALB.CPS,16861,BBAC5654,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA6.PAK:PORTALB.CPS | DOS-EOB2:PORTALB.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/PORTALB.CPS
+data-vga/PRESENT.CMP,547,9A417370,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:PRESENT.CMP
+data-vga/RUST1.CPS,6929,81F88BD5,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA6.PAK:RUST1.CPS
+data-vga/RUSTATK1.CPS,2426,BED6FA8C,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/RUSTATK1.CPS
+data-vga/SCREAM1.CPS,5692,884661CA,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/SCREAM1.CPS
+data-vga/SFX1.CPS,14476,50F64709,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/SFX1.CPS | AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/SFX1.CPS | SRC-data-ecs(zip-listing):data-ecs/SFX1.CPS
+data-vga/SFX2.CPS,17410,F0DFD6D0,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/SFX2.CPS | AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/SFX2.CPS | SRC-data-ecs(zip-listing):data-ecs/SFX2.CPS
+data-vga/SFX3.CPS,17888,AA207009,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/SFX3.CPS | AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/SFX3.CPS | SRC-data-ecs(zip-listing):data-ecs/SFX3.CPS
+data-vga/SFX4.CPS,23306,B5B62148,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/SFX4.CPS | AMIGA-EOB2-ECS(zip-listing):.ECS_SFX/SFX4.CPS | SRC-data-ecs(zip-listing):data-ecs/SFX4.CPS
+data-vga/SHINDIA.CPS,5639,3D9A6E27,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA5.PAK:SHINDIA.CPS
+data-vga/SKELETON.CPS,8406,6B927B14,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:SKELETON.CPS
+data-vga/SKELWAR.CPS,6974,F1F1B86D,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA6.PAK:SKELWAR.CPS
+data-vga/SLOSHSUCK1.CPS,3430,E3DF2891,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/SLOSHSUCK1.CPS
+data-vga/SPIDER1.CPS,6581,75918832,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:SPIDER1.CPS | DOS-EOB2:SPIDER.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/SPIDER.CPS
+data-vga/SPIDERMOV1.CPS,4982,E047C9E1,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/SPIDERMOV1.CPS
+data-vga/SSI.CMP,2882,3E718506,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:SSI.CMP
+data-vga/THROWN.CPS,6393,AF4D729C,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA6.PAK:THROWN.CPS
+data-vga/TITLE.CMP,16526,62A1AD34,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA1.PAK:TITLE-V.CMP
+data-vga/TOWRMAGE.CMP,19736,142F6F08,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA1.PAK:TOWRMAGE.CMP
+data-vga/TOWRMAGE.COL,768,53E20C96,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:TOWRMAGE.COL | DOS-EOB1-PAK:EOBDATA4.PAK:TOWRMAGE.COL
+data-vga/TUNNEL.CMP,23134,A9F4A6C9,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA1.PAK:TUNNEL.CMP
+data-vga/TUNnel.COL,768,7F6A4ED4,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:ZOOMTUNL.COL | DOS-EOB1-PAK:EOBDATA4.PAK:ZOOMTUNL.COL | nested:xwe116/PALETTES/eob1-t2.act
+data-vga/Text.Dat,16120,A3608BD4,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/Text.Dat
+data-vga/Title.CPS,16479,06CA3262,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:INTRO.CPS | DOS-EOB2:INTRO.CPS | PC-EOB2-VGA(zip-listing):.VGA.GFX_En_plus/INTRO.CPS
+data-vga/WESTWOOD.CMP,4765,56179887,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:WESTWOOD.CMP
+data-vga/WESTWOOD.COL,768,F192D471,new/modified (no match),
+data-vga/WESTWOOD.COLo,768,B62060B8,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:TITLE-V.COL | DOS-EOB1-PAK:EOBDATA4.PAK:WESTWOOD.COL | DOS-EOB1-PAK:EOBDATA4.PAK:TITLE-V.COL
+data-vga/WIZARD.CPS,16738,18BC8B8E,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/WIZARD.CPS
+data-vga/WTRDP1.CMP,14403,A4D6B519,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA1.PAK:WTRDP1.CMP
+data-vga/WTRDP2.CMP,21165,9416BA94,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA1.PAK:WTRDP2.CMP
+data-vga/WTRDP2.COL,768,5B38A3FD,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:WTRDP2.COL | DOS-EOB1-PAK:EOBDATA4.PAK:WTRDP2.COL
+data-vga/WTRDP3.CMP,23101,B6977421,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA1.PAK:WTRDP3.CMP
+data-vga/XANATH1.CPS,9102,E93BCC91,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA5.PAK:XANATH1.CPS
+data-vga/XANATHA.CPS,9261,3D61347E,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA5.PAK:XANATHA.CPS
+data-vga/XANATHA.DAT,2096,DA00ED27,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA5.PAK:XANATHA.DAT | nested:eob1loaderjavasrc/eob1loader/data/XANATHA.DAT
+data-vga/XANATHA.PAL,768,653B48E5,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA5.PAK:XANATHA.PAL
+data-vga/XANATHA.VCN,25328,E2D37E56,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA5.PAK:XANATHA.VCN
+data-vga/XANATHA.VMP,5834,8685771D,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA5.PAK:XANATHA.VMP
+data-vga/XDEATH1.CPS,15749,3CE1623F,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:XDEATH1.CPS
+data-vga/XDEATH2.CPS,13040,E5862EC7,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:XDEATH2.CPS
+data-vga/XDEATH3.CPS,1087,F223AD44,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:XDEATH3.CPS
+data-vga/XORN1.CPS,10862,D4B2005B,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA5.PAK:XORN1.CPS
+data-vga/ZOMBIE.CPS,7242,EF3DB287,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:ZOMBIE.CPS
+data-vga/ZOOMTUNL.CMP,17825,BF829306,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA1.PAK:ZOOMTUNL.CMP
+data-vga/ZOOMTUNL.COL,768,7F6A4ED4,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:ZOOMTUNL.COL | DOS-EOB1-PAK:EOBDATA4.PAK:ZOOMTUNL.COL | nested:xwe116/PALETTES/eob1-t2.act
+data-vga/automap.pal,768,7AD83515,new/modified (no match),
+data-vga/chargenA-EOB1-marco.CPS,35611,9F01953B,new/modified (no match),
+data-vga/councilB.CMP,19882,38BB0648,new/modified (no match),
+data-vga/councila.CMP,17500,CD995DAB,new/modified (no match),
+data-vga/councila.col,768,67741031,new/modified (no match),
+data-vga/eob,5856,B20485F9,new/modified (no match),
+data-vga/eob.info,3570,A566CB33,new/modified (no match),
+data-vga/eob2,231600,CE049674,new/modified (no match),
+data-vga/itemICn.CPS.new,15615,7C639BE9,new/modified (no match),
+data-vga/itemicn.colp,768,7920A08C,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:BRICK.PAL
+data-vga/title.COL,768,23E1001B,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA2.PAK:EOBPAL.COL | DOS-EOB1-PAK:EOBDATA4.PAK:EOBPAL.COL
+data-vga/fonts/eobf6.font,524,430374AE,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/fonts/eobf6.font | SRC-data-ecs(zip-listing):data-ecs/fonts/EOBF6.FONT
+data-vga/fonts/eobf6.font.old,524,430374AE,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/fonts/eobf6.font | SRC-data-ecs(zip-listing):data-ecs/fonts/EOBF6.FONT
+data-vga/fonts/eobf8.font,264,B365A151,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/fonts/eobf8.font | SRC-data-ecs(zip-listing):data-ecs/fonts/EOBF8.FONT
+data-vga/fonts/eobf8.font.old,264,B365A151,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/fonts/eobf8.font | SRC-data-ecs(zip-listing):data-ecs/fonts/EOBF8.FONT
+data-vga/fonts/eobf6/6,1712,06ABF672,new/modified (no match),
+data-vga/fonts/eobf6/6-old,892,84609049,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/fonts/eobf6/6 | SRC-data-ecs(zip-listing):data-ecs/fonts/eobf6/6
+data-vga/fonts/eobf8/8,2600,81657CBA,new/modified (no match),
+data-vga/fonts/eobf8/8.old,1464,44FF0CD7,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/fonts/eobf8/8
+data-vga/languages/CHARGENB.CGB,7888,CC1661D7,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:CHARGENB.CPS | DOS-EOB2:CHARGENB.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/CHARGENB.CPS
+data-vga/languages/CHARGENB.CPS,7888,CC1661D7,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA4.PAK:CHARGENB.CPS | DOS-EOB2:CHARGENB.CPS | PC-EOB2-VGA(zip-listing):.VGA_GFX/CHARGENB.CPS
+data-vga/languages/EOB1.DE,9240,9FE73336,new/modified (no match),
+data-vga/languages/EOB1.FR,9710,C1DD720F,new/modified (no match),
+data-vga/languages/EOB1.FR.info,1042,21818EC3,new/modified (no match),
+data-vga/languages/EOB1.FR.test,7960,3DFE0035,new/modified (no match),
+data-vga/languages/EOB1.GB,8447,B698CEEA,new/modified (no match),
+data-vga/languages/EOB1.GB.old,6786,8ABFED2B,new/modified (no match),
+data-vga/languages/EOB1.IT,9295,C0A142D5,new/modified (no match),
+data-vga/languages/EOB1.IT-hexaae,9826,5FA1AFFD,new/modified (no match),
+data-vga/languages/EOB1.IT-marco,9295,C0A142D5,new/modified (no match),
+data-vga/languages/EOB1.IT.hexaae.old,9641,77BC6A27,new/modified (no match),
+data-vga/languages/EOB1.IT.luca,9830,F49C7148,new/modified (no match),
+data-vga/languages/EOB1.IT.marco.old,9041,B767679C,new/modified (no match),
+data-vga/languages/EOB1.PO,9075,99999933,new/modified (no match),
+data-vga/languages/EOB1.PO.old,7489,79D6BA6F,new/modified (no match),
+data-vga/languages/EOB1.POold2,9146,8E1C2F7A,new/modified (no match),
+data-vga/languages/EOB1.UpdateBeta1toBeta4,1495,FF4E563A,new/modified (no match),
+data-vga/languages/EOB1.language1,2,1D0113AA,new/modified (no match),
+data-vga/languages/EOB1.language2,2,1D0113AA,new/modified (no match),
+data-vga/languages/INVENT.CGB,2481,BCF0B580,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:INVENT.CPS
+data-vga/languages/INVENT.CPS,2481,BCF0B580,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA3.PAK:INVENT.CPS
+data-vga/languages/LEVEL1.IFR,2075,9F348385,new/modified (no match),
+data-vga/languages/LEVEL1.IGB,1971,DC18258C,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVEL1.INF
+data-vga/languages/LEVEL1.IIT,2063,4B5B3E2C,new/modified (no match),
+data-vga/languages/LEVEL1.IPO,2046,B304235C,new/modified (no match),
+data-vga/languages/LEVEL10.IFR,2434,7BB496B1,new/modified (no match),
+data-vga/languages/LEVEL10.IGB,2369,BF923F56,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVEL10.INF
+data-vga/languages/LEVEL10.IIT,2425,490BDF43,new/modified (no match),
+data-vga/languages/LEVEL10.IPO,2405,CBEF0755,new/modified (no match),
+data-vga/languages/LEVEL11.IFR,2548,19DD98A7,new/modified (no match),
+data-vga/languages/LEVEL11.IFRn,2548,EFCF6AC6,new/modified (no match),
+data-vga/languages/LEVEL11.IGB,2482,CAB0977B,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVEL11.INF
+data-vga/languages/LEVEL11.IIT,2544,616708DE,new/modified (no match),
+data-vga/languages/LEVEL11.IPO,2526,E9506503,new/modified (no match),
+data-vga/languages/LEVEL12.IFR,2156,6AE4C8EB,new/modified (no match),
+data-vga/languages/LEVEL12.IGB,2106,C5D0B2C0,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVEL12.INF
+data-vga/languages/LEVEL12.IIT,2175,A9CF7578,new/modified (no match),
+data-vga/languages/LEVEL12.IPO,2144,8BE307FC,new/modified (no match),
+data-vga/languages/LEVEL2.IFR,4213,15BA1927,new/modified (no match),
+data-vga/languages/LEVEL2.IGB,4118,BF5099C3,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVEL2.INF
+data-vga/languages/LEVEL2.IIT,4213,5DF7C011,new/modified (no match),
+data-vga/languages/LEVEL2.IPO,4211,5127B598,new/modified (no match),
+data-vga/languages/LEVEL3.IFR,3939,D359C646,new/modified (no match),
+data-vga/languages/LEVEL3.IGB,3828,9B481DCF,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVEL3.INF
+data-vga/languages/LEVEL3.IIT,3936,3F9EA5F2,new/modified (no match),
+data-vga/languages/LEVEL3.IPO,3875,B4DE04E8,new/modified (no match),
+data-vga/languages/LEVEL4.IFR,3794,6546C442,new/modified (no match),
+data-vga/languages/LEVEL4.IGB,3692,51B0C05B,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVEL4.INF
+data-vga/languages/LEVEL4.IIT,3763,91AAA042,new/modified (no match),
+data-vga/languages/LEVEL4.IPO,3777,D82507AA,new/modified (no match),
+data-vga/languages/LEVEL5.IFR,4719,0B1E46F2,new/modified (no match),
+data-vga/languages/LEVEL5.IGB,4599,1EFB915A,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVEL5.INF
+data-vga/languages/LEVEL5.IIT,4688,CDC7EBDA,new/modified (no match),
+data-vga/languages/LEVEL5.IPO,4656,D5DDBF31,new/modified (no match),
+data-vga/languages/LEVEL6.IFR,4260,B7254AF0,new/modified (no match),
+data-vga/languages/LEVEL6.IGB,4149,71058A4D,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVEL6.INF
+data-vga/languages/LEVEL6.IIT,4246,F64FB31D,new/modified (no match),
+data-vga/languages/LEVEL6.IPO,4266,8ECCCB5B,new/modified (no match),
+data-vga/languages/LEVEL7.IFR,3768,18F763A5,new/modified (no match),
+data-vga/languages/LEVEL7.IGB,3663,CD1DA2BB,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVEL7.INF
+data-vga/languages/LEVEL7.IIT,3717,EDC02C51,new/modified (no match),
+data-vga/languages/LEVEL7.IPO,3748,92E8D64D,new/modified (no match),
+data-vga/languages/LEVEL8.IFR,3486,F5929689,new/modified (no match),
+data-vga/languages/LEVEL8.IGB,3402,3864966D,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVEL8.INF
+data-vga/languages/LEVEL8.IIT,3447,ED88FA5B,new/modified (no match),
+data-vga/languages/LEVEL8.IPO,3437,D68503FB,new/modified (no match),
+data-vga/languages/LEVEL9.IFR,3865,DC9897D8,new/modified (no match),
+data-vga/languages/LEVEL9.IGB,3734,2F0132C5,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/LEVEL9.INF
+data-vga/languages/LEVEL9.IIT,3814,BD2C5C5F,new/modified (no match),
+data-vga/languages/LEVEL9.IPO,3830,3EE3C324,new/modified (no match),
+data-vga/languages/TEXT.CGB,5341,A3DD46D5,PC-EOB1 (DOS) identical,DOS-EOB1-PAK:EOBDATA1.PAK:TEXT.CMP
+data-vga/languages/TEXT.DFR,18704,D322B449,new/modified (no match),
+data-vga/languages/TEXT.DIT,17568,893002C5,new/modified (no match),
+data-vga/languages/TEXT.DIT-hexaae,17572,ABBAAD04,new/modified (no match),
+data-vga/languages/TEXT.DIT-marco,17568,893002C5,new/modified (no match),
+data-vga/languages/TEXT.DIT.luca,17572,ABBAAD04,new/modified (no match),
+data-vga/languages/TEXT.DPO,16308,469BD8FF,new/modified (no match),
+data-vga/languages/Text.DGB,16120,A3608BD4,Amiga-EOB1 original identical,nested:eob1loaderjavasrc/eob1loader/data/Text.Dat
+data-vga/languages/chargenB.CDE,8063,EC2D656E,new/modified (no match),
+data-vga/languages/chargenB.CIT,7936,A7907615,new/modified (no match),
+data-vga/languages/chargenB.CPo,7963,E8C76C86,new/modified (no match),
+data-vga/languages/chargenB.cfr,9786,4E853856,new/modified (no match),
+data-vga/languages/invent.CFR,2496,024B13AA,new/modified (no match),
+data-vga/languages/invent.CIT,2453,4B0F5CDA,new/modified (no match),
+data-vga/languages/invent.CIT-hexaae,2460,19897E73,new/modified (no match),
+data-vga/languages/invent.CIT-marco,2453,4B0F5CDA,new/modified (no match),
+data-vga/languages/invent.cde,2465,EAA09CCB,new/modified (no match),
+data-vga/languages/invent.col,64,3C3F3241,new/modified (no match),
+data-vga/languages/level1.IDE,2003,ADE24DF5,new/modified (no match),
+data-vga/languages/level10.IDE,2391,53983DF7,new/modified (no match),
+data-vga/languages/level11.IDE,2507,8B73E487,new/modified (no match),
+data-vga/languages/level12.IDE,2141,F80EEE08,new/modified (no match),
+data-vga/languages/level2.IDE,4223,14470919,new/modified (no match),
+data-vga/languages/level3.IDE,4008,5BCB044D,new/modified (no match),
+data-vga/languages/level4.IDE,3732,469FA25E,new/modified (no match),
+data-vga/languages/level5.IDE,4731,03C8FF01,new/modified (no match),
+data-vga/languages/level6.IDE,4359,46AD408D,new/modified (no match),
+data-vga/languages/level7.IDE,3720,7BD0E4F8,new/modified (no match),
+data-vga/languages/level8.IDE,3439,96E64374,new/modified (no match),
+data-vga/languages/level9.IDE,3797,7F6251A5,new/modified (no match),
+data-vga/languages/text-CPO,6250,17CAC54C,new/modified (no match),
+data-vga/languages/text.CDE,5611,04FD686A,new/modified (no match),
+data-vga/languages/text.CFR,5582,E09F220D,new/modified (no match),
+data-vga/languages/text.CFR-CF,5582,E09F220D,new/modified (no match),
+data-vga/languages/text.CFR-marco,5978,BC8A234B,new/modified (no match),
+data-vga/languages/text.CIT,5628,9A465463,new/modified (no match),
+data-vga/languages/text.CIT-hexaae,5628,9A465463,new/modified (no match),
+data-vga/languages/text.CIT-luca,5628,322AD82D,new/modified (no match),
+data-vga/languages/text.CIT-marco,5977,35934920,new/modified (no match),
+data-vga/languages/text.CPO,5889,CD432715,new/modified (no match),
+data-vga/languages/text.dDE,17211,25EFEF1C,new/modified (no match),
+data-vga/languages/text2.CDE,5061,921D9170,new/modified (no match),
+data-vga/languages/text2.CFR,5160,69A5C623,new/modified (no match),
+data-vga/languages/text2.CFR-CF,5160,69A5C623,new/modified (no match),
+data-vga/languages/text2.CFR-marco,6120,7685A96D,new/modified (no match),
+data-vga/languages/text2.CGB,5767,518A5918,new/modified (no match),
+data-vga/languages/text2.CIT,4853,57D45D2C,new/modified (no match),
+data-vga/languages/text2.CIT-hexaae,4853,57D45D2C,new/modified (no match),
+data-vga/languages/text2.CIT-luca,4853,4EA2797C,new/modified (no match),
+data-vga/languages/text2.CIT-marco,6316,04B9D7AC,new/modified (no match),
+data-vga/languages/text2.CPO,6414,1347255F,new/modified (no match),
+data-vga/libs/diskfont.library,4964,CEBFD8C2,other match: SRC-data-ecs(zip-listing),SRC-data-ecs(zip-listing):data-ecs/libs/diskfont.library
+data-vga/libs/lowlevel.library,6920,495E7B1A,new/modified (no match),
+data-vga/libs/westwoodtool.library,17872,D00FD535,new/modified (no match),
+DOCS/EyeOfBeholder1-Sol.guide,92493,906AE12F,new/modified (no match),
+DOCS/EyeOfBeholder1-Sol.guide.info,5783,C9A98341,new/modified (no match),
+DOCS/EyeOfBeholder1.guide,118671,931BA948,new/modified (no match),
+DOCS/EyeOfBeholder1.guide.info,5788,417FE362,new/modified (no match),
+DOCS/Game/Character.gif,25151,1437DF11,new/modified (no match),
+DOCS/Game/Level1-kobold.gif,8723,4F6F59A6,new/modified (no match),
+DOCS/Game/Level4-5-spider.gif,10179,F2B4C7FB,new/modified (no match),
+DOCS/Game/camp.gif,14740,96D56A9A,new/modified (no match),
+DOCS/Game/game.gif,22406,C910700C,new/modified (no match),
+DOCS/Game/game2.gif,21915,5C3B0ADD,new/modified (no match),
+DOCS/Game/inventory.gif,29998,C5097297,new/modified (no match),
+DOCS/Game/level1-leech.gif,7376,1356A8B5,new/modified (no match),
+DOCS/Game/level10-mantis.gif,11103,BFD95B0D,new/modified (no match),
+DOCS/Game/level11-mflayer.gif,10690,5FEA56BB,new/modified (no match),
+DOCS/Game/level11-xorn.gif,10944,190F0002,new/modified (no match),
+DOCS/Game/level12-beholder.gif,9106,781244B9,new/modified (no match),
+DOCS/Game/level12-golem.gif,9153,D36AB01F,new/modified (no match),
+DOCS/Game/level2-skeleton.gif,8436,908ED27C,new/modified (no match),
+DOCS/Game/level2-zombie.gif,8377,EF3F5B5E,new/modified (no match),
+DOCS/Game/level3-flind.gif,7593,CF7956AE,new/modified (no match),
+DOCS/Game/level3-kuotoa.gif,8386,015CD967,new/modified (no match),
+DOCS/Game/level6-kenku.gif,10681,CBAF7E1F,new/modified (no match),
+DOCS/Game/level7-drow.gif,10679,7D3F3A64,new/modified (no match),
+DOCS/Game/level7-skellord.gif,10496,4327A0D7,new/modified (no match),
+DOCS/Game/level8-drider.gif,10642,EFFBAA2E,new/modified (no match),
+DOCS/Game/level8-hellhund.gif,10306,E24E2DD8,new/modified (no match),
+DOCS/Game/level9-displace.gif,10082,ED596B43,new/modified (no match),
+DOCS/Game/level9-rust.gif,10594,1FDA8619,new/modified (no match),
+DOCS/Game/stat.gif,17866,9ADA6E9E,new/modified (no match),
+DOCS/Maps/EOB-Level1.Iff,16760,365893D7,other match: nested,nested:EyeOfTheBeholderDocs-LSD14/EyeOfTheBeholderLevel1.Iff
+DOCS/Maps/EOB-Level10.Iff,16330,0992387B,other match: nested,nested:EyeOfTheBeholderDocs-LSD14/EyeOfTheBeholderLevel10.Iff
+DOCS/Maps/EOB-Level11.Iff,21708,373E7B81,other match: nested,nested:EyeOfTheBeholderDocs-LSD14/EyeOfTheBeholderLevel11.Iff
+DOCS/Maps/EOB-Level12.Iff,18696,209EBD91,other match: nested,nested:EyeOfTheBeholderDocs-LSD14/EyeOfTheBeholderLevel12.Iff
+DOCS/Maps/EOB-Level2.Iff,27440,97EEC922,other match: nested,nested:EyeOfTheBeholderDocs-LSD14/EyeOfTheBeholderLevel2.Iff
+DOCS/Maps/EOB-Level3.Iff,22910,C9BE7059,other match: nested,nested:EyeOfTheBeholderDocs-LSD14/EyeOfTheBeholderLevel3.Iff
+DOCS/Maps/EOB-Level4.Iff,21118,F226DCC5,other match: nested,nested:EyeOfTheBeholderDocs-LSD14/EyeOfTheBeholderLevel4.Iff
+DOCS/Maps/EOB-Level5.Iff,21320,11937AF2,other match: nested,nested:EyeOfTheBeholderDocs-LSD14/EyeOfTheBeholderLevel5.Iff
+DOCS/Maps/EOB-Level6.Iff,22918,0234678C,other match: nested,nested:EyeOfTheBeholderDocs-LSD14/EyeOfTheBeholderLevel6.Iff
+DOCS/Maps/EOB-Level7.Iff,22386,F5784068,other match: nested,nested:EyeOfTheBeholderDocs-LSD14/EyeOfTheBeholderLevel7.Iff
+DOCS/Maps/EOB-Level8.Iff,21476,967F574F,other match: nested,nested:EyeOfTheBeholderDocs-LSD14/EyeOfTheBeholderLevel8.Iff
+DOCS/Maps/EOB-Level9.Iff,21510,EEBE2247,other match: nested,nested:EyeOfTheBeholderDocs-LSD14/EyeOfTheBeholderLevel9.Iff

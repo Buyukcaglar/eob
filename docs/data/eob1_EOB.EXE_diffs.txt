@@ -1,0 +1,97 @@
+sizes 264480 / 264480, 1 differing ranges, 1 bytes differ
+--- 0x039c47..0x039c48 (1 bytes) overlay/appended +60f7
+    A: 74
+    B: eb
+
+### v1.7 original vs Unofficial Patch 1.9.2
+sizes 264480 / 264480, 18 differing ranges, 69 bytes differ
+--- 0x026534..0x026542 (14 bytes) img 23d34 (23d3:0004)
+    A: 4d 27 73 20 41 63 69 64 20 41 72 72 6f 77
+    B: 41 63 69 64 20 41 72 72 6f 77 00 00 00 00
+    A> dec bx ; outsb dx, byte ptr [si] ; outsw dx, word ptr [si] ; arpl word ptr [bp + di], bp ; dec bp ; daa  ; jae 0x23d58 ; inc cx ; arpl word ptr [bx + di + 0x64], bp ; and byte ptr [bx + di + 0x72], al
+    B> dec bx ; outsb dx, byte ptr [si] ; outsw dx, word ptr [si] ; arpl word ptr [bp + di], bp ; inc cx ; arpl word ptr [bx + di + 0x64], bp ; and byte ptr [bx + di + 0x72], al ; jb 0x23dac ; ja 0x23d3f ; add byte ptr [bx + si], al
+--- 0x026603..0x026608 (5 bytes) img 23e03 (23e0:0003)
+    A: 20 57 6e 64 73
+    B: 00 00 00 00 00
+    A> and byte ptr [si + 0x69], cl ; push 0x2074 ; push di ; outsb dx, byte ptr [si] ; jae 0x23e09 ; inc bx ; popaw  ; jne 0x23e80 ; and byte ptr gs:[si + 0x69], cl
+    B> and byte ptr [si + 0x69], cl ; push 0x74 ; add byte ptr [bx + si], al ; add byte ptr [bx + si], al ; add byte ptr [bp + di + 0x61], al ; jne 0x23e80 ; and byte ptr gs:[si + 0x69], cl
+--- 0x026614..0x026619 (5 bytes) img 23e14 (23e1:0004)
+    A: 20 57 6e 64 73
+    B: 00 00 00 00 00
+    A> and byte ptr [si + 0x69], cl ; push 0x2074 ; push di ; outsb dx, byte ptr [si] ; jae 0x23e1a ; inc sp ; je 0x23e83 ; arpl word ptr [si + 0x20], si ; dec bp ; popaw 
+    B> and byte ptr [si + 0x69], cl ; push 0x74 ; add byte ptr [bx + si], al ; add byte ptr [bx + si], al ; add byte ptr [si + 0x65], al ; je 0x23e83 ; arpl word ptr [si + 0x20], si ; dec bp ; popaw 
+--- 0x02662e..0x02662f (1 bytes) img 23e2e (23e2:000e)
+    A: 2d
+    B: 20
+    A> jb 0x23e99 ; je 0x23e91 ; arpl word ptr [si + 0x2d], si ; inc bp ; jbe 0x23e9b ; insb byte ptr es:[di], dx ; add byte ptr [bx + di + 0x69], al ; add byte ptr fs:[bp + 0x6c], al ; popaw 
+    B> jb 0x23e99 ; je 0x23e91 ; arpl word ptr [si + 0x20], si ; inc bp ; jbe 0x23e9b ; insb byte ptr es:[di], dx ; add byte ptr [bx + di + 0x69], al ; add byte ptr fs:[bp + 0x6c], al ; popaw 
+--- 0x0266c0..0x0266c1 (1 bytes) img 23ec0 (23ec:0000)
+    A: 2d
+    B: 20
+    A> jne 0x23f31 ; jb 0x23f20 ; insb byte ptr es:[di], dx ; sub ax, 0x6f50 ; imul si, word ptr [bp + di + 0x6f], 0x6e ; push ax ; jb 0x23f3a ; je 0x23f32
+    B> jne 0x23f31 ; jb 0x23f20 ; insb byte ptr es:[di], dx ; and byte ptr [bx + si + 0x6f], dl ; imul si, word ptr [bp + di + 0x6f], 0x6e ; push ax ; jb 0x23f3a ; je 0x23f32
+--- 0x0266cf..0x0266d0 (1 bytes) img 23ecf (23ec:000f)
+    A: 2d
+    B: 20
+    A> jb 0x23f3a ; je 0x23f32 ; arpl word ptr [si + 0x2d], si ; inc bp ; jbe 0x23f3c ; insb byte ptr es:[di], dx ; and byte ptr [bx + di], dh ; xor byte ptr [bx], ah ; add byte ptr [bx + si + 0x72], dl ; outsw dx, word ptr [si]
+    B> jb 0x23f3a ; je 0x23f32 ; arpl word ptr [si + 0x20], si ; inc bp ; jbe 0x23f3c ; insb byte ptr es:[di], dx ; and byte ptr [bx + di], dh ; xor byte ptr [bx], ah ; add byte ptr [bx + si + 0x72], dl ; outsw dx, word ptr [si]
+--- 0x0266e0..0x0266e1 (1 bytes) img 23ee0 (23ee:0000)
+    A: 2d
+    B: 20
+    A> jb 0x23f4b ; je 0x23f43 ; arpl word ptr [si + 0x2d], si ; dec sp ; imul sp, word ptr [bx + 0x68], 0x6e74 ; imul bp, word ptr [bp + 0x67], 0x4300
+    B> jb 0x23f4b ; je 0x23f43 ; arpl word ptr [si + 0x20], si ; dec sp ; imul sp, word ptr [bx + 0x68], 0x6e74 ; imul bp, word ptr [bp + 0x67], 0x4300
+--- 0x02ad89..0x02ad8b (2 bytes) img 28589 (2858:0009)
+    A: 05 05
+    B: 08 08
+    A> add byte ptr [bx + si], al ; adc dl, byte ptr [bp + si] ; cmp di, word ptr [bp + di] ; add ax, 0xb05 ; or cx, word ptr [0x100e] ; adc byte ptr [bx + di], cl ; or word ptr [di], bp ; sub ax, 0xa
+    B> add byte ptr [bx + si], al ; adc dl, byte ptr [bp + si] ; cmp di, word ptr [bp + di] ; or byte ptr [bx + si], cl ; or cx, word ptr [bp + di] ; push cs ; push cs ; adc byte ptr [bx + si], dl ; or word ptr [bx + di], cx ; sub ax, 0xa2d
+--- 0x02ae86..0x02ae95 (15 bytes) img 28686 (2868:0006)
+    A: 37 37 0a 00 00 00 00 fe 64 07 00 00 b0 30 01
+    B: 5f 5f 0a 00 00 02 00 fe 64 08 00 00 f0 49 02
+    A> or ax, 0x120d ; adc dl, byte ptr [bx + di] ; adc word ptr [bx], si ; aaa  ; or al, byte ptr [bx + si] ; add byte ptr [bx + si], al ; add dh, bh ; pop es ; add byte ptr [bx + si], al ; mov al, 0x30
+    B> or ax, 0x120d ; adc dl, byte ptr [bx + di] ; adc word ptr [bx + 0x5f], bx ; or al, byte ptr [bx + si] ; add byte ptr [bp + si], al ; add dh, bh ; or byte ptr fs:[bx + si], al ; add al, dh ; dec cx ; add al, byte ptr [bx + si]
+--- 0x02aec0..0x02aec1 (1 bytes) img 286c0 (286c:0000)
+    A: 00
+    B: 18
+    A> add byte ptr [bx + si], al ; add byte ptr [bx + si], al ; add byte ptr [bx + si], al ; add byte ptr [bx + si], al ; add byte ptr [bx + si], al ; add byte ptr [bx + si], al ; add byte ptr [bx + si], al ; add byte ptr [bx + si], al ; add byte ptr [bx + si], al
+    B> add byte ptr [bx + si], al ; add byte ptr [bx + si], al ; add byte ptr [bx + si], al ; sbb byte ptr [bx + si], al ; add byte ptr [bx + si], al ; add byte ptr [bx + si], al ; add byte ptr [bx + si], al ; add byte ptr [bx + si], al ; add byte ptr [bx + si], al
+--- 0x02af79..0x02af88 (15 bytes) img 28779 (2877:0009)
+    A: 14 14 0a 00 04 03 04 fd 64 07 00 00 70 11 01
+    B: 20 20 0a 00 02 03 04 fd 64 0b 00 00 d8 b8 05
+    A> adc dl, byte ptr [bp + si] ; or byte ptr [bx + si], cl ; or al, 0xc ; adc al, 0x14 ; or al, byte ptr [bx + si] ; add al, 3 ; add al, 0xfd ; pop es ; add byte ptr [bx + si], al ; jo 0x28798
+    B> adc dl, byte ptr [bp + si] ; or byte ptr [bx + si], cl ; or al, 0xc ; and byte ptr [bx + si], ah ; or al, byte ptr [bx + si] ; add al, byte ptr [bp + di] ; add al, 0xfd ; or ax, word ptr fs:[bx + si] ; add al, bl ; mov ax, 5
+--- 0x02b064..0x02b066 (2 bytes) img 28864 (2886:0004)
+    A: 09 09
+    B: 0e 0e
+    A> or cl, byte ptr [bp + si] ; add byte ptr [bx + si], al ; or al, 0xc ; or word ptr [bx + di], cx
+    B> or cl, byte ptr [bp + si] ; add byte ptr [bx + si], al ; or al, 0xc ; push cs ; push cs
+--- 0x02b070..0x02b07a (10 bytes) img 28870 (2887:0000)
+    A: 04 04 00 fc 64 06 00 00 20 4e
+    B: 01 04 00 fc 64 06 00 00 08 cf
+    A> adc word ptr [bx + di], dx ; xor al, 0x34 ; or al, byte ptr [bx + si] ; add al, 4 ; add ah, bh ; push es ; add byte ptr [bx + si], al ; and byte ptr [bp], cl ; add byte ptr [bx + si], al ; add byte ptr [bx + si], al
+    B> adc word ptr [bx + di], dx ; xor al, 0x34 ; or al, byte ptr [bx + si] ; add word ptr [si], ax ; add ah, bh ; push es ; add byte ptr [bx + si], al ; or bh, cl ; add byte ptr [bx + si], al ; add byte ptr [bx + si], al
+--- 0x02b15d..0x02b16e (17 bytes) img 2895d (2895:000d)
+    A: 07 07 2d 2d 0a 00 01 01 02 fb 64 06 00 00 08 cf 00
+    B: 09 09 62 62 0a 00 03 01 02 fb 64 0a 00 00 c0 27 09
+    A> adc byte ptr [bx + si], dl ; adc dl, byte ptr [bp + si] ; adc word ptr [bx + di], dx ; pop es ; pop es ; sub ax, 0xa2d ; add byte ptr [bx + di], al ; add word ptr [bp + si], ax ; sti  ; push es
+    B> adc byte ptr [bx + si], dl ; adc dl, byte ptr [bp + si] ; adc word ptr [bx + di], dx ; or word ptr [bx + di], cx ; bound sp, dword ptr [bp + si + 0xa] ; add byte ptr [bp + di], al ; add word ptr [bp + si], ax ; sti  ; or al, byte ptr fs:[bx + si] ; add al, al
+--- 0x02b252..0x02b260 (14 bytes) img 28a52 (28a5:0002)
+    A: 20 20 0a 00 0a 05 05 fa 64 05 00 00 3f 2d
+    B: 1e 1e 0a 00 0a 05 05 fa 64 04 00 00 88 13
+    A> adc dx, word ptr [bp + di] ; adc dl, byte ptr [bp + si] ; adc byte ptr [bx + si], dl ; and byte ptr [bx + si], ah ; or al, byte ptr [bx + si] ; or al, byte ptr [di] ; add ax, 0x64fa ; add ax, 0 ; aas  ; sub ax, 0
+    B> adc dx, word ptr [bp + di] ; adc dl, byte ptr [bp + si] ; adc byte ptr [bx + si], dl ; push ds ; push ds ; or al, byte ptr [bx + si] ; or al, byte ptr [di] ; add ax, 0x64fa ; add al, 0 ; add byte ptr [bx + si + 0x13], cl
+--- 0x02b346..0x02b347 (1 bytes) img 28b46 (28b4:0006)
+    A: 2d
+    B: 3a
+    A> movlps qword ptr [bp + di], xmm2 ; or word ptr [bx + di], cx ; add bp, word ptr [di] ; add ax, word ptr [bx + si] ; push es ; add byte ptr [bx + di], al ; stc  ; sbb word ptr [di], ax ; add byte ptr [bx + si], al ; push 0x3f
+    B> movlps qword ptr [bp + di], xmm2 ; or word ptr [bx + di], cx ; add di, word ptr [bp + si] ; add ax, word ptr [bx + si] ; push es ; add byte ptr [bx + di], al ; stc  ; sbb word ptr [di], ax ; add byte ptr [bx + si], al ; push 0x3f
+--- 0x02b52b..0x02b52d (2 bytes) img 28d2b (28d2:000b)
+    A: 03 2d
+    B: 0a 48
+    A> or al, 0xc ; adc dx, word ptr [bp + di] ; adc word ptr [bx + di], dx ; add bp, word ptr [di] ; add ax, word ptr [bx + si] ; push es ; add byte ptr [bx + di], al ; neg word ptr [bx + di] ; add ax, 0 ; inc ax
+    B> or al, 0xc ; adc dx, word ptr [bp + di] ; adc word ptr [bx + di], dx ; or cl, byte ptr [bx + si + 3] ; add byte ptr [0x100], al ; neg word ptr [bx + di] ; add ax, 0
+--- 0x02b537..0x02b539 (2 bytes) img 28d37 (28d3:0007)
+    A: 40 1f
+    B: 20 4e
+    A> add di, si ; sbb word ptr [di], ax ; add byte ptr [bx + si], al ; inc ax ; pop ds ; add byte ptr [bx + si], al ; add byte ptr [bx + si], al ; add byte ptr [bx + si], al ; add byte ptr [bx + si], al ; add byte ptr [bx + si], al
+    B> add di, si ; sbb word ptr [di], ax ; add byte ptr [bx + si], al ; and byte ptr [bp], cl ; add byte ptr [bx + si], al ; add byte ptr [bx + si], al ; add byte ptr [bx + si], al ; add byte ptr [bx + si], al ; add byte ptr [bx + si], al

@@ -1,0 +1,33 @@
+EOBREPLAY 1
+# EOB2 1.1 (GOG, English): the new-party start, MODIFY on the first character, raise strength, then the INT row
+game  eob2-1.1-gog-en
+run   START.EXE
+seed  EOSPREFS.DAT 030001000100
+config driver=MGA sound=adlib mouse=yes
+clock 1992-01-01T12:00:00
+cpu   ips=4000000
+pit0  divisor-at-start=65536
+start tick=0
+@800 press esc
+@1500 press esc
+@3600 press esc
+@3900 mark menu
+@4000 press E0 50 20
+@4300 press enter 20
+@5000 mark chargen
+# character 1
+@5200 click 35 75
+@5800 click 180 81
+@6400 click 170 81
+@7000 click 180 81
+@7700 click 190 80
+@8400 click 282 163
+@9000 mark modify
+@9100 click 226 180
+@9500 click 226 180
+@9900 click 226 180
+@10300 click 160 140
+@10900 mark int
+@11000 click 282 180
+@11500 mark done
+end @11600

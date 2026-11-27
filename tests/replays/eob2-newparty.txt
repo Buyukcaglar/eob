@@ -1,0 +1,63 @@
+EOBREPLAY 1
+# EOB2 1.1 (GOG, English): skip the intro, choose START A NEW PARTY with the cursor keys, create four human
+# fighters with the mouse (race, class, alignment, first face, KEEP, name), PLAY, then walk a few steps in the forest.
+# The ESC at 3600 ends the skippable wait before the menu takes input; keys pressed earlier are swallowed by it.
+game  eob2-1.1-gog-en
+run   START.EXE
+seed  EOSPREFS.DAT 030001000100
+config driver=MGA sound=adlib mouse=yes
+clock 1992-01-01T12:00:00
+cpu   ips=4000000
+pit0  divisor-at-start=65536
+start tick=0
+@800 press esc
+@1500 press esc
+@3600 press esc
+@3900 mark menu
+@4000 press E0 50 20
+@4300 press enter 20
+@5000 mark chargen
+# character 1
+@5200 click 35 75
+@5800 click 180 81
+@6400 click 170 81
+@7000 click 180 81
+@7700 click 190 80
+@8400 click 282 181
+@9100 type "Ann"
+@9200 press enter
+# character 2
+@9800 click 100 75
+@10400 click 180 81
+@11000 click 170 81
+@11600 click 180 81
+@12300 click 190 80
+@13000 click 282 181
+@13700 type "Bob"
+@13800 press enter
+# character 3
+@14400 click 35 140
+@15000 click 180 81
+@15600 click 170 81
+@16200 click 180 81
+@16900 click 190 80
+@17600 click 282 181
+@18300 type "Cid"
+@18400 press enter
+# character 4
+@19000 click 100 140
+@19600 click 180 81
+@20200 click 170 81
+@20800 click 180 81
+@21500 click 190 80
+@22200 click 282 181
+@22900 type "Dee"
+@23000 press enter
+@23800 click 65 187
+@29000 mark dungeon
+@29500 click 33 135
+@30000 click 33 135
+@30500 click 50 135
+@31000 click 33 135
+@31700 mark walked
+end @31800

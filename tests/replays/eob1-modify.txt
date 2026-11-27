@@ -1,0 +1,31 @@
+EOBREPLAY 1
+# EOB1 1.7 (CD): the new-party start, MODIFY on the first character, raise strength, then the INT row
+game  eob1-1.7-cd
+run   START.EXE
+config driver=MCGA sound=adlib mouse=yes
+clock 1992-01-01T12:00:00
+cpu   ips=4000000
+pit0  divisor-at-start=65536
+start tick=0
+@20 type "4"
+@40 type "1"
+@60 type "y"
+@200 press esc
+@1900 mark menu
+@2000 click 130 178
+# character 1
+@3600 click 35 70
+@4300 click 180 80
+@4900 click 170 80
+@5500 click 180 80
+@6200 click 190 80
+@6900 click 282 163
+@7500 mark modify
+@7600 click 226 180
+@8000 click 226 180
+@8400 click 226 180
+@8800 click 160 140
+@9400 mark int
+@9500 click 282 180
+@10000 mark done
+end @10100

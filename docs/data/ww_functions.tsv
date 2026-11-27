@@ -1,0 +1,1421 @@
+# tools/dec/wwmap.py: the functions of EOB1 and EOB2 by name and text (docs/9b-phase7.md section 4.6)
+name	status	eob1	eob2
+copyBlock	shared	derived/dec/ww/block.c	derived/dec/ww/block.c
+detectRetrace	shared	derived/dec/ww/retrace.c	derived/dec/ww/retrace.c
+farCopy	shared	derived/port/ww/farcopy.c	derived/port/ww/farcopy.c
+getRandomByte	shared	derived/port/ww/rndbyte.c	derived/port/ww/rndbyte.c
+inRetrace	shared	derived/port/ww/vretrace.c	derived/port/ww/vretrace.c
+moveWords	shared	derived/port/ww/farcopy.c	derived/port/ww/farcopy.c
+normalizePtr	shared	derived/port/ww/farcopy.c	derived/port/ww/farcopy.c
+soundAllVoicesOff	shared	derived/port/ww/tandy.c	derived/port/ww/tandy.c
+soundRestoreSpeaker	shared	derived/port/ww/tandy.c	derived/port/ww/tandy.c
+soundSetFrequency	shared	derived/port/ww/tandy.c	derived/port/ww/tandy.c
+soundTick	shared	derived/port/ww/tandy.c	derived/port/ww/tandy.c
+soundTimerHandler	shared	derived/port/ww/tandy.c	derived/port/ww/tandy.c
+soundVoiceOff	shared	derived/port/ww/tandy.c	derived/port/ww/tandy.c
+soundVoiceOn	shared	derived/port/ww/tandy.c	derived/port/ww/tandy.c
+tandyPlay	shared	derived/port/ww/tandy.c	derived/port/ww/tandy.c
+tandySoundInit	shared	derived/port/ww/tandy.c	derived/port/ww/tandy.c
+tandySoundOff	shared	derived/port/ww/tandy.c	derived/port/ww/tandy.c
+tandySoundReset	shared	derived/port/ww/tandy.c	derived/port/ww/tandy.c
+tandySoundShutdown	shared	derived/port/ww/tandy.c	derived/port/ww/tandy.c
+tandyStop	shared	derived/port/ww/tandy.c	derived/port/ww/tandy.c
+waitFrame	shared	derived/dec/ww/wait.c	derived/dec/ww/wait.c
+waitFrames	shared	derived/dec/ww/wait.c	derived/dec/ww/wait.c
+waitRetrace	shared	derived/port/ww/vretrace.c	derived/port/ww/vretrace.c
+absorbHit	eob1	derived/dec/eob1/eob/seg12.c	
+addButtonToList	eob1	derived/dec/eob1/eob/seg17.c	
+addJg	same	derived/port/eob1/mcga/driver.c	derived/port/eob2/mga/driver.c
+addJle	same	derived/port/eob1/mcga/driver.c	derived/port/eob2/mga/driver.c
+addLevelItems	differs	derived/dec/eob1/eob/ovl04.c	derived/dec/eob2/start/ovl07.c
+adjustMonsterPos	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+adlibApplyPitch	differs	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibBeatTick	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibCarrierLevel	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibChannelEffect	differs	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibClearChannel	differs	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibDelayLong	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibDelayShort	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibGetChannelTicks	differs	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibGetInfo	differs	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibGetSamplePos	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibKeyOff	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibKeyOn	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibModulatorLevel	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibPlaySample	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibProcessQueue	differs	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibRandom	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibReset	differs	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibSelectSoundTable	differs	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibSetDuration	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibSetInstrument	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibSetNote	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibSetSamplePlaying	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibSetTrillStep	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibSilenceChannel	differs	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibUpdate	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibUpdateChannels	differs	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibUpdateLevels	differs	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+adlibWrite	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+alignmentMenu	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+allocFailure	eob1	derived/dec/eob1/eob/seg03.c	
+allocLoadBuffer	differs	derived/port/eob1/common/loaddrv.c	derived/port/eob2/start/seg67.c
+askYesNo	eob2		derived/dec/eob2/setup/setup.c
+assignVisibleBlocks	differs	derived/dec/eob1/eob/ovl05.c	derived/dec/eob2/start/ovl01.c
+assignWallsAndDecorations	differs	derived/dec/eob1/eob/ovl04.c	derived/dec/eob2/start/ovl07.c
+backupTextLines	eob2		derived/dec/eob2/start/ovl04.c
+beep	eob2		derived/dec/eob2/setup/setup.c
+bitMask	eob2		derived/port/eob2/xga/driver.c
+blendPixel	eob1	derived/port/eob1/cga/driver.c	
+blendedBody	eob1	derived/port/eob1/tga/driver.c	
+blendedSetup	eob1	derived/port/eob1/cga/driver.c	
+blockHasMonsters	eob2		derived/dec/eob2/start/seg14.c
+boxMorphTransition	eob1	derived/dec/eob1/intro/ovl01.c	
+bufWord	eob1	derived/port/eob1/ega/driver.c	
+buttonEnabled	eob1	derived/dec/eob1/eob/seg17.c	
+buttonFlag2	eob1	derived/dec/eob1/eob/seg17.c	
+buttonPressed	eob1	derived/dec/eob1/eob/seg17.c	
+c_0000_0883	eob1	derived/port/eob1/mcga/driver.c	
+c_0000_097b	eob1	derived/port/eob1/ega/driver.c	
+c_0000_09ea	eob1	derived/port/eob1/tga/driver.c	
+c_0000_0ad4	eob2		derived/port/eob2/mga/driver.c
+c_0000_0b55	eob1	derived/port/eob1/cga/driver.c	
+c_0000_0e79	eob2		derived/port/eob2/xga/driver.c
+c_21a1	eob1	derived/port/eob1/tga/driver.c	
+cacheFile	differs	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+calcAndInflictCharacterDamage	eob2		derived/dec/eob2/start/seg11.c
+calcAndInflictMonsterDamage	eob2		derived/dec/eob2/start/seg11.c
+calcCharacterDamage	eob2		derived/dec/eob2/start/seg11.c
+calcDamageCheckItemType	same	derived/dec/eob1/eob/seg11.c	derived/dec/eob2/start/seg11.c
+calcDamageModifers	differs	derived/dec/eob1/eob/seg11.c	derived/dec/eob2/start/seg11.c
+calcMonsterDamage	eob2		derived/dec/eob2/start/seg11.c
+calcNewBlockPosTestPassability	differs	derived/dec/eob1/eob/seg10.c	derived/dec/eob2/start/seg10.c
+calcNewBlockPosition	differs	derived/dec/eob1/eob/seg10.c	derived/dec/eob2/start/seg10.c
+castOnWhomDialogue	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+castSpell	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+causeWounds	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+cgaMergeLine	same	derived/port/eob1/eob/seg21.c	derived/port/eob2/start/seg21.c
+cgaScaleLine	eob1	derived/port/eob1/eob/seg21.c	
+cgaScaleMaskLine	eob1	derived/port/eob1/eob/seg21.c	
+cga_buildOverlay	eob1	derived/port/eob1/cga/driver.c	
+cga_clearScreen	eob1	derived/port/eob1/cga/driver.c	
+cga_copyBlock	eob1	derived/port/eob1/cga/driver.c	
+cga_copyPage	eob1	derived/port/eob1/cga/driver.c	
+cga_drawBox	eob1	derived/port/eob1/cga/driver.c	
+cga_drawIcon	eob1	derived/port/eob1/cga/driver.c	
+cga_drawLine	eob1	derived/port/eob1/cga/driver.c	
+cga_drawShape	eob1	derived/port/eob1/cga/driver.c	
+cga_drawShapeBlended	eob1	derived/port/eob1/cga/driver.c	
+cga_drawShapeBlendedFlipped	eob1	derived/port/eob1/cga/driver.c	
+cga_drawShapeFlipped	eob1	derived/port/eob1/cga/driver.c	
+cga_drawShapeRemapped	eob1	derived/port/eob1/cga/driver.c	
+cga_drawShapeRemappedFlipped	eob1	derived/port/eob1/cga/driver.c	
+cga_drawTile	eob1	derived/port/eob1/cga/driver.c	
+cga_encodeShapeAlloc	eob1	derived/port/eob1/cga/driver.c	
+cga_fillRect	eob1	derived/port/eob1/cga/driver.c	
+cga_getPixel	eob1	derived/port/eob1/cga/driver.c	
+cga_getRegion	eob1	derived/port/eob1/cga/driver.c	
+cga_link	eob1	derived/port/eob1/cga/driver.c	
+cga_printText	eob1	derived/port/eob1/cga/driver.c	
+cga_putRegion	eob1	derived/port/eob1/cga/driver.c	
+cga_regionSize	eob1	derived/port/eob1/cga/driver.c	
+cga_restoreDriverState	eob1	derived/port/eob1/cga/driver.c	
+cga_restoreRegion	eob1	derived/port/eob1/cga/driver.c	
+cga_saveDriverState	eob1	derived/port/eob1/cga/driver.c	
+cga_saveRegion	eob1	derived/port/eob1/cga/driver.c	
+cga_setClip	eob1	derived/port/eob1/cga/driver.c	
+cga_setPalette	eob1	derived/port/eob1/cga/driver.c	
+cga_setPixel	eob1	derived/port/eob1/cga/driver.c	
+cga_slot17	eob1	derived/port/eob1/cga/driver.c	
+cga_slot19	eob1	derived/port/eob1/cga/driver.c	
+cga_slot20	eob1	derived/port/eob1/cga/driver.c	
+cga_slot24	eob1	derived/port/eob1/cga/driver.c	
+cga_slot26	eob1	derived/port/eob1/cga/driver.c	
+cga_slot34	eob1	derived/port/eob1/cga/driver.c	
+cga_slot37	eob1	derived/port/eob1/cga/driver.c	
+cga_storeVcn	eob1	derived/port/eob1/cga/driver.c	
+charSaveReduceDamage	differs	derived/dec/eob1/eob/seg11.c	derived/dec/eob2/start/seg11.c
+charSavingThrow	eob2		derived/dec/eob2/start/seg10.c
+charSelectDialogue	eob2		derived/dec/eob2/start/ovl09.c
+characterAttackHitTest	differs	derived/dec/eob1/eob/seg11.c	derived/dec/eob2/start/seg11.c
+checkFlyingObjects	differs	derived/dec/eob1/eob/seg14.c	derived/dec/eob2/start/seg15.c
+checkForCompleteParty	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+checkHolySymbolInHands	same	derived/dec/eob1/eob/seg10.c	derived/dec/eob2/start/seg10.c
+checkInput	differs	derived/dec/eob1/eob/seg18.c	derived/dec/eob2/start/seg37.c
+checkInputKeys	differs	derived/dec/eob1/eob/seg18.c	derived/dec/eob2/start/seg37.c
+checkInventoryForItem	differs	derived/dec/eob1/eob/seg10.c	derived/dec/eob2/start/seg10.c
+checkInventoryForRings	differs	derived/dec/eob1/eob/seg10.c	derived/dec/eob2/start/seg10.c
+checkPartyStatus	differs	derived/dec/eob1/eob/seg11.c	derived/dec/eob2/start/seg11.c
+checkPassword	differs	derived/dec/eob1/eob/ovl03.c	derived/dec/eob2/start/ovl06.c
+checkSceneUpdateNeed	differs	derived/dec/eob1/eob/seg10.c	derived/dec/eob2/start/seg10.c
+checkSpellsToLearn	differs	derived/dec/eob1/eob/ovl07.c	derived/dec/eob2/start/ovl05.c
+chooseGraphics	eob2		derived/dec/eob2/setup/setup.c
+chooseMouse	eob2		derived/dec/eob2/setup/setup.c
+chooseSound	eob2		derived/dec/eob2/setup/setup.c
+chunkyToPlanar	eob2		derived/dec/eob2/start/seg43.c
+clampLevel	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+clampMousePos	eob2		derived/port/eob2/start/seg66.c
+clampWrap	differs	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/start/seg04.c
+classMenu	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+clearCharacter	eob2		derived/dec/eob2/start/ovl11.c
+clearKeys	differs	derived/port/eob1/common/keyboard.c	derived/port/eob2/start/seg62.c
+clearLine	eob2		derived/dec/eob2/setup/setup.c
+clearStateBit	eob2		derived/dec/eob2/start/seg52.c
+clearTextBox	differs	derived/dec/eob1/common/text.c	derived/dec/eob2/start/seg55.c
+clearTextDim	differs	derived/dec/eob1/common/text.c	derived/dec/eob2/start/seg55.c
+clearTextField	eob1	derived/dec/eob1/intro/ovl01.c	
+clickedAbortCharSwitch	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+clickedButtonReturnIndex	same	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+clickedCamp	differs	derived/dec/eob1/eob/ovl02.c	derived/dec/eob2/start/ovl04.c
+clickedCastSpellOnCharacter	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+clickedCharNameLabelRight	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+clickedCharPortrait2	same	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+clickedCharPortraitDefault	same	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+clickedDoorNoPry	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+clickedDoorPry	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+clickedDoorSwitch	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+clickedDownArrow	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+clickedEatItem	same	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+clickedInventoryNextChar	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+clickedInventoryNextPage	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+clickedInventoryPrevChar	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+clickedInventorySlot	same	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+clickedLeftArrow	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+clickedLeverOff	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+clickedLeverOn	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+clickedNiche	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+clickedPortraitRestore	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+clickedRightArrow	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+clickedSceneDropPickupItem	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+clickedSceneSpecial	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+clickedSceneThrowItem	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+clickedShape	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+clickedSpellbookAbort	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+clickedSpellbookList	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+clickedSpellbookScroll	eob2		derived/dec/eob2/start/seg12.c
+clickedSpellbookTab	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+clickedTurnLeftArrow	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+clickedTurnRightArrow	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+clickedUpArrow	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+clickedWallOnlyScript	eob2		derived/dec/eob2/start/seg14.c
+clickedWallShape	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+clickedWeaponSlot	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+closeBox	eob2		derived/dec/eob2/setup/setup.c
+closeCharacterAndSpellPanels	eob2		derived/dec/eob2/start/seg10.c
+closeDistanceAttack	differs	derived/dec/eob1/eob/seg11.c	derived/dec/eob2/start/seg11.c
+closeDoor	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+closeIffFile	eob2		derived/dec/eob2/start/seg35.c
+colorPair	eob2		derived/port/eob2/xga/driver.c
+colorWord	eob1	derived/port/eob1/cga/driver.c	
+completeDoorOperations	differs	derived/dec/eob1/eob/ovl04.c	derived/dec/eob2/start/ovl08.c
+condHideMouse	differs	derived/port/eob1/common/mousecur.c	derived/port/eob2/start/seg65.c
+condShowMouse	differs	derived/port/eob1/common/mousecur.c	derived/port/eob2/start/seg65.c
+confirmDialogue	differs	derived/dec/eob1/eob/ovl02.c	derived/dec/eob2/start/ovl04.c
+confirmDialogue2	eob2		derived/dec/eob2/start/seg10.c
+confirmSettings	eob2		derived/dec/eob2/setup/setup.c
+convertInventory	eob2		derived/dec/eob2/start/ovl11.c
+convertItem	eob2		derived/dec/eob2/start/ovl11.c
+convertSpellFlags	eob2		derived/dec/eob2/start/ovl11.c
+convertStats	eob2		derived/dec/eob2/start/ovl11.c
+convertVcnCga	differs	derived/port/eob1/eob/seg21.c	derived/port/eob2/start/seg21.c
+convertVcnEga	differs	derived/port/eob1/eob/seg21.c	derived/dec/eob2/start/ovl07.c
+copyBlurRegion	eob1	derived/dec/eob1/intro/ovl01.c	
+copyPage	eob1	derived/dec/eob1/common/page.c	
+copyShapeOverlay	eob1	derived/port/eob1/eob/seg21.c	
+countCharactersWithItem	eob2		derived/dec/eob2/start/seg10.c
+countMemorizedSpells	differs	derived/dec/eob1/eob/ovl02.c	derived/dec/eob2/start/ovl04.c
+countQueuedItems	differs	derived/dec/eob1/eob/seg08.c	derived/dec/eob2/start/seg08.c
+countResurrectionCandidates	eob1	derived/dec/eob1/eob/ovl06.c	
+countSpecificMonsters	eob2		derived/dec/eob2/start/seg14.c
+createDefaultParty	eob2		derived/dec/eob2/start/ovl03.c
+createInventoryItem	eob2		derived/dec/eob2/start/ovl03.c
+createItemOnCurrentBlock	differs	derived/dec/eob1/eob/ovl06.c	derived/dec/eob2/start/ovl09.c
+createMagicWeaponItem	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+createMagicWeaponType	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+createPartyMember	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+criticalError	eob2		derived/dec/eob2/setup/setup.c
+crossFadeRegion	differs	derived/dec/eob1/eob/ovl06.c	derived/dec/eob2/start/ovl10.c
+cs16	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+cs16Set	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+csByte	differs	derived/port/eob1/cga/driver.c	derived/port/eob2/mga/driver.c
+csWord	differs	derived/port/eob1/cga/driver.c	derived/port/eob2/mga/driver.c
+ctrlBreakHandler	same	derived/port/eob1/common/keyboard.c	derived/port/eob2/start/seg62.c
+damageFrontMonsters	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+decodeImage	differs	derived/dec/eob1/common/image.c	derived/dec/eob2/start/seg41.c
+decodeLCW	differs	derived/port/eob1/common/decode.c	derived/port/eob2/start/seg71.c
+decodeLZW12	eob1	derived/port/eob1/common/decode.c	
+decodeLZW14	eob1	derived/port/eob1/common/decode.c	
+decodeRLE	differs	derived/port/eob1/common/decode.c	derived/port/eob2/start/seg71.c
+defaultQuitHook	eob1	derived/dec/eob1/eob/seg03.c	
+delayTicks	eob2		derived/dec/eob2/start/ovl05.c
+deleteBlockItems	differs	derived/dec/eob1/eob/seg08.c	derived/dec/eob2/start/seg08.c
+deleteCharEventTimer	differs	derived/dec/eob1/eob/seg14.c	derived/dec/eob2/start/seg15.c
+deleteInventoryItem	differs	derived/dec/eob1/eob/seg08.c	derived/dec/eob2/start/seg08.c
+deleteInventoryItems	eob2		derived/dec/eob2/start/seg10.c
+deletePartyItems	differs	derived/dec/eob1/eob/seg10.c	derived/dec/eob2/start/seg10.c
+destroyWallOfForce	eob2		derived/dec/eob2/start/seg13.c
+detectVideo	eob1	derived/port/eob1/start/probes.c	
+disableButton	differs	derived/dec/eob1/eob/seg17.c	derived/dec/eob2/start/seg26.c
+disableInts	same	derived/port/eob1/common/mouse.c	derived/port/eob2/start/seg60.c
+disablePageBreak	eob2		derived/dec/eob2/start/seg55.c
+displayParchment	differs	derived/dec/eob1/eob/ovl06.c	derived/dec/eob2/start/ovl09.c
+displayTextBox	differs	derived/dec/eob1/eob/ovl02.c	derived/dec/eob2/start/ovl04.c
+displayWaitButton	differs	derived/dec/eob1/eob/ovl06.c	derived/dec/eob2/start/ovl09.c
+displayWarning	differs	derived/dec/eob1/eob/ovl07.c	derived/dec/eob2/start/ovl05.c
+dosPuts	eob1	derived/port/eob1/common/dosputs.c	
+dranDragonTransformation	eob2		derived/dec/eob2/start/ovl05.c
+drawBackground	eob2		derived/dec/eob2/setup/setup.c
+drawBevelBox	differs	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/start/seg04.c
+drawBlockItems	differs	derived/dec/eob1/eob/ovl05.c	derived/dec/eob2/start/ovl01.c
+drawBox	differs	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/setup/setup.c
+drawBoxRow	eob2		derived/dec/eob2/setup/setup.c
+drawButton	same	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+drawDecorations	differs	derived/dec/eob1/eob/ovl05.c	derived/dec/eob2/start/ovl01.c
+drawDialogueButton	same	derived/dec/eob1/eob/ovl06.c	derived/dec/eob2/start/ovl09.c
+drawDoor	differs	derived/dec/eob1/eob/ovl05.c	derived/dec/eob2/start/ovl01.c
+drawDreamFrame	eob2		derived/dec/eob2/start/ovl09.c
+drawExplosion	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+drawFlyingObjects	differs	derived/dec/eob1/eob/ovl05.c	derived/dec/eob2/start/ovl01.c
+drawFrame	differs	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/start/seg04.c
+drawFrameTiles	eob1	derived/dec/eob1/common/text.c	
+drawItemIconShape	differs	derived/dec/eob1/eob/seg10.c	derived/dec/eob2/start/seg10.c
+drawLevelModifyScreenDim	differs	derived/dec/eob1/eob/ovl05.c	derived/dec/eob2/start/ovl01.c
+drawLightningColumn	eob2		derived/dec/eob2/start/ovl01.c
+drawMenuButton	same	derived/dec/eob1/eob/ovl02.c	derived/dec/eob2/start/ovl04.c
+drawMenuButtonBox	differs	derived/dec/eob1/eob/seg10.c	derived/dec/eob2/start/seg10.c
+drawMonsterShape	eob2		derived/dec/eob2/start/ovl01.c
+drawMonsters	differs	derived/dec/eob1/eob/ovl05.c	derived/dec/eob2/start/ovl01.c
+drawNpcScene	differs	derived/dec/eob1/eob/ovl06.c	derived/dec/eob2/start/ovl09.c
+drawRect	eob1	derived/dec/eob1/eob/seg31.c	
+drawRectFrame	eob2		derived/dec/eob2/start/seg29.c
+drawSaveSlotButton	eob2		derived/dec/eob2/start/ovl08.c
+drawScene	differs	derived/dec/eob1/eob/ovl05.c	derived/dec/eob2/start/ovl01.c
+drawSceneShapes	differs	derived/dec/eob1/eob/ovl05.c	derived/dec/eob2/start/ovl01.c
+drawSequenceBitmap	eob2		derived/dec/eob2/start/ovl09.c
+drawShadow	eob2		derived/dec/eob2/setup/setup.c
+drawShape	same	derived/dec/eob1/common/dim.c	derived/dec/eob2/start/seg30.c
+drawShapeAny	eob2		derived/port/eob2/xga/driver.c
+drawShapeAt	differs	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/start/seg04.c
+drawShapeBlended	same	derived/dec/eob1/common/dim.c	derived/dec/eob2/start/seg30.c
+drawShapeBlendedFlipped	differs	derived/dec/eob1/common/dim.c	derived/dec/eob2/start/seg30.c
+drawShapeBlendedRemapped	eob2		derived/dec/eob2/start/seg30.c
+drawShapeBlendedRemappedFlipped	eob2		derived/dec/eob2/start/seg30.c
+drawShapeFlipped	same	derived/dec/eob1/common/dim.c	derived/dec/eob2/start/seg30.c
+drawShapeFlippedAt	differs	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/start/seg04.c
+drawShapeLevel	eob2		derived/dec/eob2/start/seg30.c
+drawShapeRemapped	same	derived/dec/eob1/common/dim.c	derived/dec/eob2/start/seg30.c
+drawShapeRemappedAt	differs	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/start/seg04.c
+drawShapeRemappedFlipped	differs	derived/dec/eob1/common/dim.c	derived/dec/eob2/start/seg30.c
+drawShapeRemappedFlippedAt	differs	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/start/seg04.c
+drawSparkDefensive	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+drawTeleporter	differs	derived/dec/eob1/eob/ovl05.c	derived/dec/eob2/start/ovl01.c
+drawTextBox	eob2		derived/dec/eob2/start/seg10.c
+drawTextBoxFrame	eob1	derived/dec/eob1/common/text.c	
+drawTitleScreen	differs	derived/dec/eob1/eob/ovl03.c	derived/dec/eob2/start/ovl06.c
+drawTransferPortrait	eob2		derived/dec/eob2/start/ovl11.c
+drawTransferScreen	eob2		derived/dec/eob2/start/ovl11.c
+drawVcnBlocks	differs	derived/port/eob1/eob/seg21.c	derived/port/eob2/start/seg21.c
+drawVortex	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+drawWallOfForce	eob2		derived/dec/eob2/start/ovl01.c
+driveValid	same	derived/port/eob1/common/drives.c	derived/port/eob2/start/seg59.c
+dropCharacter	differs	derived/dec/eob1/eob/ovl02.c	derived/dec/eob2/start/ovl04.c
+dropItemOnBlock	differs	derived/dec/eob1/eob/seg08.c	derived/dec/eob2/start/seg08.c
+duplicateItem	differs	derived/dec/eob1/eob/seg08.c	derived/dec/eob2/start/seg08.c
+eatItemInHand	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+effectRegisterCycle	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+effectSlide	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+effectVibrato	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+egaFlipPlane	eob2		derived/port/eob2/start/seg21.c
+egaMergePlane	differs	derived/port/eob1/eob/seg21.c	derived/port/eob2/start/seg21.c
+egaScaleLine	eob1	derived/port/eob1/eob/seg21.c	
+ega_buildOverlay	eob1	derived/port/eob1/ega/driver.c	
+ega_clearScreen	eob1	derived/port/eob1/ega/driver.c	
+ega_copyBlock	eob1	derived/port/eob1/ega/driver.c	
+ega_copyPage	eob1	derived/port/eob1/ega/driver.c	
+ega_drawBox	eob1	derived/port/eob1/ega/driver.c	
+ega_drawIcon	eob1	derived/port/eob1/ega/driver.c	
+ega_drawLine	eob1	derived/port/eob1/ega/driver.c	
+ega_drawShape	eob1	derived/port/eob1/ega/driver.c	
+ega_drawShapeBlended	eob1	derived/port/eob1/ega/driver.c	
+ega_drawShapeBlendedFlipped	eob1	derived/port/eob1/ega/driver.c	
+ega_drawShapeFlipped	eob1	derived/port/eob1/ega/driver.c	
+ega_drawShapeRemapped	eob1	derived/port/eob1/ega/driver.c	
+ega_drawShapeRemappedFlipped	eob1	derived/port/eob1/ega/driver.c	
+ega_drawTile	eob1	derived/port/eob1/ega/driver.c	
+ega_encodeShapeAlloc	eob1	derived/port/eob1/ega/driver.c	
+ega_fillRect	eob1	derived/port/eob1/ega/driver.c	
+ega_getPixel	eob1	derived/port/eob1/ega/driver.c	
+ega_getRegion	eob1	derived/port/eob1/ega/driver.c	
+ega_init	eob1	derived/port/eob1/ega/driver.c	
+ega_link	eob1	derived/port/eob1/ega/driver.c	
+ega_printText	eob1	derived/port/eob1/ega/driver.c	
+ega_putRegion	eob1	derived/port/eob1/ega/driver.c	
+ega_regionSize	eob1	derived/port/eob1/ega/driver.c	
+ega_restoreDriverState	eob1	derived/port/eob1/ega/driver.c	
+ega_restoreRegion	eob1	derived/port/eob1/ega/driver.c	
+ega_saveDriverState	eob1	derived/port/eob1/ega/driver.c	
+ega_saveRegion	eob1	derived/port/eob1/ega/driver.c	
+ega_setClip	eob1	derived/port/eob1/ega/driver.c	
+ega_setPalette	eob1	derived/port/eob1/ega/driver.c	
+ega_setPixel	eob1	derived/port/eob1/ega/driver.c	
+ega_slot17	eob1	derived/port/eob1/ega/driver.c	
+ega_slot19	eob1	derived/port/eob1/ega/driver.c	
+ega_slot20	eob1	derived/port/eob1/ega/driver.c	
+ega_slot24	eob1	derived/port/eob1/ega/driver.c	
+ega_slot26	eob1	derived/port/eob1/ega/driver.c	
+ega_slot34	eob1	derived/port/eob1/ega/driver.c	
+ega_slot37	eob1	derived/port/eob1/ega/driver.c	
+ega_storeVcn	eob1	derived/port/eob1/ega/driver.c	
+enableButton	differs	derived/dec/eob1/eob/seg17.c	derived/dec/eob2/start/seg26.c
+enableInts	same	derived/port/eob1/common/mouse.c	derived/port/eob2/start/seg60.c
+enablePageBreak	eob2		derived/dec/eob2/start/seg55.c
+enableTimer	same	derived/dec/eob1/eob/seg14.c	derived/dec/eob2/start/seg15.c
+encodeDrawNpcSeqShape	differs	derived/dec/eob1/eob/ovl06.c	derived/dec/eob2/start/ovl09.c
+encodeLCW	differs	derived/port/eob1/eob/seg28.c	derived/port/eob2/start/seg58.c
+encodeNpcSeqShape	eob2		derived/dec/eob2/start/ovl09.c
+endObjectFlight	differs	derived/dec/eob1/eob/seg14.c	derived/dec/eob2/start/seg15.c
+exitGame	eob2		derived/dec/eob2/start/seg04.c
+explodeMonster	eob2		derived/dec/eob2/start/seg11.c
+explodeObject	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+explodeObjectAt	eob2		derived/dec/eob2/start/seg12.c
+f_0000_0790	eob1	derived/port/eob1/mcga/driver.c	
+f_0000_080b	eob1	derived/port/eob1/mcga/driver.c	
+f_0000_087f	eob1	derived/port/eob1/tga/driver.c	
+f_0000_08c3	eob1	derived/port/eob1/mcga/driver.c	
+f_0000_08f5	eob1	derived/port/eob1/tga/driver.c	
+f_0000_08fa	eob1	derived/port/eob1/mcga/driver.c	
+f_0000_090f	eob1	derived/port/eob1/mcga/driver.c	
+f_0000_0972	eob1	derived/port/eob1/tga/driver.c	
+f_0000_09bb	eob1	derived/port/eob1/ega/driver.c	
+f_0000_09ea	eob1	derived/port/eob1/cga/driver.c	
+f_0000_09f2	eob1	derived/port/eob1/ega/driver.c	
+f_0000_0a07	eob1	derived/port/eob1/ega/driver.c	
+f_0000_0a2a	eob1	derived/port/eob1/tga/driver.c	
+f_0000_0a5c	eob2		derived/port/eob2/mga/driver.c
+f_0000_0a60	eob1	derived/port/eob1/cga/driver.c	
+f_0000_0a61	eob1	derived/port/eob1/tga/driver.c	
+f_0000_0a76	eob1	derived/port/eob1/tga/driver.c	
+f_0000_0add	eob1	derived/port/eob1/cga/driver.c	
+f_0000_0afa	eob1	derived/port/eob1/mcga/driver.c	
+f_0000_0b14	eob2		derived/port/eob2/mga/driver.c
+f_0000_0b1d	eob1	derived/port/eob1/mcga/driver.c	
+f_0000_0b3f	eob1	derived/port/eob1/mcga/driver.c	
+f_0000_0b4b	eob2		derived/port/eob2/mga/driver.c
+f_0000_0b60	eob2		derived/port/eob2/mga/driver.c
+f_0000_0b95	eob1	derived/port/eob1/cga/driver.c	
+f_0000_0bcc	eob1	derived/port/eob1/cga/driver.c	
+f_0000_0bd3	eob1	derived/port/eob1/mcga/driver.c	
+f_0000_0be1	eob1	derived/port/eob1/cga/driver.c	
+f_0000_0d9f	eob1	derived/port/eob1/mcga/driver.c	
+f_0000_0dbd	eob1	derived/port/eob1/ega/driver.c	
+f_0000_0dc9	eob1	derived/port/eob1/mcga/driver.c	
+f_0000_0de0	eob1	derived/port/eob1/ega/driver.c	
+f_0000_0dfd	eob1	derived/port/eob1/tga/driver.c	
+f_0000_0e02	eob1	derived/port/eob1/ega/driver.c	
+f_0000_0e20	eob1	derived/port/eob1/tga/driver.c	
+f_0000_0e42	eob1	derived/port/eob1/tga/driver.c	
+f_0000_0eb9	eob2		derived/port/eob2/xga/driver.c
+f_0000_0ed1	eob1	derived/port/eob1/ega/driver.c	
+f_0000_0ee6	eob1	derived/port/eob1/tga/driver.c	
+f_0000_0ef0	eob2		derived/port/eob2/xga/driver.c
+f_0000_0f05	eob2		derived/port/eob2/xga/driver.c
+f_0000_0f51	eob1	derived/port/eob1/ega/driver.c	
+f_0000_0f7e	eob1	derived/port/eob1/tga/driver.c	
+f_0000_0fd2	eob1	derived/port/eob1/ega/driver.c	
+f_0000_1012	eob1	derived/port/eob1/cga/driver.c	
+f_0000_1035	eob1	derived/port/eob1/cga/driver.c	
+f_0000_1054	differs	derived/port/eob1/tga/driver.c	derived/port/eob2/mga/driver.c
+f_0000_1057	eob1	derived/port/eob1/cga/driver.c	
+f_0000_1079	eob2		derived/port/eob2/mga/driver.c
+f_0000_109b	eob2		derived/port/eob2/mga/driver.c
+f_0000_10a3	eob2		derived/port/eob2/mga/driver.c
+f_0000_10f2	eob1	derived/port/eob1/cga/driver.c	
+f_0000_1108	eob1	derived/port/eob1/tga/driver.c	
+f_0000_118a	eob1	derived/port/eob1/cga/driver.c	
+f_0000_11d2	eob1	derived/port/eob1/ega/driver.c	
+f_0000_12c2	eob2		derived/port/eob2/xga/driver.c
+f_0000_12dd	eob2		derived/port/eob2/xga/driver.c
+f_0000_12f1	eob1	derived/port/eob1/cga/driver.c	
+f_0000_12f5	eob2		derived/port/eob2/xga/driver.c
+f_0000_12fd	eob2		derived/port/eob2/xga/driver.c
+f_0000_13a3	eob1	derived/port/eob1/cga/driver.c	
+f_0000_13af	eob2		derived/port/eob2/xga/driver.c
+f_0000_13f4	eob1	derived/port/eob1/tga/driver.c	
+f_0000_140e	eob2		derived/port/eob2/mga/driver.c
+f_0000_142f	eob2		derived/port/eob2/xga/driver.c
+f_0000_1438	eob2		derived/port/eob2/mga/driver.c
+f_0000_144d	eob2		derived/port/eob2/mga/driver.c
+f_0000_1477	eob2		derived/port/eob2/xga/driver.c
+f_0000_168e	eob1	derived/port/eob1/cga/driver.c	
+f_0000_18fe	eob1	derived/port/eob1/tga/driver.c	
+f_0000_199a	eob1	derived/port/eob1/tga/driver.c	
+f_0000_1b5d	eob1	derived/port/eob1/tga/driver.c	
+f_0000_1c79	eob1	derived/port/eob1/cga/driver.c	
+f_0000_1d35	eob2		derived/port/eob2/mga/driver.c
+f_0000_1e0d	eob1	derived/port/eob1/cga/driver.c	
+f_0000_1e2f	eob1	derived/port/eob1/cga/driver.c	
+f_0000_1fef	eob1	derived/port/eob1/ega/driver.c	
+f_0000_20e6	eob1	derived/port/eob1/cga/driver.c	
+f_0000_21c1	eob1	derived/port/eob1/tga/driver.c	
+f_0000_2311	eob2		derived/port/eob2/mga/driver.c
+f_0000_241e	eob1	derived/port/eob1/mcga/driver.c	
+f_0000_278b	eob1	derived/port/eob1/cga/driver.c	
+f_0000_285e	eob2		derived/port/eob2/xga/driver.c
+faceSelectMenu	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+fadePalette	eob2		derived/dec/eob2/start/seg47.c
+fetchQueuedInput	differs	derived/port/eob1/common/keyboard.c	derived/port/eob2/start/seg62.c
+fileCleanup	same	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+fileClose	same	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+fileCreate	differs	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+fileDelete	differs	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+fileDiskOf	differs	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+fileDosHandle	eob2		derived/dec/eob2/start/seg31.c
+fileErrorBox	differs	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg19.c
+fileExists	differs	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+fileInit	differs	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+fileOpen	differs	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+fileRead	differs	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+fileSeek	same	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+fileSetSize	same	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+fileShutdown	same	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+fileStartup	differs	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+fileWrite	differs	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+finaleAnimCommand	eob2		derived/dec/eob2/start/ovl13.c
+finaleCheckSkip	eob2		derived/dec/eob2/start/ovl13.c
+finaleCrossFadeUpdate	eob2		derived/dec/eob2/start/ovl13.c
+finaleDelayUntil	eob2		derived/dec/eob2/start/ovl13.c
+finaleDelayedFadePalStep	eob2		derived/dec/eob2/start/ovl13.c
+finaleFadeColor	eob2		derived/dec/eob2/start/ovl13.c
+finaleFadePalette	eob2		derived/dec/eob2/start/ovl13.c
+finaleFadeText	eob2		derived/dec/eob2/start/ovl13.c
+finaleInitDelayedPaletteFade	eob2		derived/dec/eob2/start/ovl13.c
+finaleLoadScene	eob2		derived/dec/eob2/start/ovl13.c
+finaleLoadShapes	eob2		derived/dec/eob2/start/ovl13.c
+finalePlaySound	eob2		derived/dec/eob2/start/ovl13.c
+finalePrintText	eob2		derived/dec/eob2/start/ovl13.c
+finaleProcessDelayedPaletteFade	eob2		derived/dec/eob2/start/ovl13.c
+finaleScrollCredits	eob2		derived/dec/eob2/start/ovl13.c
+finaleSetPalette	eob2		derived/dec/eob2/start/ovl13.c
+finaleUpdate	eob2		derived/dec/eob2/start/ovl13.c
+findBlockMonsters	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+findBlockStep	differs	derived/port/eob1/eob/seg21.c	derived/port/eob2/start/seg21.c
+findButton	differs	derived/dec/eob1/eob/seg17.c	derived/dec/eob2/start/seg26.c
+findCacheVictim	same	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+findCga	eob1	derived/port/eob1/start/probes.c	
+findDisk	differs	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+findEga	eob1	derived/port/eob1/start/probes.c	
+findFileData	differs	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+findFreeMonsterPos	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+findIffChunk	eob2		derived/dec/eob2/start/seg35.c
+findMono	eob1	derived/port/eob1/start/probes.c	
+findMonsterInLine	eob2		derived/dec/eob2/start/seg13.c
+findPs2	eob1	derived/port/eob1/start/probes.c	
+findSingleTargetMonster	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+finish	eob2		derived/dec/eob2/setup/setup.c
+finishChargen	eob2		derived/dec/eob2/start/ovl03.c
+flashMonsterShape	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+flushKeys	eob2		derived/dec/eob2/setup/setup.c
+flushLine	eob2		derived/dec/eob2/start/seg55.c
+flyingObjectMonsterHit	differs	derived/dec/eob1/eob/seg11.c	derived/dec/eob2/start/seg11.c
+flyingObjectPartyHit	differs	derived/dec/eob1/eob/seg11.c	derived/dec/eob2/start/seg11.c
+freeButtonLabels	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl03.c
+freeCacheEntry	differs	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+freeChargen	same	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl03.c
+frightenMonster	eob1	derived/dec/eob1/eob/seg05.c	
+generateBlockDrawingBuffer	differs	derived/dec/eob1/eob/ovl05.c	derived/dec/eob2/start/ovl01.c
+generateCharHitpointsByLevel	eob2		derived/dec/eob2/start/seg06.c
+generateMonsterPalettes	eob2		derived/dec/eob2/start/ovl07.c
+generateStats	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+generateTempData	differs	derived/dec/eob1/eob/ovl04.c	derived/dec/eob2/start/ovl08.c
+generateVcnMask	eob2		derived/dec/eob2/start/ovl07.c
+generateVmpTileData	same	derived/dec/eob1/eob/ovl05.c	derived/dec/eob2/start/ovl01.c
+generateVmpTileDataFlipped	differs	derived/dec/eob1/eob/ovl05.c	derived/dec/eob2/start/ovl01.c
+getBlockDistance	same	derived/port/eob1/eob/seg21.c	derived/port/eob2/start/seg21.c
+getCharStrength	same	derived/dec/eob1/eob/seg06.c	derived/dec/eob2/start/seg06.c
+getCharacterClassType	differs	derived/dec/eob1/eob/seg06.c	derived/dec/eob2/start/seg06.c
+getCharacterLevelIndex	same	derived/dec/eob1/eob/seg06.c	derived/dec/eob2/start/seg06.c
+getCharacterMaxHp	eob2		derived/dec/eob2/start/seg06.c
+getCharacterMinHp	eob2		derived/dec/eob2/start/seg06.c
+getCharacterWithLowestHp	differs	derived/dec/eob1/eob/ovl07.c	derived/dec/eob2/start/ovl05.c
+getClassAndConstHpModifier	eob2		derived/dec/eob2/start/seg06.c
+getClericPaladinLevel	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+getClosestMonster	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+getDexArmorClassModifier	same	derived/dec/eob1/eob/seg06.c	derived/dec/eob2/start/seg06.c
+getDexHitChanceModifier	same	derived/dec/eob1/eob/seg06.c	derived/dec/eob2/start/seg06.c
+getDriverStateBuf	differs	derived/port/eob1/common/mouse.c	derived/port/eob2/start/seg60.c
+getHandItem	same	derived/dec/eob1/eob/seg10.c	derived/dec/eob2/start/seg10.c
+getHighlightSlot	eob2		derived/dec/eob2/start/ovl08.c
+getInput	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+getKey	differs	derived/port/eob1/common/keyboard.c	derived/port/eob2/start/seg62.c
+getMageLevel	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+getMagicWeaponSlot	same	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+getMaskItem	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+getModifiedHpLimits	eob2		derived/dec/eob2/start/seg06.c
+getMonsterThac0	same	derived/dec/eob1/eob/seg06.c	derived/dec/eob2/start/seg06.c
+getMonstersOnBlockPositions	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+getNextChar	eob2		derived/dec/eob2/start/seg55.c
+getNextCharacter	eob2		derived/dec/eob2/start/seg12.c
+getNextFreeFaceShape	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+getNextMonsterDirection	differs	derived/port/eob1/eob/seg21.c	derived/port/eob2/start/seg21.c
+getNextMonsterPos	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+getNextValidCharIndex	eob2		derived/dec/eob2/start/seg07.c
+getQueuedItem	differs	derived/dec/eob1/eob/seg08.c	derived/dec/eob2/start/seg08.c
+getRandomCharacter	eob2		derived/dec/eob2/start/seg12.c
+getRequiredExperience	differs	derived/dec/eob1/eob/seg06.c	derived/dec/eob2/start/seg06.c
+getResidentIndex	differs	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+getSaveThrow	same	derived/dec/eob1/eob/seg06.c	derived/dec/eob2/start/seg06.c
+getSoundByte	differs	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+getSoundData	differs	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+getSoundTrigger	differs	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+getStrDamageModifier	differs	derived/dec/eob1/eob/seg06.c	derived/dec/eob2/start/seg06.c
+getStrHitChanceModifier	differs	derived/dec/eob1/eob/seg06.c	derived/dec/eob2/start/seg06.c
+getTextInput	differs	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/start/seg04.c
+getThac0	same	derived/dec/eob1/eob/seg06.c	derived/dec/eob2/start/seg06.c
+getTotalTicks	eob2		derived/port/eob2/start/seg70.c
+getTransferFrameAt	eob2		derived/dec/eob2/start/ovl11.c
+getTurnUndeadCaster	eob1	derived/dec/eob1/eob/seg10.c	
+getTurnUndeadEffect	same	derived/dec/eob1/eob/seg06.c	derived/dec/eob2/start/seg06.c
+getVideoMode	same	derived/dec/eob1/common/video.c	derived/dec/eob2/start/seg54.c
+getw332b	eob2		derived/port/eob2/xga/driver.c
+giveDefaultItems	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl03.c
+growTextBox	differs	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg19.c
+gui_drawAllPortraitsWithStats	same	derived/dec/eob1/eob/seg10.c	derived/dec/eob2/start/seg10.c
+gui_drawCharPortraitStatusFrame	differs	derived/dec/eob1/eob/seg16.c	derived/dec/eob2/start/seg17.c
+gui_drawCharPortraitWithStats	differs	derived/dec/eob1/eob/seg16.c	derived/dec/eob2/start/seg17.c
+gui_drawCompass	differs	derived/dec/eob1/eob/ovl05.c	derived/dec/eob2/start/ovl01.c
+gui_drawDialogueBox	differs	derived/dec/eob1/eob/ovl06.c	derived/dec/eob2/start/ovl09.c
+gui_drawFaceShape	differs	derived/dec/eob1/eob/seg16.c	derived/dec/eob2/start/seg17.c
+gui_drawFoodStatusGraph	differs	derived/dec/eob1/eob/seg16.c	derived/dec/eob2/start/seg17.c
+gui_drawHitpoints	differs	derived/dec/eob1/eob/seg16.c	derived/dec/eob2/start/seg17.c
+gui_drawHorizontalBarGraph	differs	derived/dec/eob1/eob/seg16.c	derived/dec/eob2/start/seg17.c
+gui_drawInventory	same	derived/dec/eob1/eob/seg08.c	derived/dec/eob2/start/seg08.c
+gui_drawInventoryItem	differs	derived/dec/eob1/eob/seg08.c	derived/dec/eob2/start/seg08.c
+gui_drawPlayField	eob2		derived/dec/eob2/start/ovl07.c
+gui_drawSpellbook	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+gui_drawSpellbookBlocked	eob2		derived/dec/eob2/start/seg12.c
+gui_drawSpellbookScrollArrow	eob2		derived/dec/eob2/start/seg12.c
+gui_drawWeaponSlot	differs	derived/dec/eob1/eob/seg16.c	derived/dec/eob2/start/seg17.c
+gui_drawWeaponSlotStatus	differs	derived/dec/eob1/eob/seg16.c	derived/dec/eob2/start/seg17.c
+gui_processInventorySlotClick	same	derived/dec/eob1/eob/seg08.c	derived/dec/eob2/start/seg08.c
+gui_processWeaponSlotClickLeft	differs	derived/dec/eob1/eob/seg08.c	derived/dec/eob2/start/seg08.c
+gui_processWeaponSlotClickRight	differs	derived/dec/eob1/eob/seg08.c	derived/dec/eob2/start/seg08.c
+gui_resetButtonList	same	derived/dec/eob1/eob/seg09.c	derived/dec/eob2/start/seg09.c
+gui_setCastOnWhomButtons	same	derived/dec/eob1/eob/seg09.c	derived/dec/eob2/start/seg09.c
+gui_setInventoryButtons	differs	derived/dec/eob1/eob/seg09.c	derived/dec/eob2/start/seg09.c
+gui_setPlayFieldButtons	differs	derived/dec/eob1/eob/seg09.c	derived/dec/eob2/start/seg09.c
+gui_setStatsListButtons	differs	derived/dec/eob1/eob/seg09.c	derived/dec/eob2/start/seg09.c
+gui_setSwapCharacterButtons	same	derived/dec/eob1/eob/seg09.c	derived/dec/eob2/start/seg09.c
+gui_toggleButtons	eob2		derived/dec/eob2/start/seg12.c
+gui_updateSlotAfterScrollUse	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+hands	eob1	derived/dec/eob1/intro/ovl01.c	
+hardHandler	same	derived/dec/eob1/common/crit.c	derived/dec/eob2/start/seg34.c
+hasHealingSpell	eob2		derived/dec/eob2/start/ovl05.c
+hasWall	same	derived/dec/eob1/eob/ovl05.c	derived/dec/eob2/start/ovl01.c
+healParty	eob1	derived/dec/eob1/eob/ovl06.c	
+hideMouse	differs	derived/port/eob1/common/mousecur.c	derived/port/eob2/start/seg65.c
+hideMouseCore	differs	derived/port/eob1/common/mousecur.c	derived/port/eob2/start/seg65.c
+hideMouseInDim	eob2		derived/dec/eob2/start/seg56.c
+highlightBox10	same	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+identifyQueuedItems	differs	derived/dec/eob1/eob/seg08.c	derived/dec/eob2/start/seg08.c
+increaseCharacterExperience	differs	derived/dec/eob1/eob/seg11.c	derived/dec/eob2/start/seg11.c
+increaseCharacterHitpoints	differs	derived/dec/eob1/eob/seg11.c	derived/dec/eob2/start/seg11.c
+increaseCharacterLevel	differs	derived/dec/eob1/eob/seg11.c	derived/dec/eob2/start/seg11.c
+increasePartyExperience	differs	derived/dec/eob1/eob/seg11.c	derived/dec/eob2/start/seg11.c
+inflictCharacterDamage	differs	derived/dec/eob1/eob/seg11.c	derived/dec/eob2/start/seg11.c
+inflictMonsterDamage	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg11.c
+initButton	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+initButtonLabels	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+initButtonsFromList	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+initChargen	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+initDrives	differs	derived/port/eob1/common/drives.c	derived/port/eob2/start/seg59.c
+initGameData	differs	derived/dec/eob1/eob/ovl03.c	derived/dec/eob2/start/ovl06.c
+initGraphics	eob2		derived/dec/eob2/start/seg48.c
+initKeyboard	differs	derived/port/eob1/common/keyboard.c	derived/port/eob2/start/seg62.c
+initLevelData	eob2		derived/dec/eob2/start/ovl07.c
+initMageSpells	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl03.c
+initMenu	differs	derived/dec/eob1/eob/ovl02.c	derived/dec/eob2/start/ovl04.c
+initMonster	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+initMouse	differs	derived/port/eob1/common/mouse.c	derived/port/eob2/start/seg60.c
+initNpc	differs	derived/dec/eob1/eob/ovl06.c	derived/dec/eob2/start/ovl09.c
+initSceneWindow	same	derived/dec/eob1/eob/ovl05.c	derived/dec/eob2/start/ovl01.c
+initScriptTimers	eob2		derived/dec/eob2/start/ovl07.c
+initShapePointers	differs	derived/dec/eob1/eob/ovl03.c	derived/dec/eob2/start/ovl06.c
+initSound	eob2		derived/dec/eob2/start/seg23.c
+initSystem	differs	derived/dec/eob1/eob/seg03.c	derived/dec/eob2/start/seg51.c
+initTimer	differs	derived/port/eob1/eob/seg51.c	derived/port/eob2/start/seg70.c
+inputPending	differs	derived/port/eob1/common/keyboard.c	derived/port/eob2/start/seg62.c
+insertButton	differs	derived/dec/eob1/eob/seg17.c	derived/dec/eob2/start/seg26.c
+installHardHandler	same	derived/dec/eob1/common/crit.c	derived/dec/eob2/start/seg34.c
+int3FHandler	eob2		derived/port/eob2/start/seg53.c
+intWidth	same	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/start/seg04.c
+introAnimCommand	eob2		derived/dec/eob2/start/ovl12.c
+introCheckSkip	eob2		derived/dec/eob2/start/ovl12.c
+introDelay	eob1	derived/dec/eob1/intro/ovl01.c	
+introDelayUntil	eob2		derived/dec/eob2/start/ovl12.c
+introFadeColor	eob2		derived/dec/eob2/start/ovl12.c
+introFadePalette	eob2		derived/dec/eob2/start/ovl12.c
+introFadeText	eob2		derived/dec/eob2/start/ovl12.c
+introInitFadingTables	eob2		derived/dec/eob2/start/ovl12.c
+introLoadScene	eob2		derived/dec/eob2/start/ovl12.c
+introLoadShapes	eob2		derived/dec/eob2/start/ovl12.c
+introPlaySound	eob2		derived/dec/eob2/start/ovl12.c
+introPrintText	eob2		derived/dec/eob2/start/ovl12.c
+introScroll	eob2		derived/dec/eob2/start/ovl12.c
+introSequence	eob1	derived/dec/eob1/intro/ovl01.c	
+introSetPalette	eob2		derived/dec/eob2/start/ovl12.c
+introUpdate	eob2		derived/dec/eob2/start/ovl12.c
+ioError	differs	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+ioErrorBox	differs	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg19.c
+ioErrorExit	eob2		derived/dec/eob2/start/seg19.c
+isButtonEnabled	eob2		derived/dec/eob2/start/seg26.c
+isButtonHeld	eob2		derived/dec/eob2/start/seg26.c
+isButtonPressed	eob2		derived/dec/eob2/start/seg26.c
+isKeyDown	differs	derived/port/eob1/common/keyboard.c	derived/port/eob2/start/seg62.c
+isMagicWeapon	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+isMonsterOnPos	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+isMousePresent	eob1	derived/port/eob1/start/probes.c	
+isResident	differs	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+isVideo	differs	derived/port/eob1/ega/driver.c	derived/port/eob2/xga/driver.c
+itemUsableByCharacter	differs	derived/dec/eob1/eob/seg08.c	derived/dec/eob2/start/seg08.c
+kbdHandler	differs	derived/port/eob1/common/keyboard.c	derived/port/eob2/start/seg62.c
+keyActivateWall	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+keyCycleHandSlot	same	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+keyDropOrThrowItem	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+keyMoveHighlight	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+keyMoveInventoryHighlight	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+keyMovePortraitHighlight	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+keyPickupItem	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+keyPressed	differs	derived/port/eob1/common/keyboard.c	derived/port/eob2/start/seg62.c
+keyToggleMode	same	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+keyUseSelectedSlot	same	derived/dec/eob1/eob/seg08.c	derived/dec/eob2/start/seg08.c
+keysPending	differs	derived/port/eob1/common/keyboard.c	derived/port/eob2/start/seg62.c
+killCharacter	eob2		derived/dec/eob2/start/seg11.c
+killMonster	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+king	eob1	derived/dec/eob1/intro/ovl01.c	
+l_0000_0543	eob1	derived/port/eob1/mcga/driver.c	
+l_0000_0553	eob2		derived/port/eob2/mga/driver.c
+l_0000_05ac	eob1	derived/port/eob1/ega/driver.c	
+l_0000_0687	eob1	derived/port/eob1/tga/driver.c	
+l_0000_0710	eob2		derived/port/eob2/xga/driver.c
+l_0000_07ef	eob1	derived/port/eob1/cga/driver.c	
+l_0000_18b4	eob1	derived/port/eob1/ega/driver.c	
+l_0000_1a2c	eob1	derived/port/eob1/tga/driver.c	
+l_0000_1ae8	eob1	derived/port/eob1/mcga/driver.c	
+l_0000_1d0b	eob1	derived/port/eob1/cga/driver.c	
+l_0000_1d79	eob2		derived/port/eob2/mga/driver.c
+l_0000_21c2	eob2		derived/port/eob2/xga/driver.c
+launchMagicObject	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+launchObject	differs	derived/dec/eob1/eob/seg08.c	derived/dec/eob2/start/seg08.c
+linePlot	eob2		derived/port/eob2/xga/driver.c
+linePut	eob1	derived/port/eob1/tga/driver.c	
+linkButton	eob2		derived/dec/eob2/start/seg26.c
+loadAndSetPalette	eob1	derived/dec/eob1/intro/ovl01.c	
+loadBitmap	eob1	derived/dec/eob1/intro/ovl01.c	
+loadBlockProperties	differs	derived/dec/eob1/eob/ovl04.c	derived/dec/eob2/start/ovl07.c
+loadDataFile	eob2		derived/dec/eob2/start/seg42.c
+loadDecorations	differs	derived/dec/eob1/eob/ovl04.c	derived/dec/eob2/start/ovl07.c
+loadDialogueText	eob2		derived/dec/eob2/start/ovl09.c
+loadDoorShapes	differs	derived/dec/eob1/eob/ovl04.c	derived/dec/eob2/start/ovl07.c
+loadDriver	eob1	derived/port/eob1/common/loaddrv.c	
+loadEoBBitmap	differs	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/start/seg04.c
+loadFont	eob1	derived/dec/eob1/common/font.c	
+loadGame	eob2		derived/dec/eob2/start/ovl08.c
+loadGameFromMenu	differs	derived/dec/eob1/eob/ovl04.c	derived/dec/eob2/start/ovl08.c
+loadImage	differs	derived/dec/eob1/common/image.c	derived/dec/eob2/start/seg41.c
+loadItemDefs	differs	derived/dec/eob1/eob/ovl03.c	derived/dec/eob2/start/ovl06.c
+loadItemShapes	differs	derived/dec/eob1/eob/ovl03.c	derived/dec/eob2/start/ovl06.c
+loadItemTypes	same	derived/dec/eob1/eob/ovl03.c	derived/dec/eob2/start/ovl06.c
+loadItemsAndDecorationsShapes	differs	derived/dec/eob1/eob/ovl03.c	derived/dec/eob2/start/ovl06.c
+loadLbm	eob2		derived/dec/eob2/start/seg43.c
+loadLevel	differs	derived/dec/eob1/eob/ovl04.c	derived/dec/eob2/start/ovl07.c
+loadLevelTimersAndMonsters	eob2		derived/dec/eob2/start/ovl07.c
+loadMonsterDecoration	eob2		derived/dec/eob2/start/ovl07.c
+loadMonsterProperties	eob2		derived/dec/eob2/start/ovl07.c
+loadMonsterShapes1	differs	derived/dec/eob1/eob/ovl04.c	derived/dec/eob2/start/ovl07.c
+loadMonsterShapes2	differs	derived/dec/eob1/eob/ovl04.c	derived/dec/eob2/start/ovl07.c
+loadMonsterShapes3	differs	derived/dec/eob1/eob/ovl04.c	derived/dec/eob2/start/ovl07.c
+loadMouseShape	differs	derived/dec/eob1/eob/ovl03.c	derived/dec/eob2/start/ovl06.c
+loadOverlay	eob2		derived/port/eob2/start/seg67.c
+loadResident	same	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+loadShapeSetBitmap	differs	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/start/seg04.c
+loadSoundData	differs	derived/dec/eob1/eob/seg20.c	derived/dec/eob2/start/seg23.c
+loadTransferFile	eob2		derived/dec/eob2/start/ovl11.c
+loadVcnData	differs	derived/dec/eob1/eob/ovl04.c	derived/dec/eob2/start/ovl07.c
+longWidth	same	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/start/seg04.c
+lzwCode12	eob1	derived/port/eob1/common/decode.c	
+lzwCode14	eob1	derived/port/eob1/common/decode.c	
+magicDamageMonster	eob1	derived/dec/eob1/eob/seg05.c	
+magicObjectDamageHit	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+magicObjectStatusHit	eob2		derived/dec/eob2/start/seg11.c
+main	differs	derived/dec/eob1/eob/seg03.c	derived/dec/eob2/setup/setup.c
+mainMenu	differs	derived/dec/eob1/eob/ovl03.c	derived/dec/eob2/start/ovl06.c
+makeCharacterTimersAbsolute	same	derived/dec/eob1/eob/ovl04.c	derived/dec/eob2/start/ovl08.c
+makeCharacterTimersRelative	same	derived/dec/eob1/eob/ovl04.c	derived/dec/eob2/start/ovl08.c
+makeName	eob1	derived/dec/eob1/eob/seg04.c	
+makeShapeGlow	eob2		derived/port/eob2/start/seg21.c
+maxHitpoints	eob1	derived/dec/eob1/eob/seg06.c	
+mcga_buildOverlay	eob1	derived/port/eob1/mcga/driver.c	
+mcga_clearScreen	eob1	derived/port/eob1/mcga/driver.c	
+mcga_copyBlock	eob1	derived/port/eob1/mcga/driver.c	
+mcga_copyPage	eob1	derived/port/eob1/mcga/driver.c	
+mcga_drawBox	eob1	derived/port/eob1/mcga/driver.c	
+mcga_drawIcon	eob1	derived/port/eob1/mcga/driver.c	
+mcga_drawLine	eob1	derived/port/eob1/mcga/driver.c	
+mcga_drawShape	eob1	derived/port/eob1/mcga/driver.c	
+mcga_drawShapeBlended	eob1	derived/port/eob1/mcga/driver.c	
+mcga_drawShapeBlendedFlipped	eob1	derived/port/eob1/mcga/driver.c	
+mcga_drawShapeFlipped	eob1	derived/port/eob1/mcga/driver.c	
+mcga_drawShapeRemapped	eob1	derived/port/eob1/mcga/driver.c	
+mcga_drawShapeRemappedFlipped	eob1	derived/port/eob1/mcga/driver.c	
+mcga_drawTile	eob1	derived/port/eob1/mcga/driver.c	
+mcga_encodeShape	eob1	derived/port/eob1/mcga/driver.c	
+mcga_encodeShapeAlloc	eob1	derived/port/eob1/mcga/driver.c	
+mcga_fillRect	eob1	derived/port/eob1/mcga/driver.c	
+mcga_getPixel	eob1	derived/port/eob1/mcga/driver.c	
+mcga_getRegion	eob1	derived/port/eob1/mcga/driver.c	
+mcga_link	eob1	derived/port/eob1/mcga/driver.c	
+mcga_printText	eob1	derived/port/eob1/mcga/driver.c	
+mcga_putRegion	eob1	derived/port/eob1/mcga/driver.c	
+mcga_regionSize	eob1	derived/port/eob1/mcga/driver.c	
+mcga_restoreDriverState	eob1	derived/port/eob1/mcga/driver.c	
+mcga_restoreRegion	eob1	derived/port/eob1/mcga/driver.c	
+mcga_saveDriverState	eob1	derived/port/eob1/mcga/driver.c	
+mcga_saveRegion	eob1	derived/port/eob1/mcga/driver.c	
+mcga_setClip	eob1	derived/port/eob1/mcga/driver.c	
+mcga_setPalette	eob1	derived/port/eob1/mcga/driver.c	
+mcga_setPixel	eob1	derived/port/eob1/mcga/driver.c	
+mcga_slot17	eob1	derived/port/eob1/mcga/driver.c	
+mcga_slot19	eob1	derived/port/eob1/mcga/driver.c	
+mcga_slot20	eob1	derived/port/eob1/mcga/driver.c	
+mcga_slot24	eob1	derived/port/eob1/mcga/driver.c	
+mcga_slot26	eob1	derived/port/eob1/mcga/driver.c	
+mcga_slot34	eob1	derived/port/eob1/mcga/driver.c	
+mcga_slot37	eob1	derived/port/eob1/mcga/driver.c	
+mcga_storeVcn	eob1	derived/port/eob1/mcga/driver.c	
+memAlloc	differs	derived/dec/eob1/common/memory.c	derived/dec/eob2/start/seg25.c
+memAllocError	eob2		derived/dec/eob2/start/seg32.c
+memError	eob1	derived/dec/eob1/common/memory.c	
+memFree	same	derived/dec/eob1/common/memory.c	derived/dec/eob2/start/seg25.c
+memMaxFree	differs	derived/dec/eob1/common/memory.c	derived/dec/eob2/start/seg25.c
+memRealloc	same	derived/dec/eob1/common/memory.c	derived/dec/eob2/start/seg25.c
+memorizePrayMenuPrintString	differs	derived/dec/eob1/eob/ovl02.c	derived/dec/eob2/start/ovl04.c
+messageDialog	eob2		derived/dec/eob2/start/seg10.c
+mga_buildOverlay	eob2		derived/port/eob2/mga/driver.c
+mga_clearScreen	eob2		derived/port/eob2/mga/driver.c
+mga_colorMap	eob2		derived/port/eob2/mga/driver.c
+mga_copyBlock	eob2		derived/port/eob2/mga/driver.c
+mga_copyPage	eob2		derived/port/eob2/mga/driver.c
+mga_copyRegion	eob2		derived/port/eob2/mga/driver.c
+mga_createFadeTable	eob2		derived/port/eob2/mga/driver.c
+mga_drawBlendedFlipped	eob2		derived/port/eob2/mga/driver.c
+mga_drawBlendedRemapFlipped	eob2		derived/port/eob2/mga/driver.c
+mga_drawBlendedRemapped	eob2		derived/port/eob2/mga/driver.c
+mga_drawBox	eob2		derived/port/eob2/mga/driver.c
+mga_drawIcon	eob2		derived/port/eob2/mga/driver.c
+mga_drawLine	eob2		derived/port/eob2/mga/driver.c
+mga_drawShape	eob2		derived/port/eob2/mga/driver.c
+mga_drawShapeBlended	eob2		derived/port/eob2/mga/driver.c
+mga_drawShapeFlipped	eob2		derived/port/eob2/mga/driver.c
+mga_drawShapeLevel	eob2		derived/port/eob2/mga/driver.c
+mga_drawShapeRemapFlipped	eob2		derived/port/eob2/mga/driver.c
+mga_drawShapeRemapped	eob2		derived/port/eob2/mga/driver.c
+mga_enableShapeBackgroundFading	eob2		derived/port/eob2/mga/driver.c
+mga_encodeShape	eob2		derived/port/eob2/mga/driver.c
+mga_encodeShapeAlloc	eob2		derived/port/eob2/mga/driver.c
+mga_fillRect	eob2		derived/port/eob2/mga/driver.c
+mga_getPixel	eob2		derived/port/eob2/mga/driver.c
+mga_getRegion	eob2		derived/port/eob2/mga/driver.c
+mga_link	eob2		derived/port/eob2/mga/driver.c
+mga_printText	eob2		derived/port/eob2/mga/driver.c
+mga_putRegion	eob2		derived/port/eob2/mga/driver.c
+mga_regionSize	eob2		derived/port/eob2/mga/driver.c
+mga_restoreDriverState	eob2		derived/port/eob2/mga/driver.c
+mga_restoreRegion	eob2		derived/port/eob2/mga/driver.c
+mga_saveDriverState	eob2		derived/port/eob2/mga/driver.c
+mga_saveRegion	eob2		derived/port/eob2/mga/driver.c
+mga_scaleShapeStep	eob2		derived/port/eob2/mga/driver.c
+mga_setClip	eob2		derived/port/eob2/mga/driver.c
+mga_setFadeTable	eob2		derived/port/eob2/mga/driver.c
+mga_setPalette	eob2		derived/port/eob2/mga/driver.c
+mga_setPixel	eob2		derived/port/eob2/mga/driver.c
+mga_setShapeFadingLevel	eob2		derived/port/eob2/mga/driver.c
+mga_slot24	eob2		derived/port/eob2/mga/driver.c
+mga_slot25	eob2		derived/port/eob2/mga/driver.c
+mga_slot30	eob2		derived/port/eob2/mga/driver.c
+mga_slot45	eob2		derived/port/eob2/mga/driver.c
+mga_slot50	eob2		derived/port/eob2/mga/driver.c
+mga_storeVcn	eob2		derived/port/eob2/mga/driver.c
+minHitpoints	eob1	derived/dec/eob1/eob/seg06.c	
+modifyMenu	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+modifyScreenDim	differs	derived/dec/eob1/common/text.c	derived/dec/eob2/start/seg46.c
+modifyStat	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+monsterAttackHitTest	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+monsterCanAttackFromPos	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+monsterCastSpell	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+monsterCloseAttack	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+monsterCloseAttackHit	eob2		derived/dec/eob2/start/seg05.c
+monsterFlee	eob2		derived/dec/eob2/start/seg05.c
+monsterHalvesWeaponDamage	eob1	derived/dec/eob1/eob/seg10.c	
+monsterSaveReduceDamage	eob1	derived/dec/eob1/eob/seg11.c	
+morePrompt	eob2		derived/dec/eob2/start/seg55.c
+mouseEventHandler	eob2		derived/port/eob2/start/seg60.c
+mouseHandler	eob1	derived/port/eob1/common/mouse.c	
+mouseInRect	same	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/start/seg04.c
+mouseMoveTo	eob1	derived/port/eob1/eob/seg47.c	
+mouseWithinRect	differs	derived/port/eob1/common/mouse.c	derived/port/eob2/start/seg60.c
+moveMouse	differs	derived/port/eob1/eob/seg47.c	derived/port/eob2/start/seg66.c
+moveParty	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+multiDriveOff	same	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+multiDriveOn	same	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+nameIs	same	derived/port/eob1/common/loaddrv.c	derived/port/eob2/start/seg67.c
+neutralizePoison	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+nextLine	eob1	derived/port/eob1/tga/driver.c	
+noop1	differs	derived/dec/eob1/eob/seg10.c	derived/dec/eob2/start/seg10.c
+noop2	differs	derived/dec/eob1/eob/seg10.c	derived/dec/eob2/start/seg10.c
+normalizeEsDi	same	derived/port/eob1/common/decode.c	derived/port/eob2/start/seg71.c
+npcDialogue0	differs	derived/dec/eob1/eob/ovl06.c	derived/dec/eob2/start/ovl09.c
+npcDialogue1	differs	derived/dec/eob1/eob/ovl06.c	derived/dec/eob2/start/ovl09.c
+npcDialogue1Cure	eob1	derived/dec/eob1/eob/ovl06.c	
+npcDialogue1Keirgar	eob1	derived/dec/eob1/eob/ovl06.c	
+npcDialogue1Prince	eob1	derived/dec/eob1/eob/ovl06.c	
+npcDialogue2	differs	derived/dec/eob1/eob/ovl06.c	derived/dec/eob2/start/ovl09.c
+npcDialogue3	eob1	derived/dec/eob1/eob/ovl06.c	
+npcDialogue4	eob1	derived/dec/eob1/eob/ovl06.c	
+npcDialogue5	eob1	derived/dec/eob1/eob/ovl06.c	
+npcDialogue6	eob1	derived/dec/eob1/eob/ovl06.c	
+npcDialogue7	eob1	derived/dec/eob1/eob/ovl06.c	
+npcJoinDialogue	differs	derived/dec/eob1/eob/ovl06.c	derived/dec/eob2/start/ovl09.c
+npcSequence	differs	derived/dec/eob1/eob/ovl06.c	derived/dec/eob2/start/ovl09.c
+oeob_calcAndInflictCharDamage	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+oeob_callSubroutine	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+oeob_changeDirection	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+oeob_closeDoor	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+oeob_createItem_v1	eob1	derived/dec/eob1/eob/seg13.c	
+oeob_createItem_v2	eob2		derived/dec/eob2/start/seg14.c
+oeob_delay	eob2		derived/dec/eob2/start/seg14.c
+oeob_deleteItem	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+oeob_dialogue	eob2		derived/dec/eob2/start/seg14.c
+oeob_drawScene	eob2		derived/dec/eob2/start/seg14.c
+oeob_end	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+oeob_eval_v1	eob1	derived/dec/eob1/eob/seg13.c	
+oeob_eval_v2	eob2		derived/dec/eob2/start/seg14.c
+oeob_identifyItems	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+oeob_increasePartyExperience	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+oeob_jump	same	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+oeob_launchObject	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+oeob_loadNewLevelOrMonsters	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+oeob_modifyCharacterHitPoints	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+oeob_moveInventoryItemToBlock	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+oeob_movePartyOrObject	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+oeob_openDoor	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+oeob_playSoundEffect	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+oeob_printMessage_v1	eob1	derived/dec/eob1/eob/seg13.c	
+oeob_printMessage_v2	eob2		derived/dec/eob2/start/seg14.c
+oeob_removeFlags	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+oeob_replaceMonster	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+oeob_returnFromSubroutine	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+oeob_sequence	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+oeob_setFlags	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+oeob_setWallType	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+oeob_specialEvent	eob2		derived/dec/eob2/start/seg14.c
+oeob_toggleWallState	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+onOffString	same	derived/dec/eob1/eob/ovl02.c	derived/dec/eob2/start/ovl04.c
+openBox	eob2		derived/dec/eob2/setup/setup.c
+openCloseDoor	eob2		derived/dec/eob2/start/seg14.c
+openDoor	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+openError	differs	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+openErrorExit	eob2		derived/dec/eob2/start/seg19.c
+openIffFile	eob2		derived/dec/eob2/start/seg35.c
+openingCredits	eob1	derived/dec/eob1/intro/ovl01.c	
+orb	eob1	derived/dec/eob1/intro/ovl01.c	
+orderActive	eob1	derived/port/eob1/start/probes.c	
+outOfMemory	eob2		derived/dec/eob2/start/seg32.c
+outSh	eob2		derived/port/eob2/xga/driver.c
+ovrInterrupt	eob1	derived/port/eob1/common/mouse.c	
+packLevelTempData	differs	derived/dec/eob1/eob/ovl04.c	derived/dec/eob2/start/ovl08.c
+pageEven	differs	derived/dec/eob1/common/page.c	derived/dec/eob2/start/seg33.c
+pageOdd	differs	derived/dec/eob1/common/page.c	derived/dec/eob2/start/seg33.c
+pakFind	differs	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+parkCursor	eob2		derived/dec/eob2/setup/setup.c
+peekB	eob1	derived/port/eob1/eob/seg23.c	
+peekPlayback	differs	derived/port/eob1/common/keyboard.c	derived/port/eob2/start/seg62.c
+placeMonster	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+planarToChunky	eob2		derived/dec/eob2/start/seg43.c
+playFinale	differs	derived/dec/eob1/eob/ovl06.c	derived/dec/eob2/start/ovl13.c
+playFinaleCredits	eob2		derived/dec/eob2/start/ovl13.c
+playSound	eob1	derived/dec/eob1/intro/ovl01.c	
+playSoundEffect	differs	derived/dec/eob1/eob/seg20.c	derived/dec/eob2/start/seg23.c
+plotPair	eob2		derived/port/eob2/xga/driver.c
+pointInRect	same	derived/dec/eob1/eob/seg15.c	derived/dec/eob2/start/seg16.c
+pokeB	eob1	derived/port/eob1/eob/seg23.c	
+posWithinRect	differs	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/start/seg04.c
+prepareForNewPartyMember	differs	derived/dec/eob1/eob/ovl06.c	derived/dec/eob2/start/ovl09.c
+prepareSpecialScene	eob2		derived/dec/eob2/start/ovl09.c
+prependButton	eob1	derived/dec/eob1/eob/seg17.c	
+pressButton	differs	derived/dec/eob1/eob/seg17.c	derived/dec/eob2/start/seg26.c
+printCentered	eob2		derived/dec/eob2/setup/setup.c
+printDebug	differs	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/start/seg04.c
+printDialogueText	differs	derived/dec/eob1/eob/ovl06.c	derived/dec/eob2/start/ovl09.c
+printDos	eob2		derived/port/eob2/start/seg57.c
+printFullItemName	differs	derived/dec/eob1/eob/seg08.c	derived/dec/eob2/start/seg08.c
+printInt	differs	derived/dec/eob1/eob/seg37.c	derived/dec/eob2/start/seg38.c
+printLine	eob1	derived/dec/eob1/common/text.c	
+printLong	differs	derived/dec/eob1/eob/seg43.c	derived/dec/eob2/start/seg44.c
+printMemInfo	differs	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/start/seg04.c
+printMessage	eob1	derived/dec/eob1/common/text.c	
+printMessageNum	eob1	derived/dec/eob1/common/text.c	
+printName	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+printNum	eob2		derived/dec/eob2/start/seg55.c
+printShadedInt	differs	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/start/seg04.c
+printShadedText	same	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/start/seg04.c
+printSpellFailed	eob2		derived/dec/eob2/start/seg12.c
+printStats	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+printText	eob2		derived/dec/eob2/start/seg55.c
+printWarning	differs	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/start/seg04.c
+printWarningCantGo	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+probeCrtc	eob1	derived/port/eob1/start/probes.c	
+processButtonClick	same	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+processButtonList	differs	derived/dec/eob1/eob/seg18.c	derived/dec/eob2/start/seg37.c
+processDoorSwitch	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+processFaceMenuSelection	same	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+processInput	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+processKeyboardInput	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+projectileWeaponAttack	differs	derived/dec/eob1/eob/seg11.c	derived/dec/eob2/start/seg11.c
+putChar	eob1	derived/port/eob1/start/probes.c	
+putHandItem	differs	derived/dec/eob1/eob/seg10.c	derived/dec/eob2/start/seg10.c
+putString	eob1	derived/dec/eob1/start/start.c	
+putStringAttr	eob2		derived/dec/eob2/setup/setup.c
+queueInput	differs	derived/port/eob1/common/keyboard.c	derived/port/eob2/start/seg62.c
+queueKey	differs	derived/port/eob1/common/keyboard.c	derived/port/eob2/start/seg62.c
+queueMouseButtons	differs	derived/port/eob1/common/keyboard.c	derived/port/eob2/start/seg62.c
+queueSoundEffect	eob1	derived/dec/eob1/eob/seg20.c	
+queueSoundEffectHere	eob1	derived/dec/eob1/eob/seg20.c	
+quit	eob1	derived/dec/eob1/eob/seg04.c	
+quitGame	eob1	derived/dec/eob1/eob/seg03.c	
+raceSexMenu	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+ramTop	eob1	derived/port/eob1/eob/seg23.c	
+randRange	differs	derived/dec/eob1/common/random.c	derived/dec/eob2/start/seg39.c
+rcrStc	eob1	derived/port/eob1/cga/driver.c	
+rdW	eob1	derived/port/eob1/cga/driver.c	
+readAllTicks	eob1	derived/port/eob1/eob/seg51.c	
+readChar	eob2		derived/dec/eob2/start/seg55.c
+readFile	differs	derived/dec/eob1/common/image.c	derived/dec/eob2/start/seg41.c
+readFileLong	same	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/start/seg04.c
+readIffChunk	eob2		derived/dec/eob2/start/seg35.c
+readKey	eob2		derived/dec/eob2/setup/setup.c
+readResident	same	derived/dec/eob1/common/file.c	derived/dec/eob2/start/seg31.c
+recalcArmorClass	differs	derived/dec/eob1/eob/seg11.c	derived/dec/eob2/start/seg11.c
+recordOrPlayInput	differs	derived/port/eob1/common/keyboard.c	derived/port/eob2/start/seg62.c
+releaseButton	differs	derived/dec/eob1/eob/seg17.c	derived/dec/eob2/start/seg26.c
+releaseButtons	same	derived/dec/eob1/eob/ovl02.c	derived/dec/eob2/start/ovl04.c
+releaseDecorations	differs	derived/dec/eob1/eob/ovl04.c	derived/dec/eob2/start/ovl07.c
+releaseDoorShapes	same	derived/dec/eob1/eob/ovl04.c	derived/dec/eob2/start/ovl07.c
+releaseMonsterShapes	differs	derived/dec/eob1/eob/ovl04.c	derived/dec/eob2/start/ovl07.c
+reloadWeaponSlot	differs	derived/dec/eob1/eob/seg11.c	derived/dec/eob2/start/seg11.c
+relocateSoundBank	differs	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+removeAllCharacterEffects	eob2		derived/dec/eob2/start/seg12.c
+removeCharacterEffect	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+removeCharacterFromParty	differs	derived/dec/eob1/eob/seg10.c	derived/dec/eob2/start/seg10.c
+removeMagicWeaponItem	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+repMovsb	eob2		derived/port/eob2/mga/driver.c
+repMovsw	same	derived/port/eob1/cga/driver.c	derived/port/eob2/mga/driver.c
+repStosb	same	derived/port/eob1/mcga/driver.c	derived/port/eob2/mga/driver.c
+repStosw	same	derived/port/eob1/cga/driver.c	derived/port/eob2/mga/driver.c
+replaceMonster	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+repneScasb0	same	derived/port/eob1/cga/driver.c	derived/port/eob2/mga/driver.c
+restCheckMonsters	differs	derived/dec/eob1/eob/ovl07.c	derived/dec/eob2/start/ovl05.c
+restParty	differs	derived/dec/eob1/eob/ovl07.c	derived/dec/eob2/start/ovl05.c
+restParty_displayWarning	eob2		derived/dec/eob2/start/ovl05.c
+restParty_npc	eob2		derived/dec/eob2/start/ovl05.c
+restoreAfterSpecialScene	eob2		derived/dec/eob2/start/ovl09.c
+restoreBlockTempData	differs	derived/dec/eob1/eob/ovl04.c	derived/dec/eob2/start/ovl08.c
+restoreCampBackground	eob1	derived/dec/eob1/eob/ovl02.c	
+restorePlayField	eob2		derived/dec/eob2/start/seg10.c
+restoreTextBox	eob2		derived/dec/eob2/start/seg10.c
+restoreTextLines	eob2		derived/dec/eob2/start/ovl04.c
+resurrectionSelectDialogue	differs	derived/dec/eob1/eob/ovl06.c	derived/dec/eob2/start/ovl09.c
+ripCharacterItem	differs	derived/dec/eob1/eob/seg08.c	derived/dec/eob2/start/seg08.c
+rol8	eob2		derived/port/eob2/xga/driver.c
+rollDice	differs	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/start/seg04.c
+rollHitpoints	eob1	derived/dec/eob1/eob/seg06.c	
+rollStat	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+ror8	eob2		derived/port/eob2/xga/driver.c
+rowOfs	eob1	derived/port/eob1/cga/driver.c	
+rowWipeTransition	eob1	derived/dec/eob1/intro/ovl01.c	
+runDialogue	differs	derived/dec/eob1/eob/ovl06.c	derived/dec/eob2/start/ovl09.c
+runGame	differs	derived/dec/eob1/eob/seg01.c	derived/dec/eob2/start/seg03.c
+runIntro	differs	derived/dec/eob1/intro/ovl01.c	derived/dec/eob2/start/ovl12.c
+runLevelScript	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+runMemorizePrayMenu	differs	derived/dec/eob1/eob/ovl02.c	derived/dec/eob2/start/ovl04.c
+runSaveMenu	eob2		derived/dec/eob2/start/ovl08.c
+runSequence	eob2		derived/dec/eob2/start/ovl09.c
+runTextDialogue	eob2		derived/dec/eob2/start/ovl09.c
+saveCampBackground	eob1	derived/dec/eob1/eob/ovl02.c	
+saveGame	differs	derived/dec/eob1/eob/ovl04.c	derived/dec/eob2/start/ovl08.c
+savingThrowReduceDamage	eob2		derived/dec/eob2/start/seg11.c
+scaleEmit	eob2		derived/port/eob2/xga/driver.c
+scaleEntry	eob2		derived/port/eob2/xga/driver.c
+scaleLine	eob1	derived/port/eob1/eob/seg21.c	
+scaleShape	differs	derived/port/eob1/eob/seg21.c	derived/dec/eob2/start/ovl01.c
+scaleShapeCga	eob1	derived/port/eob1/eob/seg21.c	
+scaleShapeEga	eob1	derived/port/eob1/eob/seg21.c	
+scanBytes	same	derived/port/eob1/common/keyboard.c	derived/port/eob2/start/seg62.c
+scanWords	same	derived/port/eob1/common/keyboard.c	derived/port/eob2/start/seg62.c
+scribeScrollDialogue	differs	derived/dec/eob1/eob/ovl02.c	derived/dec/eob2/start/ovl04.c
+scrollTextBox	eob2		derived/dec/eob2/start/seg55.c
+selectCharacterDialogue	differs	derived/dec/eob1/eob/ovl02.c	derived/dec/eob2/start/ovl04.c
+selectCharactersMenu	eob2		derived/dec/eob2/start/ovl11.c
+selectSaveSlotDialogue	eob2		derived/dec/eob2/start/ovl08.c
+seq_kheldran	eob2		derived/dec/eob2/start/ovl09.c
+seq_nightmare	eob2		derived/dec/eob2/start/ovl09.c
+seq_portal	differs	derived/dec/eob1/eob/ovl06.c	derived/dec/eob2/start/ovl09.c
+seq_xdeath	eob1	derived/dec/eob1/eob/ovl06.c	
+setAttr	eob2		derived/dec/eob2/setup/setup.c
+setBlockMonsterDirection	eob2		derived/dec/eob2/start/seg05.c
+setButtonHook	same	derived/dec/eob1/eob/seg18.c	derived/dec/eob2/start/seg37.c
+setCharEventTimer	same	derived/dec/eob1/eob/seg14.c	derived/dec/eob2/start/seg15.c
+setCurPage	eob2		derived/dec/eob2/start/seg45.c
+setDacAll	eob1	derived/port/eob1/intro/seg04.c	
+setDecodeBuf	differs	derived/dec/eob1/common/image.c	derived/dec/eob2/start/seg41.c
+setDoorShapeDim	differs	derived/dec/eob1/eob/ovl05.c	derived/dec/eob2/start/ovl01.c
+setDriverStateBuf	differs	derived/port/eob1/common/mouse.c	derived/port/eob2/start/seg60.c
+setFont	differs	derived/dec/eob1/common/font.c	derived/dec/eob2/start/seg50.c
+setHandItem	differs	derived/dec/eob1/eob/seg01.c	derived/dec/eob2/start/seg03.c
+setItemPosition	differs	derived/dec/eob1/eob/seg08.c	derived/dec/eob2/start/seg08.c
+setKeyDownBit	differs	derived/port/eob1/common/keyboard.c	derived/port/eob2/start/seg62.c
+setLevelShapesDim	differs	derived/dec/eob1/eob/ovl05.c	derived/dec/eob2/start/ovl01.c
+setMaxStats	same	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl03.c
+setMoreText	eob2		derived/dec/eob2/start/seg55.c
+setMouseCursor	differs	derived/port/eob1/eob/seg45.c	derived/port/eob2/start/seg64.c
+setMousePos	differs	derived/port/eob1/eob/seg47.c	derived/port/eob2/start/seg66.c
+setPalette	eob2		derived/dec/eob2/start/seg47.c
+setPaletteColor	eob2		derived/dec/eob2/start/seg47.c
+setScreenDim	differs	derived/dec/eob1/common/dim.c	derived/dec/eob2/start/seg30.c
+setSoundByte	differs	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+setSpellEventTimer	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+setStatLimits	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+setStateBit	eob2		derived/dec/eob2/start/seg52.c
+setTextDim	differs	derived/dec/eob1/common/text.c	derived/dec/eob2/start/seg55.c
+setUpdateCharNum	differs	derived/dec/eob1/eob/seg10.c	derived/dec/eob2/start/seg10.c
+setVcnColorMaps	same	derived/port/eob1/eob/seg21.c	derived/port/eob2/start/seg21.c
+setVideoMode	differs	derived/dec/eob1/common/video.c	derived/dec/eob2/start/seg54.c
+setWeaponSlotStatus	same	derived/dec/eob1/eob/seg14.c	derived/dec/eob2/start/seg15.c
+setupCharacterTimers	same	derived/dec/eob1/eob/seg14.c	derived/dec/eob2/start/seg15.c
+setupGameScreen	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+setupGuiColors	differs	derived/dec/eob1/eob/ovl03.c	derived/dec/eob2/start/ovl06.c
+setupTextField	eob2		derived/dec/eob2/start/ovl09.c
+setupTimer	same	derived/dec/eob1/eob/seg14.c	derived/dec/eob2/start/seg15.c
+setw332b	eob2		derived/port/eob2/xga/driver.c
+shapeClip0	differs	derived/port/eob1/cga/driver.c	derived/port/eob2/mga/driver.c
+shapeDraw	eob1	derived/port/eob1/cga/driver.c	
+shapeDraw0	differs	derived/port/eob1/mcga/driver.c	derived/port/eob2/mga/driver.c
+shapeDraw1	differs	derived/port/eob1/mcga/driver.c	derived/port/eob2/mga/driver.c
+shapeDraw1Flipped	differs	derived/port/eob1/mcga/driver.c	derived/port/eob2/mga/driver.c
+shapeFlipped	eob1	derived/port/eob1/cga/driver.c	
+shapeStart	differs	derived/port/eob1/mcga/driver.c	derived/port/eob2/mga/driver.c
+shl16	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+showEnteringGameText	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl03.c
+showMouse	differs	derived/port/eob1/common/mousecur.c	derived/port/eob2/start/seg65.c
+showMouseCore	differs	derived/port/eob1/common/mousecur.c	derived/port/eob2/start/seg65.c
+showMouseInDim	eob2		derived/dec/eob2/start/seg56.c
+showSelectBoxText	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+shr16	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+shrCl	eob1	derived/port/eob1/tga/driver.c	
+shutdownKeyboard	differs	derived/port/eob1/common/keyboard.c	derived/port/eob2/start/seg62.c
+shutdownMouse	differs	derived/port/eob1/common/mouse.c	derived/port/eob2/start/seg60.c
+shutdownSound	eob2		derived/dec/eob2/start/seg23.c
+shutdownSystem	eob2		derived/dec/eob2/start/seg49.c
+shutdownTimer	same	derived/port/eob1/eob/seg51.c	derived/port/eob2/start/seg70.c
+signOf	eob1	derived/dec/eob1/intro/ovl01.c	
+simpleMenu_countItems	same	derived/dec/eob1/eob/seg15.c	derived/dec/eob2/start/seg16.c
+simpleMenu_flashSelection	same	derived/dec/eob1/eob/seg15.c	derived/dec/eob2/start/seg16.c
+simpleMenu_getMenuItem	same	derived/dec/eob1/eob/seg15.c	derived/dec/eob2/start/seg16.c
+simpleMenu_process	differs	derived/dec/eob1/eob/seg15.c	derived/dec/eob2/start/seg16.c
+simpleMenu_setup	differs	derived/dec/eob1/eob/seg15.c	derived/dec/eob2/start/seg16.c
+skipEnd	same	derived/port/eob1/cga/driver.c	derived/port/eob2/mga/driver.c
+skipRuns	eob1	derived/port/eob1/tga/driver.c	
+skipStart	same	derived/port/eob1/cga/driver.c	derived/port/eob2/mga/driver.c
+skipStrings	differs	derived/dec/eob1/eob/seg10.c	derived/dec/eob2/start/seg10.c
+snd_playSoundEffect	eob2		derived/dec/eob2/start/seg23.c
+snd_processEnvironmentalSound	eob2		derived/dec/eob2/start/seg18.c
+snd_updateEnvironmentalSfx	eob2		derived/dec/eob2/start/seg18.c
+sortCharacterSpellList	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+soundBank	differs	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+soundTimerHook	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+sparkEffectDefensive	same	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+sparkEffectOffensive	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+speakerInit	differs	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+speakerPlay	differs	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+speakerShutdown	same	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+speakerTimerHandler	differs	derived/port/eob1/eob/code.c	derived/port/eob2/start/code.c
+specialWallAction	differs	derived/dec/eob1/eob/seg13.c	derived/dec/eob2/start/seg14.c
+spellEnd_aid	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellEnd_armor	eob1	derived/dec/eob1/eob/seg12.c	
+spellEnd_bless	eob1	derived/dec/eob1/eob/seg12.c	
+spellEnd_detectMagic	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellEnd_fireball	same	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellEnd_flameArrow	eob1	derived/dec/eob1/eob/seg12.c	
+spellEnd_flameStrike	same	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellEnd_haste	eob1	derived/dec/eob1/eob/seg12.c	
+spellEnd_holdMonster	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellEnd_holdPerson	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellEnd_iceStorm	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellEnd_invisibility	eob1	derived/dec/eob1/eob/seg12.c	
+spellEnd_lightningBolt	same	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellEnd_magicMissile	same	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellEnd_magicalVestment	eob1	derived/dec/eob1/eob/seg12.c	
+spellEnd_melfsAcidArrow	same	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellEnd_monster_causeCritical	eob2		derived/dec/eob2/start/seg13.c
+spellEnd_monster_deathSpell	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellEnd_monster_disintegrate	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellEnd_monster_fireball1	eob2		derived/dec/eob2/start/seg13.c
+spellEnd_monster_fireball2	eob2		derived/dec/eob2/start/seg13.c
+spellEnd_monster_fleshToStone	eob2		derived/dec/eob2/start/seg13.c
+spellEnd_monster_lightningBolt	same	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellEnd_prayer	eob1	derived/dec/eob1/eob/seg12.c	
+spellEnd_protectionFromEvil	eob1	derived/dec/eob1/eob/seg12.c	
+spellEnd_protectionFromEvil10	eob1	derived/dec/eob1/eob/seg12.c	
+spellEnd_shield	eob1	derived/dec/eob1/eob/seg12.c	
+spellEnd_shockGraspFlameBlade	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellEnd_slowPoison	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellEnd_stoneSkin	eob1	derived/dec/eob1/eob/seg12.c	
+spellEnd_trueSeeing	eob2		derived/dec/eob2/start/seg13.c
+spellEnd_vampiricTouch	same	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_aid	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_armor	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_bless	eob1	derived/dec/eob1/eob/seg12.c	
+spellStart_burningHands	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_causeCriticalWounds	same	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_causeLightWounds	same	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_causeSeriousWounds	same	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_cloudKill	eob1	derived/dec/eob1/eob/seg12.c	
+spellStart_coneOfCold	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_createFood	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_cureCriticalWounds	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_cureLightWounds	same	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_cureSeriousWounds	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_detectMagic	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_disintegrate	eob2		derived/dec/eob2/start/seg13.c
+spellStart_dispelMagic	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_fear	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_fireball	same	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_flameArrow	eob1	derived/dec/eob1/eob/seg12.c	
+spellStart_flameBlade	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_flameStrike	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_fleshToStone	eob2		derived/dec/eob2/start/seg13.c
+spellStart_harm	eob2		derived/dec/eob2/start/seg13.c
+spellStart_haste	eob1	derived/dec/eob1/eob/seg12.c	
+spellStart_heal	eob2		derived/dec/eob2/start/seg13.c
+spellStart_holdMonster	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_holdPerson	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_iceStorm	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_improvedIdentify	eob2		derived/dec/eob2/start/seg13.c
+spellStart_invisibility	eob1	derived/dec/eob1/eob/seg12.c	
+spellStart_invisibility10	eob1	derived/dec/eob1/eob/seg12.c	
+spellStart_layOnHands	same	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_lightningBolt	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_magicMissile	same	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_magicalVestment	eob1	derived/dec/eob1/eob/seg12.c	
+spellStart_melfsAcidArrow	same	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_neutralizePoison	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_powerWordStun	eob2		derived/dec/eob2/start/seg13.c
+spellStart_prayer	eob1	derived/dec/eob1/eob/seg12.c	
+spellStart_protFromLightning	eob1	derived/dec/eob1/eob/seg12.c	
+spellStart_protectionFromEvil	eob1	derived/dec/eob1/eob/seg12.c	
+spellStart_protectionFromEvil10	eob1	derived/dec/eob1/eob/seg12.c	
+spellStart_raiseDead	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_removeCurse	eob2		derived/dec/eob2/start/seg13.c
+spellStart_removeParalysis	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_shield	eob1	derived/dec/eob1/eob/seg12.c	
+spellStart_shockingGrasp	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_slayLiving	eob2		derived/dec/eob2/start/seg13.c
+spellStart_slowPoison	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_stinkingCloud	eob1	derived/dec/eob1/eob/seg12.c	
+spellStart_stoneSkin	eob1	derived/dec/eob1/eob/seg12.c	
+spellStart_stoneToFlesh	eob2		derived/dec/eob2/start/seg13.c
+spellStart_trueSeeing	eob2		derived/dec/eob2/start/seg13.c
+spellStart_turnUndead	eob2		derived/dec/eob2/start/seg13.c
+spellStart_vampiricTouch	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg13.c
+spellStart_wallOfForce	eob2		derived/dec/eob2/start/seg13.c
+spellUnused	eob1	derived/dec/eob1/eob/seg12.c	
+spellbookSelectionToSlot	eob2		derived/dec/eob2/start/seg12.c
+spellbookSlotToSelection	eob2		derived/dec/eob2/start/seg12.c
+splitPlanes	eob2		derived/dec/eob2/start/seg43.c
+spreadByte	eob2		derived/port/eob2/xga/driver.c
+startCharGen	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+startGame	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+startSpell	eob2		derived/dec/eob2/start/seg12.c
+startupNew	differs	derived/dec/eob1/eob/seg07.c	derived/dec/eob2/start/seg07.c
+statsAndFacesMenu	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+statusAttack	differs	derived/dec/eob1/eob/seg11.c	derived/dec/eob2/start/seg11.c
+storeAdapter	eob1	derived/port/eob1/start/probes.c	
+storeMemorizedSpells	differs	derived/dec/eob1/eob/ovl02.c	derived/dec/eob2/start/ovl04.c
+subJg	same	derived/port/eob1/mcga/driver.c	derived/port/eob2/mga/driver.c
+swapBytes	same	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/start/seg04.c
+swapLong	eob2		derived/port/eob2/start/seg69.c
+swapMem	same	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/start/seg04.c
+swapWord	eob2		derived/port/eob2/start/seg69.c
+swapb	eob1	derived/port/eob1/cga/driver.c	
+tandyAllocPages	eob1	derived/port/eob1/eob/seg23.c	
+tandyPrepareMem	eob1	derived/port/eob1/eob/seg23.c	
+tandyRestoreMem	eob1	derived/port/eob1/eob/seg23.c	
+testBit	same	derived/dec/eob1/eob/ovl04.c	derived/dec/eob2/start/ovl07.c
+testBlockFlag	eob1	derived/dec/eob1/eob/seg13.c	
+testCharacter	differs	derived/dec/eob1/eob/seg10.c	derived/dec/eob2/start/seg10.c
+textBoxButton	eob2		derived/dec/eob2/start/ovl05.c
+textWidth	eob1	derived/dec/eob1/common/font.c	
+tgaMergeLine	same	derived/port/eob1/eob/seg21.c	derived/port/eob2/start/seg21.c
+tga_buildOverlay	eob1	derived/port/eob1/tga/driver.c	
+tga_clearScreen	eob1	derived/port/eob1/tga/driver.c	
+tga_copyBlock	eob1	derived/port/eob1/tga/driver.c	
+tga_copyPage	eob1	derived/port/eob1/tga/driver.c	
+tga_drawBox	eob1	derived/port/eob1/tga/driver.c	
+tga_drawIcon	eob1	derived/port/eob1/tga/driver.c	
+tga_drawLine	eob1	derived/port/eob1/tga/driver.c	
+tga_drawShape	eob1	derived/port/eob1/tga/driver.c	
+tga_drawShapeBlended	eob1	derived/port/eob1/tga/driver.c	
+tga_drawShapeBlendedFlipped	eob1	derived/port/eob1/tga/driver.c	
+tga_drawShapeFlipped	eob1	derived/port/eob1/tga/driver.c	
+tga_drawShapeRemapped	eob1	derived/port/eob1/tga/driver.c	
+tga_drawShapeRemappedFlipped	eob1	derived/port/eob1/tga/driver.c	
+tga_drawTile	eob1	derived/port/eob1/tga/driver.c	
+tga_encodeShapeAlloc	eob1	derived/port/eob1/tga/driver.c	
+tga_fillRect	eob1	derived/port/eob1/tga/driver.c	
+tga_getPixel	eob1	derived/port/eob1/tga/driver.c	
+tga_getRegion	eob1	derived/port/eob1/tga/driver.c	
+tga_link	eob1	derived/port/eob1/tga/driver.c	
+tga_printText	eob1	derived/port/eob1/tga/driver.c	
+tga_putRegion	eob1	derived/port/eob1/tga/driver.c	
+tga_regionSize	eob1	derived/port/eob1/tga/driver.c	
+tga_restoreDriverState	eob1	derived/port/eob1/tga/driver.c	
+tga_restoreRegion	eob1	derived/port/eob1/tga/driver.c	
+tga_saveDriverState	eob1	derived/port/eob1/tga/driver.c	
+tga_saveRegion	eob1	derived/port/eob1/tga/driver.c	
+tga_setClip	eob1	derived/port/eob1/tga/driver.c	
+tga_setPalette	eob1	derived/port/eob1/tga/driver.c	
+tga_setPixel	eob1	derived/port/eob1/tga/driver.c	
+tga_slot17	eob1	derived/port/eob1/tga/driver.c	
+tga_slot19	eob1	derived/port/eob1/tga/driver.c	
+tga_slot20	eob1	derived/port/eob1/tga/driver.c	
+tga_slot24	eob1	derived/port/eob1/tga/driver.c	
+tga_slot26	eob1	derived/port/eob1/tga/driver.c	
+tga_slot34	eob1	derived/port/eob1/tga/driver.c	
+tga_slot37	eob1	derived/port/eob1/tga/driver.c	
+tga_storeVcn	eob1	derived/port/eob1/tga/driver.c	
+thrownAttack	same	derived/dec/eob1/eob/seg11.c	derived/dec/eob2/start/seg11.c
+tick	eob1	derived/port/eob1/eob/seg51.c	
+timerHandler	eob2		derived/port/eob2/start/seg70.c
+timerProcessCharacterExchange	differs	derived/dec/eob1/eob/seg14.c	derived/dec/eob2/start/seg15.c
+timerProcessDoors	differs	derived/dec/eob1/eob/seg14.c	derived/dec/eob2/start/seg15.c
+timerProcessFlyingObjects	differs	derived/dec/eob1/eob/seg14.c	derived/dec/eob2/start/seg15.c
+timerProcessMonsters	same	derived/dec/eob1/eob/seg14.c	derived/dec/eob2/start/seg15.c
+timerSpecialCharacterUpdate	differs	derived/dec/eob1/eob/seg14.c	derived/dec/eob2/start/seg15.c
+timerUpdateFoodStatus	differs	derived/dec/eob1/eob/seg14.c	derived/dec/eob2/start/seg15.c
+timerUpdateMonsterIdleAnim	differs	derived/dec/eob1/eob/seg14.c	derived/dec/eob2/start/seg15.c
+timerUpdateTeleporters	differs	derived/dec/eob1/eob/seg14.c	derived/dec/eob2/start/seg15.c
+toggleButton	differs	derived/dec/eob1/eob/seg17.c	derived/dec/eob2/start/seg26.c
+toggleWallState	eob2		derived/dec/eob2/start/ovl07.c
+tower	eob1	derived/dec/eob1/intro/ovl01.c	
+transferParty	eob2		derived/dec/eob2/start/ovl11.c
+translateKey	differs	derived/port/eob1/common/keyboard.c	derived/port/eob2/start/seg62.c
+tryMonsterAttackEvasion	differs	derived/dec/eob1/eob/seg10.c	derived/dec/eob2/start/seg10.c
+trySavingThrow	differs	derived/dec/eob1/eob/seg10.c	derived/dec/eob2/start/seg11.c
+tunnel	eob1	derived/dec/eob1/intro/ovl01.c	
+turnFriendlyMonstersHostile	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+turnUndeadAuto	eob1	derived/dec/eob1/eob/seg10.c	
+turnUndeadHit	differs	derived/dec/eob1/eob/seg10.c	derived/dec/eob2/start/seg10.c
+unpackLevelTempData	differs	derived/dec/eob1/eob/ovl04.c	derived/dec/eob2/start/ovl08.c
+unusedMonsterFunc	eob2		derived/dec/eob2/start/seg05.c
+updateAllMonsterDests	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+updateAllMonsterShapes	eob2		derived/dec/eob2/start/seg05.c
+updateBoxFrameHighLight	differs	derived/dec/eob1/eob/seg10.c	derived/dec/eob2/start/seg10.c
+updateFlyingObjectHitTest	differs	derived/dec/eob1/eob/seg14.c	derived/dec/eob2/start/seg15.c
+updateHighlight	eob2		derived/dec/eob2/start/ovl11.c
+updateMagicShapes	same	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+updateMonsterAttackMode	same	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+updateMonsterDest	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+updateMonsterFollowPath	same	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+updateMonsterShapes	eob1	derived/dec/eob1/eob/seg05.c	
+updateMonsterTryCloseAttack	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+updateMonsterTryDistanceAttack	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+updateMonsters	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+updateMonstersSpellStatus	same	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+updateMonstersStraying	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+updateMoveMonster	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+updateObjectFlight	differs	derived/dec/eob1/eob/seg14.c	derived/dec/eob2/start/seg15.c
+updateRestTime	differs	derived/dec/eob1/eob/ovl07.c	derived/dec/eob2/start/ovl05.c
+updateSaveSlotsList	eob2		derived/dec/eob2/start/ovl08.c
+updateScriptTimers	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg14.c
+updateStepScriptCall	eob2		derived/dec/eob2/start/seg05.c
+updateTimers	differs	derived/dec/eob1/eob/seg14.c	derived/dec/eob2/start/seg15.c
+updateUsedCharacterHandItem	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+updateWallOfForceTimers	eob2		derived/dec/eob2/start/seg15.c
+useHorn	eob2		derived/dec/eob2/start/seg08.c
+useMagicBookOrSymbol	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+useMagicScroll	differs	derived/dec/eob1/eob/seg12.c	derived/dec/eob2/start/seg12.c
+usePotion	differs	derived/dec/eob1/eob/seg08.c	derived/dec/eob2/start/seg08.c
+useSlotWeapon	differs	derived/dec/eob1/eob/seg11.c	derived/dec/eob2/start/seg11.c
+useWand	differs	derived/dec/eob1/eob/seg08.c	derived/dec/eob2/start/seg08.c
+validateInventorySlotForItem	differs	derived/dec/eob1/eob/seg08.c	derived/dec/eob2/start/seg08.c
+validateWeaponSlotItem	differs	derived/dec/eob1/eob/seg10.c	derived/dec/eob2/start/seg10.c
+vget	differs	derived/port/eob1/ega/driver.c	derived/port/eob2/xga/driver.c
+viewDeleteCharacter	differs	derived/dec/eob1/eob/ovl01.c	derived/dec/eob2/start/ovl02.c
+vput	differs	derived/port/eob1/ega/driver.c	derived/port/eob2/xga/driver.c
+vxchg	eob2		derived/port/eob2/xga/driver.c
+waitKey	differs	derived/port/eob1/common/keyboard.c	derived/port/eob2/start/seg62.c
+waitSecondsAndKey	same	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/start/seg04.c
+waitTicks	same	derived/dec/eob1/eob/seg04.c	derived/dec/eob2/start/seg04.c
+waitTimer	eob1	derived/dec/eob1/intro/ovl01.c	
+walkMonster	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+walkMonsterNextStep	differs	derived/dec/eob1/eob/seg05.c	derived/dec/eob2/start/seg05.c
+waterdeepEntry	eob1	derived/dec/eob1/intro/ovl01.c	
+waterdeepExit	eob1	derived/dec/eob1/intro/ovl01.c	
+weaponSlotIndex	differs	derived/dec/eob1/eob/seg08.c	derived/dec/eob2/start/seg08.c
+whirlTransition	eob1	derived/dec/eob1/intro/ovl01.c	
+wrW	eob1	derived/port/eob1/cga/driver.c	
+xga_buildOverlay	eob2		derived/port/eob2/xga/driver.c
+xga_clearScreen	eob2		derived/port/eob2/xga/driver.c
+xga_colorMap	eob2		derived/port/eob2/xga/driver.c
+xga_copyBlock	eob2		derived/port/eob2/xga/driver.c
+xga_copyPage	eob2		derived/port/eob2/xga/driver.c
+xga_copyRegion	eob2		derived/port/eob2/xga/driver.c
+xga_createFadeTable	eob2		derived/port/eob2/xga/driver.c
+xga_drawBlendedFlipped	eob2		derived/port/eob2/xga/driver.c
+xga_drawBlendedRemapFlipped	eob2		derived/port/eob2/xga/driver.c
+xga_drawBlendedRemapped	eob2		derived/port/eob2/xga/driver.c
+xga_drawBox	eob2		derived/port/eob2/xga/driver.c
+xga_drawIcon	eob2		derived/port/eob2/xga/driver.c
+xga_drawLine	eob2		derived/port/eob2/xga/driver.c
+xga_drawShape	eob2		derived/port/eob2/xga/driver.c
+xga_drawShapeBlended	eob2		derived/port/eob2/xga/driver.c
+xga_drawShapeFlipped	eob2		derived/port/eob2/xga/driver.c
+xga_drawShapeLevel	eob2		derived/port/eob2/xga/driver.c
+xga_drawShapeRemapFlipped	eob2		derived/port/eob2/xga/driver.c
+xga_drawShapeRemapped	eob2		derived/port/eob2/xga/driver.c
+xga_enableShapeBackgroundFading	eob2		derived/port/eob2/xga/driver.c
+xga_encodeShape	eob2		derived/port/eob2/xga/driver.c
+xga_encodeShapeAlloc	eob2		derived/port/eob2/xga/driver.c
+xga_fillRect	eob2		derived/port/eob2/xga/driver.c
+xga_getPixel	eob2		derived/port/eob2/xga/driver.c
+xga_getRegion	eob2		derived/port/eob2/xga/driver.c
+xga_init	eob2		derived/port/eob2/xga/driver.c
+xga_link	eob2		derived/port/eob2/xga/driver.c
+xga_printText	eob2		derived/port/eob2/xga/driver.c
+xga_putRegion	eob2		derived/port/eob2/xga/driver.c
+xga_regionSize	eob2		derived/port/eob2/xga/driver.c
+xga_restoreDriverState	eob2		derived/port/eob2/xga/driver.c
+xga_restoreRegion	eob2		derived/port/eob2/xga/driver.c
+xga_saveDriverState	eob2		derived/port/eob2/xga/driver.c
+xga_saveRegion	eob2		derived/port/eob2/xga/driver.c
+xga_scaleShapeStep	eob2		derived/port/eob2/xga/driver.c
+xga_setClip	eob2		derived/port/eob2/xga/driver.c
+xga_setFadeTable	eob2		derived/port/eob2/xga/driver.c
+xga_setPalette	eob2		derived/port/eob2/xga/driver.c
+xga_setPixel	eob2		derived/port/eob2/xga/driver.c
+xga_setShapeFadingLevel	eob2		derived/port/eob2/xga/driver.c
+xga_slot24	eob2		derived/port/eob2/xga/driver.c
+xga_slot25	eob2		derived/port/eob2/xga/driver.c
+xga_slot30	eob2		derived/port/eob2/xga/driver.c
+xga_slot45	eob2		derived/port/eob2/xga/driver.c
+xga_slot50	eob2		derived/port/eob2/xga/driver.c
+xga_storeVcn	eob2		derived/port/eob2/xga/driver.c

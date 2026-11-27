@@ -1,0 +1,567 @@
+# name	source object	segment	scope	LE object	offset
+_RTR_discard	RTRES.OBJ	_TEXT	local	1	0x00320
+_RTR_LRU	RTRES.OBJ	_TEXT	local	1	0x00400
+_RTR_make_room	RTRES.OBJ	_TEXT	local	1	0x00450
+_RTR_assign_space	RTRES.OBJ	_TEXT	local	1	0x00610
+_RTR_init_dir	RTRES.OBJ	_TEXT	local	1	0x00690
+_RTR_new_entry	RTRES.OBJ	_TEXT	local	1	0x006f0
+_RTR_seek	RTRES.OBJ	_TEXT	public	1	0x00800
+_RTR_read	RTRES.OBJ	_TEXT	local	1	0x008a0
+_RTR_construct	RTRES.OBJ	_TEXT	public	1	0x00900
+_RTR_destroy	RTRES.OBJ	_TEXT	public	1	0x009d0
+_RTR_alloc	RTRES.OBJ	_TEXT	public	1	0x00a00
+_RTR_free	RTRES.OBJ	_TEXT	public	1	0x00a50
+_RTR_force_discard	RTRES.OBJ	_TEXT	public	1	0x00bc0
+_RTR_lock	RTRES.OBJ	_TEXT	public	1	0x00be0
+_RTR_unlock	RTRES.OBJ	_TEXT	public	1	0x00ca0
+_RTR_size	RTRES.OBJ	_TEXT	public	1	0x00cc0
+_RTR_read_resource	RTRES.OBJ	_TEXT	public	1	0x00cd0
+_RTR_load_resource	RTRES.OBJ	_TEXT	public	1	0x00d20
+_RTR_get_resource_handle	RTRES.OBJ	_TEXT	public	1	0x00d90
+_RTR_free_resource	RTRES.OBJ	_TEXT	public	1	0x00e60
+_RTR_search_name_dir	RTRES.OBJ	_TEXT	public	1	0x00e90
+_mem_init	RTSYSTEM.OBJ	_TEXT	public	1	0x00ef0
+_mem_shutdown	RTSYSTEM.OBJ	_TEXT	public	1	0x00f30
+_mem_avail	RTSYSTEM.OBJ	_TEXT	public	1	0x00f60
+_mem_headroom	RTSYSTEM.OBJ	_TEXT	public	1	0x00f90
+_mem_alloc	RTSYSTEM.OBJ	_TEXT	public	1	0x00fa0
+_str_alloc	RTSYSTEM.OBJ	_TEXT	public	1	0x01010
+_mem_free	RTSYSTEM.OBJ	_TEXT	public	1	0x01060
+_ascnum	RTSYSTEM.OBJ	_TEXT	public	1	0x01070
+_opcode_fault	RTSYSTEM.OBJ	_TEXT	public	1	0x01190
+_abend	RTSYSTEM.OBJ	_TEXT	public	1	0x011b0
+_TF_construct	RTSYSTEM.OBJ	_TEXT	public	1	0x012c0
+_TF_destroy	RTSYSTEM.OBJ	_TEXT	public	1	0x01390
+_TF_wchar	RTSYSTEM.OBJ	_TEXT	public	1	0x01400
+_TF_rchar	RTSYSTEM.OBJ	_TEXT	public	1	0x01450
+_TF_readln	RTSYSTEM.OBJ	_TEXT	public	1	0x014a0
+_TF_writeln	RTSYSTEM.OBJ	_TEXT	public	1	0x01550
+_delete_file	RTSYSTEM.OBJ	_TEXT	public	1	0x01630
+_copy_file	RTSYSTEM.OBJ	_TEXT	public	1	0x01660
+file_size_	RTSYSTEM.OBJ	_TEXT	public	1	0x01770
+_read_file	RTSYSTEM.OBJ	_TEXT	public	1	0x017d0
+_write_file	RTSYSTEM.OBJ	_TEXT	public	1	0x01910
+_append_file	RTSYSTEM.OBJ	_TEXT	public	1	0x01a00
+_file_time	RTSYSTEM.OBJ	_TEXT	public	1	0x01af0
+_locate	RTSYSTEM.OBJ	_TEXT	public	1	0x01b50
+_curpos	RTSYSTEM.OBJ	_TEXT	public	1	0x01b90
+sort_by_msg_	RTLINK.OBJ	_TEXT	public	1	0x01bf0
+sort_by_class_	RTLINK.OBJ	_TEXT	public	1	0x01c10
+_construct_thunk	RTLINK.OBJ	_TEXT	public	1	0x01c40
+_create_instance	RTLINK.OBJ	_TEXT	public	1	0x02640
+_destroy_instance	RTLINK.OBJ	_TEXT	public	1	0x026c0
+_load_string	RTCODE.OBJ	_TEXT	public	1	0x02700
+_load_resource	RTCODE.OBJ	_TEXT	public	1	0x027a0
+_copy_string	RTCODE.OBJ	_TEXT	public	1	0x02820
+_string_force_lower	RTCODE.OBJ	_TEXT	public	1	0x02850
+_string_force_upper	RTCODE.OBJ	_TEXT	public	1	0x02860
+_string_len	RTCODE.OBJ	_TEXT	public	1	0x02870
+_string_compare	RTCODE.OBJ	_TEXT	public	1	0x02890
+_strval	RTCODE.OBJ	_TEXT	public	1	0x028a0
+_envval	RTCODE.OBJ	_TEXT	public	1	0x028c0
+_beep	RTCODE.OBJ	_TEXT	public	1	0x028e0
+_pokemem	RTCODE.OBJ	_TEXT	public	1	0x02930
+_peekmem	RTCODE.OBJ	_TEXT	public	1	0x02940
+_rnd	RTCODE.OBJ	_TEXT	public	1	0x02950
+_dice	RTCODE.OBJ	_TEXT	public	1	0x02990
+_inkey	RTCODE.OBJ	_TEXT	public	1	0x029c0
+_absv	RTCODE.OBJ	_TEXT	public	1	0x029d0
+_minv	RTCODE.OBJ	_TEXT	public	1	0x029e0
+_maxv	RTCODE.OBJ	_TEXT	public	1	0x029f0
+_diagnose	RTCODE.OBJ	_TEXT	public	1	0x02a00
+_heapfree	RTCODE.OBJ	_TEXT	public	1	0x02a30
+_init_object_list	RTOBJECT.OBJ	_TEXT	public	1	0x02a40
+_find_free_entry	RTOBJECT.OBJ	_TEXT	public	1	0x02a70
+_create_SOP_instance	RTOBJECT.OBJ	_TEXT	public	1	0x02ab0
+_create_object	RTOBJECT.OBJ	_TEXT	public	1	0x02ae0
+_create_program	RTOBJECT.OBJ	_TEXT	public	1	0x02b30
+_destroy_object	RTOBJECT.OBJ	_TEXT	public	1	0x02b80
+_thrash_cache	RTOBJECT.OBJ	_TEXT	public	1	0x02bd0
+_flush_cache	RTOBJECT.OBJ	_TEXT	public	1	0x02c30
+_dump_static_context	RTOBJECT.OBJ	_TEXT	public	1	0x02c50
+_readln	RTOBJECT.OBJ	_TEXT	public	1	0x03160
+_read_context_descriptor	RTOBJECT.OBJ	_TEXT	public	1	0x03190
+_restore_static_context	RTOBJECT.OBJ	_TEXT	public	1	0x032a0
+_save_range	RTOBJECT.OBJ	_TEXT	public	1	0x03650
+_restore_range	RTOBJECT.OBJ	_TEXT	public	1	0x037d0
+_translate_file	RTOBJECT.OBJ	_TEXT	public	1	0x039e0
+_open_transfer_file	XFER.OBJ	_TEXT	public	1	0x03ba0
+_close_transfer_file	XFER.OBJ	_TEXT	public	1	0x03e00
+_player_attrib	XFER.OBJ	_TEXT	public	1	0x03e30
+_item_attrib	XFER.OBJ	_TEXT	public	1	0x03e80
+_arrow_count	XFER.OBJ	_TEXT	public	1	0x03f30
+GIL2VFX_copy_window_	GIL2VFX.OBJ	_TEXT	public	1	0x03f90
+GIL2VFX_assign_window_	GIL2VFX.OBJ	_TEXT	public	1	0x03ff0
+GIL2VFX_init_	GIL2VFX.OBJ	_TEXT	public	1	0x040c0
+GIL2VFX_shutdown_driver_	GIL2VFX.OBJ	_TEXT	public	1	0x041c0
+GIL2VFX_release_window_	GIL2VFX.OBJ	_TEXT	public	1	0x04210
+GIL2VFX_assign_subwindow_	GIL2VFX.OBJ	_TEXT	public	1	0x04260
+GIL2VFX_release_subwindow_	GIL2VFX.OBJ	_TEXT	public	1	0x04300
+GIL2VFX_get_bitmap_width_	GIL2VFX.OBJ	_TEXT	public	1	0x04320
+GIL2VFX_get_bitmap_height_	GIL2VFX.OBJ	_TEXT	public	1	0x04340
+GIL2VFX_visible_bitmap_rect_	GIL2VFX.OBJ	_TEXT	public	1	0x04350
+GIL2VFX_draw_bitmap_	GIL2VFX.OBJ	_TEXT	public	1	0x044a0
+GIL2VFX_get_x1_	GIL2VFX.OBJ	_TEXT	public	1	0x046c0
+GIL2VFX_get_y1_	GIL2VFX.OBJ	_TEXT	public	1	0x046f0
+GIL2VFX_get_x2_	GIL2VFX.OBJ	_TEXT	public	1	0x04720
+GIL2VFX_get_y2_	GIL2VFX.OBJ	_TEXT	public	1	0x04750
+GIL2VFX_set_x1_	GIL2VFX.OBJ	_TEXT	public	1	0x04780
+GIL2VFX_set_y1_	GIL2VFX.OBJ	_TEXT	public	1	0x047a0
+GIL2VFX_set_x2_	GIL2VFX.OBJ	_TEXT	public	1	0x047c0
+GIL2VFX_set_y2_	GIL2VFX.OBJ	_TEXT	public	1	0x047e0
+GIL2VFX_wipe_window_	GIL2VFX.OBJ	_TEXT	public	1	0x04800
+GIL2VFX_draw_dot_	GIL2VFX.OBJ	_TEXT	public	1	0x04830
+GIL2VFX_read_dot_	GIL2VFX.OBJ	_TEXT	public	1	0x04880
+GIL2VFX_draw_line_	GIL2VFX.OBJ	_TEXT	public	1	0x048d0
+GIL2VFX_draw_rect_	GIL2VFX.OBJ	_TEXT	public	1	0x04930
+GIL2VFX_fill_rect_	GIL2VFX.OBJ	_TEXT	public	1	0x04a00
+GIL2VFX_hash_rect_	GIL2VFX.OBJ	_TEXT	public	1	0x04a60
+GIL2VFX_light_fade_	GIL2VFX.OBJ	_TEXT	public	1	0x04ac0
+GIL2VFX_color_fade_	GIL2VFX.OBJ	_TEXT	public	1	0x04b40
+GIL2VFX_pixel_fade_	GIL2VFX.OBJ	_TEXT	public	1	0x04cb0
+GIL2VFX_select_text_window_	GIL2VFX.OBJ	_TEXT	public	1	0x04d00
+_GIL2VFX_char_width	GIL2VFX.OBJ	_TEXT	public	1	0x04d10
+GIL2VFX_home_	GIL2VFX.OBJ	_TEXT	public	1	0x04d30
+GIL2VFX_remap_font_color_	GIL2VFX.OBJ	_TEXT	public	1	0x04da0
+GIL2VFX_test_overlap_	GIL2VFX.OBJ	_TEXT	public	1	0x04db0
+_GIL2VFX_print	GIL2VFX.OBJ	_TEXT	public	1	0x04e40
+_GIL2VFX_scroll_window	GIL2VFX.OBJ	_TEXT	public	1	0x04ea0
+_GIL2VFX_print_buffer	GIL2VFX.OBJ	_TEXT	public	1	0x04ef0
+_GIL2VFX_cout	GIL2VFX.OBJ	_TEXT	public	1	0x04f20
+GIL2VFX_refresh_window_	GIL2VFX.OBJ	_TEXT	public	1	0x05060
+ENABLE_	EVENT.OBJ	_TEXT	public	1	0x050a0
+DISABLE_	EVENT.OBJ	_TEXT	public	1	0x050b0
+match_parameter_	EVENT.OBJ	_TEXT	public	1	0x050c0
+_init_notify_list	EVENT.OBJ	_TEXT	public	1	0x050f0
+_add_notify_request	EVENT.OBJ	_TEXT	public	1	0x05160
+_delete_notify_request	EVENT.OBJ	_TEXT	public	1	0x05290
+_cancel_entity_requests	EVENT.OBJ	_TEXT	public	1	0x05410
+_init_event_queue	EVENT.OBJ	_TEXT	public	1	0x05530
+_find_event	EVENT.OBJ	_TEXT	public	1	0x05540
+_remove_event	EVENT.OBJ	_TEXT	public	1	0x055e0
+_add_event	EVENT.OBJ	_TEXT	public	1	0x05690
+_next_event	EVENT.OBJ	_TEXT	public	1	0x056f0
+_fetch_event	EVENT.OBJ	_TEXT	public	1	0x05730
+_scan_event_range	EVENT.OBJ	_TEXT	public	1	0x05780
+_dump_event_queue	EVENT.OBJ	_TEXT	public	1	0x057e0
+_notify	EVENT.OBJ	_TEXT	public	1	0x05870
+_cancel	EVENT.OBJ	_TEXT	public	1	0x05890
+_peek_event	EVENT.OBJ	_TEXT	public	1	0x058b0
+_dispatch_event	EVENT.OBJ	_TEXT	public	1	0x05900
+_drain_event_queue	EVENT.OBJ	_TEXT	public	1	0x05a60
+_post_event	EVENT.OBJ	_TEXT	public	1	0x05a80
+_send_event	EVENT.OBJ	_TEXT	public	1	0x05aa0
+_flush_event_queue	EVENT.OBJ	_TEXT	public	1	0x05ad0
+_flush_input_events	EVENT.OBJ	_TEXT	public	1	0x05af0
+_getkey	INTRFACE.OBJ	_TEXT	public	1	0x05b30
+_add_region_event	INTRFACE.OBJ	_TEXT	public	1	0x05b50
+_timer_callback	INTRFACE.OBJ	_TEXT	local	1	0x05bf0
+_mouse_event_handler	INTRFACE.OBJ	_TEXT	local	1	0x05cc0
+_mouse_button_event_handler	INTRFACE.OBJ	_TEXT	local	1	0x05e60
+_init_interface	INTRFACE.OBJ	_TEXT	public	1	0x05fd0
+_shutdown_interface	INTRFACE.OBJ	_TEXT	public	1	0x06130
+_set_mouse_pointer	INTRFACE.OBJ	_TEXT	public	1	0x06190
+_set_wait_pointer	INTRFACE.OBJ	_TEXT	public	1	0x062d0
+_standby_cursor	INTRFACE.OBJ	_TEXT	public	1	0x06310
+_resume_cursor	INTRFACE.OBJ	_TEXT	public	1	0x063a0
+_lock_mouse	INTRFACE.OBJ	_TEXT	public	1	0x06410
+_unlock_mouse	INTRFACE.OBJ	_TEXT	public	1	0x06420
+_show_mouse	INTRFACE.OBJ	_TEXT	public	1	0x06430
+_hide_mouse	INTRFACE.OBJ	_TEXT	public	1	0x06440
+_mouse_XY	INTRFACE.OBJ	_TEXT	public	1	0x06450
+_mouse_in_window	INTRFACE.OBJ	_TEXT	public	1	0x06470
+intrface_entry_	INTRFACE.OBJ	_TEXT	public	1	0x064c0
+_refresh_window	INTRFACE.OBJ	_TEXT	public	1	0x064d0
+_init_graphics	GRAPHICS.OBJ	_TEXT	public	1	0x064e0
+_shutdown_graphics	GRAPHICS.OBJ	_TEXT	public	1	0x065c0
+_release_owned_windows	GRAPHICS.OBJ	_TEXT	public	1	0x065d0
+_draw_dot	GRAPHICS.OBJ	_TEXT	public	1	0x06660
+_draw_line	GRAPHICS.OBJ	_TEXT	public	1	0x06690
+_line_to	GRAPHICS.OBJ	_TEXT	public	1	0x066d0
+_draw_rectangle	GRAPHICS.OBJ	_TEXT	public	1	0x06740
+_fill_rectangle	GRAPHICS.OBJ	_TEXT	public	1	0x06770
+_hash_rectangle	GRAPHICS.OBJ	_TEXT	public	1	0x067a0
+_get_bitmap_height	GRAPHICS.OBJ	_TEXT	public	1	0x067d0
+_draw_bitmap	GRAPHICS.OBJ	_TEXT	public	1	0x06820
+_visible_bitmap_rect	GRAPHICS.OBJ	_TEXT	public	1	0x068e0
+_set_palette	GRAPHICS.OBJ	_TEXT	public	1	0x06980
+_wait_vertical_retrace	GRAPHICS.OBJ	_TEXT	public	1	0x06e80
+_read_palette	GRAPHICS.OBJ	_TEXT	public	1	0x06e90
+_write_palette	GRAPHICS.OBJ	_TEXT	public	1	0x06ec0
+_pixel_fade	GRAPHICS.OBJ	_TEXT	public	1	0x06f00
+_color_fade	GRAPHICS.OBJ	_TEXT	public	1	0x06f20
+_light_fade	GRAPHICS.OBJ	_TEXT	public	1	0x06f30
+_assign_window	GRAPHICS.OBJ	_TEXT	public	1	0x06f40
+_assign_subwindow	GRAPHICS.OBJ	_TEXT	public	1	0x06f70
+_release_window	GRAPHICS.OBJ	_TEXT	public	1	0x06fa0
+_get_x1	GRAPHICS.OBJ	_TEXT	public	1	0x06fc0
+_get_x2	GRAPHICS.OBJ	_TEXT	public	1	0x06fd0
+_get_y1	GRAPHICS.OBJ	_TEXT	public	1	0x06fe0
+_get_y2	GRAPHICS.OBJ	_TEXT	public	1	0x06ff0
+_set_x1	GRAPHICS.OBJ	_TEXT	public	1	0x07000
+_set_x2	GRAPHICS.OBJ	_TEXT	public	1	0x07010
+_set_y1	GRAPHICS.OBJ	_TEXT	public	1	0x07020
+_set_y2	GRAPHICS.OBJ	_TEXT	public	1	0x07030
+_wipe_window	GRAPHICS.OBJ	_TEXT	public	1	0x07040
+_text_window	GRAPHICS.OBJ	_TEXT	public	1	0x07050
+_text_style	GRAPHICS.OBJ	_TEXT	public	1	0x07080
+_text_xy	GRAPHICS.OBJ	_TEXT	public	1	0x07120
+_get_text_x	GRAPHICS.OBJ	_TEXT	public	1	0x07150
+_get_text_y	GRAPHICS.OBJ	_TEXT	public	1	0x07170
+_home	GRAPHICS.OBJ	_TEXT	public	1	0x07190
+_text_color	GRAPHICS.OBJ	_TEXT	public	1	0x071e0
+_text_refresh_window	GRAPHICS.OBJ	_TEXT	public	1	0x07230
+_vsprint	GRAPHICS.OBJ	_TEXT	public	1	0x07240
+_print	GRAPHICS.OBJ	_TEXT	public	1	0x07500
+_sprint	GRAPHICS.OBJ	_TEXT	public	1	0x075c0
+_dprint	GRAPHICS.OBJ	_TEXT	public	1	0x07630
+_crout	GRAPHICS.OBJ	_TEXT	public	1	0x07680
+_char_width	GRAPHICS.OBJ	_TEXT	public	1	0x076a0
+_font_height	GRAPHICS.OBJ	_TEXT	public	1	0x076f0
+_solid_bar_graph	GRAPHICS.OBJ	_TEXT	public	1	0x07720
+_aprint	GRAPHICS.OBJ	_TEXT	public	1	0x07870
+_step_X	EYE.OBJ	_TEXT	public	1	0x07890
+_step_Y	EYE.OBJ	_TEXT	public	1	0x07930
+_step_FDIR	EYE.OBJ	_TEXT	public	1	0x079d0
+_step_square_X	EYE.OBJ	_TEXT	public	1	0x07a10
+_step_square_Y	EYE.OBJ	_TEXT	public	1	0x07a50
+_step_region	EYE.OBJ	_TEXT	public	1	0x07ab0
+_distance	EYE.OBJ	_TEXT	public	1	0x07ad0
+_seek_direction	EYE.OBJ	_TEXT	public	1	0x07b20
+_spell_request	EYE.OBJ	_TEXT	public	1	0x07b80
+_spell_list	EYE.OBJ	_TEXT	public	1	0x07bf0
+_magic_field	EYE.OBJ	_TEXT	public	1	0x07ca0
+_Coord_In_Region	EYE.OBJ	_TEXT	public	1	0x07ec0
+_do_dots	EYE.OBJ	_TEXT	public	1	0x07ef0
+_do_ice	EYE.OBJ	_TEXT	public	1	0x08410
+_read_save_directory	EYE.OBJ	_TEXT	public	1	0x08960
+_savegame_title	EYE.OBJ	_TEXT	public	1	0x089b0
+_set_savegame_title	EYE.OBJ	_TEXT	public	1	0x089d0
+_write_save_directory	EYE.OBJ	_TEXT	public	1	0x08a20
+_set_save_slotnum	EYE.OBJ	_TEXT	public	1	0x08a90
+_set_save_lvlnum	EYE.OBJ	_TEXT	public	1	0x08b00
+_remove_temporary_save_files	EYE.OBJ	_TEXT	public	1	0x08b60
+_save_game	EYE.OBJ	_TEXT	public	1	0x08b90
+_suspend_game	EYE.OBJ	_TEXT	public	1	0x08c60
+_resume_level	EYE.OBJ	_TEXT	public	1	0x08ce0
+_resume_items	EYE.OBJ	_TEXT	public	1	0x08d10
+_change_level	EYE.OBJ	_TEXT	public	1	0x08d50
+_restore_items	EYE.OBJ	_TEXT	public	1	0x08dc0
+_restore_level_objects	EYE.OBJ	_TEXT	public	1	0x08e00
+_read_initial_items	EYE.OBJ	_TEXT	public	1	0x08e90
+_write_initial_tempfiles	EYE.OBJ	_TEXT	public	1	0x08ec0
+_create_initial_binary_files	EYE.OBJ	_TEXT	public	1	0x08f50
+_launch	EYE.OBJ	_TEXT	public	1	0x09030
+mouse_draw_	MOUSE.OBJ	_TEXT	local	1	0x09150
+mouse_restore_area_	MOUSE.OBJ	_TEXT	local	1	0x093d0
+mouse_exclude_area_	MOUSE.OBJ	_TEXT	local	1	0x09420
+mouse_install_handler_	MOUSE.OBJ	_TEXT	local	1	0x09440
+mouse_remove_handler_	MOUSE.OBJ	_TEXT	local	1	0x09530
+mouse_lock_	MOUSE.OBJ	_TEXT	public	1	0x095b0
+mouse_unlock_	MOUSE.OBJ	_TEXT	public	1	0x095c0
+mouse_hold_	MOUSE.OBJ	_TEXT	public	1	0x095d0
+mouse_release_	MOUSE.OBJ	_TEXT	public	1	0x095e0
+mouse_visible_area_	MOUSE.OBJ	_TEXT	public	1	0x095f0
+mouse_shape_in_area_	MOUSE.OBJ	_TEXT	public	1	0x09630
+mouse_show_	MOUSE.OBJ	_TEXT	public	1	0x096b0
+mouse_hide_	MOUSE.OBJ	_TEXT	public	1	0x096e0
+mouse_set_pointer_	MOUSE.OBJ	_TEXT	public	1	0x09710
+mouse_register_mouse_event_callback_	MOUSE.OBJ	_TEXT	public	1	0x09860
+mouse_register_button_event_callback_	MOUSE.OBJ	_TEXT	public	1	0x09870
+mouse_register_watchdog_callback_	MOUSE.OBJ	_TEXT	public	1	0x09880
+_mouse_serve	MOUSE.OBJ	_TEXT	public	1	0x09890
+mouse_pane_refresh_	MOUSE.OBJ	_TEXT	public	1	0x099f0
+mouse_init_	MOUSE.OBJ	_TEXT	public	1	0x09c60
+mouse_shutdown_	MOUSE.OBJ	_TEXT	public	1	0x09ea0
+load_driver_	SOUND32.OBJ	_TEXT	local	1	0x09f00
+load_global_timbre_	SOUND32.OBJ	_TEXT	local	1	0x09f40
+_load_sound_block	SOUND32.OBJ	_TEXT	public	1	0x0a010
+_sound_effect	SOUND32.OBJ	_TEXT	public	1	0x0a170
+_play_sequence	SOUND32.OBJ	_TEXT	public	1	0x0a1e0
+_load_music	SOUND32.OBJ	_TEXT	public	1	0x0a350
+_unload_music	SOUND32.OBJ	_TEXT	public	1	0x0a4b0
+_set_sound_status	SOUND32.OBJ	_TEXT	public	1	0x0a5e0
+_shutdown_sound	SOUND32.OBJ	_TEXT	public	1	0x0a6c0
+_init_sound	SOUND32.OBJ	_TEXT	public	1	0x0a770
+ModSizeNeeded_	(extern)		extern	1	0x0adc0
+StartMod_	(extern)		extern	1	0x0add0
+PollMod_	(extern)		extern	1	0x0af00
+SetActive_	(extern)		extern	1	0x0b0b0
+InActive_	(extern)		extern	1	0x0b0d0
+SetChannel_	(extern)		extern	1	0x0b0f0
+ChannelOn_	(extern)		extern	1	0x0b160
+StopMod_	(extern)		extern	1	0x0b1e0
+PhysicalState_	(extern)		extern	1	0x0b200
+_eop_reached	GIL2VFXA.OBJ	_TEXT	public	1	0x0b9d0
+_pending_flag	GIL2VFXA.OBJ	_TEXT	public	1	0x0b9d4
+_GIL2VFXA_print_buffer	GIL2VFXA.OBJ	_TEXT	public	1	0x0b9f2
+_GIL2VFXA_cout	GIL2VFXA.OBJ	_TEXT	public	1	0x0bdf1
+_crout2	GIL2VFXA.OBJ	_TEXT	public	1	0x0bf98
+_lfout	GIL2VFXA.OBJ	_TEXT	public	1	0x0c016
+_current_this	RT.OBJ	_TEXT	public	1	0x0c104
+_current_msg	RT.OBJ	_TEXT	public	1	0x0c108
+_current_index	RT.OBJ	_TEXT	public	1	0x0c10c
+_RTD_lookup	RT.OBJ	_TEXT	public	1	0x0c120
+_RTD_first	RT.OBJ	_TEXT	public	1	0x0c1ec
+_RTD_iterate	RT.OBJ	_TEXT	public	1	0x0c21c
+_invalid_opcode	RT.OBJ	_TEXT	public	1	0x0c274
+_RT_init	RT.OBJ	_TEXT	public	1	0x0c282
+_RT_shutdown	RT.OBJ	_TEXT	public	1	0x0c2bc
+_RT_arguments	RT.OBJ	_TEXT	public	1	0x0c2d1
+_RT_execute	RT.OBJ	_TEXT	public	1	0x0c2f4
+_DLL_load	(extern)		extern	1	0x0d619
+_FILE_read	(extern)		extern	1	0x0d9b8
+_AIL_shutdown	(extern)		extern	1	0x0dedc
+_AIL_register_timer	(extern)		extern	1	0x0df4e
+_AIL_release_timer_handle	(extern)		extern	1	0x0e000
+_AIL_start_timer	(extern)		extern	1	0x0e076
+_AIL_stop_timer	(extern)		extern	1	0x0e0cf
+_AIL_set_timer_frequency	(extern)		extern	1	0x0e17f
+_AIL_register_driver	(extern)		extern	1	0x0e216
+_AIL_release_driver_handle	(extern)		extern	1	0x0e2a7
+_AIL_describe_driver	(extern)		extern	1	0x0e2d7
+_AIL_detect_device	(extern)		extern	1	0x0e2f8
+_AIL_init_driver	(extern)		extern	1	0x0e302
+_AIL_shutdown_driver	(extern)		extern	1	0x0e3c9
+_AIL_state_table_size	(extern)		extern	1	0x0e49c
+_AIL_register_sequence	(extern)		extern	1	0x0e4a6
+_AIL_release_sequence_handle	(extern)		extern	1	0x0e4b0
+_AIL_default_timbre_cache_size	(extern)		extern	1	0x0e4ba
+_AIL_define_timbre_cache	(extern)		extern	1	0x0e4c4
+_AIL_timbre_request	(extern)		extern	1	0x0e4ce
+_AIL_install_timbre	(extern)		extern	1	0x0e4d8
+_AIL_start_sequence	(extern)		extern	1	0x0e500
+_AIL_stop_sequence	(extern)		extern	1	0x0e50a
+_AIL_sequence_status	(extern)		extern	1	0x0e51e
+_VFX_register_driver	(extern)		extern	1	0x0e611
+_VFX_pixel_write	(extern)		extern	1	0x0e630
+_VFX_pixel_read	(extern)		extern	1	0x0e70b
+_VFX_line_draw	(extern)		extern	1	0x0e7e1
+_VFX_rectangle_hash	(extern)		extern	1	0x0f1f0
+_VFX_shape_draw	(extern)		extern	1	0x0f351
+_VFX_shape_lookaside	(extern)		extern	1	0x0f82c
+_VFX_shape_transform	(extern)		extern	1	0x0fe66
+_VFX_shape_visible_rectangle	(extern)		extern	1	0x10985
+_VFX_pane_wipe	(extern)		extern	1	0x110e7
+_VFX_pane_copy	(extern)		extern	1	0x111c8
+_VFX_pane_scroll	(extern)		extern	1	0x114b5
+_VFX_fixed_mul	(extern)		extern	1	0x12be3
+_VFX_character_width	(extern)		extern	1	0x12ce3
+_VFX_character_draw	(extern)		extern	1	0x12d03
+_VFX_shape_bounds	(extern)		extern	1	0x136ae
+_VFX_shape_resolution	(extern)		extern	1	0x136f3
+_VFX_shape_minxy	(extern)		extern	1	0x13727
+_VFX_pixel_fade	(extern)		extern	1	0x1387b
+_VFX_window_fade	(extern)		extern	1	0x139ea
+_VFX_color_scan	(extern)		extern	1	0x13b74
+printf_	(extern)		extern	1	0x16d06
+exit_	(extern)		extern	1	0x16d2b
+memmove_	(extern)		extern	1	0x16fb8
+lseek_	(extern)		extern	1	0x17003
+read_	(extern)		extern	1	0x17045
+open_	(extern)		extern	1	0x17115
+close_	(extern)		extern	1	0x17344
+tell_	(extern)		extern	1	0x17377
+int386_	(extern)		extern	1	0x17388
+malloc_	(extern)		extern	1	0x173a6
+free_	(extern)		extern	1	0x17411
+atol_	(extern)		extern	1	0x17435
+toupper_	(extern)		extern	1	0x17486
+vprintf_	(extern)		extern	1	0x17494
+filelength_	(extern)		extern	1	0x174ab
+write_	(extern)		extern	1	0x174e8
+unlink_	(extern)		extern	1	0x176bc
+__get_errno_ptr_	(extern)		extern	1	0x176d9
+intdos_	(extern)		extern	1	0x176e5
+qsort_	(extern)		extern	1	0x17759
+strlwr_	(extern)		extern	1	0x17933
+strupr_	(extern)		extern	1	0x17952
+stricmp_	(extern)		extern	1	0x17971
+getenv_	(extern)		extern	1	0x179a8
+rand_	(extern)		extern	1	0x179ff
+srand_	(extern)		extern	1	0x17a23
+kbhit_	(extern)		extern	1	0x17a33
+ultoa_	(extern)		extern	1	0x17a6f
+ltoa_	(extern)		extern	1	0x17ab7
+strcmp_	(extern)		extern	1	0x17ae0
+tolower_	(extern)		extern	1	0x17b81
+vsprintf_	(extern)		extern	1	0x17b9d
+fopen_	(extern)		extern	1	0x17d47
+fprintf_	(extern)		extern	1	0x17dda
+fclose_	(extern)		extern	1	0x17dfc
+sprintf_	(extern)		extern	1	0x17f4a
+strncpy_	(extern)		extern	1	0x17f7d
+chdir_	(extern)		extern	1	0x17fa3
+memset_	(extern)		extern	1	0x17fc0
+int386x_	(extern)		extern	1	0x17fd8
+strnicmp_	(extern)		extern	1	0x17ff5
+getch_	(extern)		extern	1	0x18037
+__IsTable	(extern)		extern	2	0x00bfc
+_code_resources	RTCODE.OBJ	_DATA	public	2	0x00d00
+_diag_flag	RTCODE.OBJ	_DATA	public	2	0x00f14
+_slot_xlat	XFER.OBJ	_DATA	public	2	0x00f1c
+_hXFER	XFER.OBJ	_DATA	public	2	0x00f50
+_gil2vfx_active	(extern)		extern	2	0x00f54
+_strs	(extern)		extern	2	0x00f58
+_interface_active	INTRFACE.OBJ	_DATA	public	2	0x00fa0
+_first_color	GRAPHICS.OBJ	_DATA	public	2	0x00fb8
+_num_colors	GRAPHICS.OBJ	_DATA	public	2	0x00fc2
+_fade_tables	GRAPHICS.OBJ	_DATA	public	2	0x00fcc
+_text_colors	(extern)		extern	2	0x010dc
+_text_colors	GRAPHICS.OBJ	_DATA	public	2	0x0110c
+_items_bin	EYE.OBJ	_DATA	local	2	0x0111c
+_items_txt	EYE.OBJ	_DATA	local	2	0x01132
+_lvl_bin	EYE.OBJ	_DATA	local	2	0x01148
+_lvl_txt	EYE.OBJ	_DATA	local	2	0x0115e
+_lvl_tmp	EYE.OBJ	_DATA	local	2	0x01174
+_itm_tmp	EYE.OBJ	_DATA	local	2	0x01187
+_DX_offset	EYE.OBJ	_DATA	public	2	0x0119a
+_DY_offset	EYE.OBJ	_DATA	public	2	0x011b2
+_mouse_active	MOUSE.OBJ	_DATA	local	2	0x01218
+_PCM_active	(extern)		extern	2	0x01230
+_XMI_active	(extern)		extern	2	0x01232
+_GTL	(extern)		extern	2	0x01234
+_VFX_describe_driver	(extern)		extern	2	0x01b60
+_VFX_init_driver	(extern)		extern	2	0x01b64
+_VFX_shutdown_driver	(extern)		extern	2	0x01b68
+_VFX_wait_vblank_leading	(extern)		extern	2	0x01b74
+_VFX_window_refresh	(extern)		extern	2	0x01b78
+_VFX_window_read	(extern)		extern	2	0x01b7c
+_VFX_DAC_read	(extern)		extern	2	0x01b80
+_VFX_DAC_write	(extern)		extern	2	0x01b84
+_RTR	(extern)		extern	2	0x02f8c
+_checksum	(extern)		extern	2	0x02f90
+_init	(extern)		extern	2	0x02f94
+_headroom	(extern)		extern	2	0x02f98
+_disk_err	(extern)		extern	2	0x02f9c
+_linbuf	RTOBJECT.OBJ	_BSS	local	2	0x02fa0
+_name	RTOBJECT.OBJ	_BSS	local	2	0x030a0
+_objlist	RTOBJECT.OBJ	_BSS	public	2	0x031a0
+_XFER_fn	(extern)		extern	2	0x051a8
+_XFER	(extern)		extern	2	0x051c8
+_twptr	(extern)		extern	2	0x06d28
+_bitmap_buffer	(extern)		extern	2	0x06d2c
+_EV_queue	EVENT.OBJ	_BSS	public	2	0x06d30
+_NR_first	EVENT.OBJ	_BSS	public	2	0x07330
+_NR_list	EVENT.OBJ	_BSS	public	2	0x07730
+_EV_tail	EVENT.OBJ	_BSS	public	2	0x0bf30
+_EV_head	EVENT.OBJ	_BSS	public	2	0x0bf34
+_current_event_type	EVENT.OBJ	_BSS	public	2	0x0bf38
+_ENABLED	EVENT.OBJ	_BSS	public	2	0x0bf3c
+_last_Y	(extern)		extern	2	0x0bf54
+_last_cursor_X	(extern)		extern	2	0x0bf5c
+_last_cursor_Y	(extern)		extern	2	0x0bf60
+_pointer_set_entry	(extern)		extern	2	0x0bf64
+_pointer_fade_table	(extern)		extern	2	0x0bf68
+_btn_left	(extern)		extern	2	0x0bf6c
+_pointer_fade_level	(extern)		extern	2	0x0bf70
+_last_X	(extern)		extern	2	0x0bf74
+_point_X	(extern)		extern	2	0x0bf78
+_save_hot_X	(extern)		extern	2	0x0bf7c
+_wait_hot_X	(extern)		extern	2	0x0bf80
+_point_Y	(extern)		extern	2	0x0bf84
+_save_hot_Y	(extern)		extern	2	0x0bf88
+_wait_hot_Y	(extern)		extern	2	0x0bf8c
+_cur_hot_Y	(extern)		extern	2	0x0bf90
+_wait_ptr_valid	(extern)		extern	2	0x0bf94
+_ptr_valid	(extern)		extern	2	0x0bf98
+_save_number	(extern)		extern	2	0x0bf9c
+_wait_number	(extern)		extern	2	0x0bfa0
+_pointer_set	(extern)		extern	2	0x0bfa4
+_pointer_scale	(extern)		extern	2	0x0bfa8
+_btn_right	(extern)		extern	2	0x0bfac
+_pointer_num	(extern)		extern	2	0x0bfb0
+_cur_table	(extern)		extern	2	0x0bfb4
+_in_BIOS	(extern)		extern	2	0x0bfb8
+_cur_hot_X	(extern)		extern	2	0x0bfbc
+_htimer	(extern)		extern	2	0x0bfc0
+_cur_number	(extern)		extern	2	0x0bfc4
+_heartbeat	(extern)		extern	2	0x0bfc8
+_wait_ptr_state	(extern)		extern	2	0x0bfcc
+_F_blu	GRAPHICS.OBJ	_BSS	public	2	0x0bfd0
+_M2_blu	GRAPHICS.OBJ	_BSS	public	2	0x0c0d0
+_M1_blu	GRAPHICS.OBJ	_BSS	public	2	0x0c0f0
+_F_red	GRAPHICS.OBJ	_BSS	public	2	0x0c110
+_M2_brn	GRAPHICS.OBJ	_BSS	public	2	0x0c210
+_M1_brn	GRAPHICS.OBJ	_BSS	public	2	0x0c230
+_F_grn	GRAPHICS.OBJ	_BSS	public	2	0x0c250
+_M2_grn	GRAPHICS.OBJ	_BSS	public	2	0x0c350
+_M1_grn	GRAPHICS.OBJ	_BSS	public	2	0x0c370
+_F_gry	GRAPHICS.OBJ	_BSS	public	2	0x0c390
+_M2_gry	GRAPHICS.OBJ	_BSS	public	2	0x0c490
+_M2_wht	GRAPHICS.OBJ	_BSS	public	2	0x0c4b0
+_M1_wht	GRAPHICS.OBJ	_BSS	public	2	0x0c4d0
+_M2_fade	GRAPHICS.OBJ	_BSS	public	2	0x0c4f0
+_M1_fade	GRAPHICS.OBJ	_BSS	public	2	0x0c650
+_W_fade	GRAPHICS.OBJ	_BSS	public	2	0x0c7b0
+_F_fade	GRAPHICS.OBJ	_BSS	public	2	0x0c860
+_tw_refresh	GRAPHICS.OBJ	_BSS	public	2	0x0d360
+_tw	GRAPHICS.OBJ	_BSS	public	2	0x0d3e0
+_M1_gry	GRAPHICS.OBJ	_BSS	public	2	0x0f860
+_window_owner	GRAPHICS.OBJ	_BSS	public	2	0x0f880
+_strbuf	GRAPHICS.OBJ	_BSS	public	2	0x0fc80
+_VFX	GRAPHICS.OBJ	_BSS	public	2	0x0fd80
+_lastg_p	GRAPHICS.OBJ	_BSS	public	2	0x0fd84
+_lastg_x	GRAPHICS.OBJ	_BSS	public	2	0x0fd88
+_lastg_y	GRAPHICS.OBJ	_BSS	public	2	0x0fd8c
+_txtbuf	GRAPHICS.OBJ	_BSS	public	2	0x0fd90
+_brn_inten	GRAPHICS.OBJ	_BSS	public	2	0x106f2
+_red_inten	GRAPHICS.OBJ	_BSS	public	2	0x106f9
+_gry_inten	GRAPHICS.OBJ	_BSS	public	2	0x10702
+_grn_inten	GRAPHICS.OBJ	_BSS	public	2	0x1070b
+_blu_inten	GRAPHICS.OBJ	_BSS	public	2	0x10716
+_savegame_dir	EYE.OBJ	_BSS	public	2	0x10730
+_exclude_region	MOUSE.OBJ	_BSS	local	2	0x108a0
+_saved	MOUSE.OBJ	_BSS	local	2	0x108b0
+_pointer	MOUSE.OBJ	_BSS	local	2	0x108c0
+_pointer_table	MOUSE.OBJ	_BSS	local	2	0x108c4
+_ptr_width	MOUSE.OBJ	_BSS	local	2	0x108c8
+_user_x	MOUSE.OBJ	_BSS	local	2	0x108cc
+_user_y	MOUSE.OBJ	_BSS	local	2	0x108d0
+_button_event_callback	MOUSE.OBJ	_BSS	public	2	0x108d4
+_mouse_event_callback	MOUSE.OBJ	_BSS	public	2	0x108d8
+_watchdog_callback	MOUSE.OBJ	_BSS	public	2	0x108dc
+_buffer_size	MOUSE.OBJ	_BSS	local	2	0x108e0
+_scrn_max_x	MOUSE.OBJ	_BSS	local	2	0x108e4
+_scrn_max_y	MOUSE.OBJ	_BSS	local	2	0x108e8
+_hidecnt	MOUSE.OBJ	_BSS	local	2	0x108ec
+_hot_x	MOUSE.OBJ	_BSS	local	2	0x108f0
+_hot_y	MOUSE.OBJ	_BSS	local	2	0x108f4
+_ptr_height	MOUSE.OBJ	_BSS	local	2	0x108f8
+_excluded	MOUSE.OBJ	_BSS	local	2	0x108fc
+_last_center	MOUSE.OBJ	_BSS	local	2	0x10900
+_center	MOUSE.OBJ	_BSS	local	2	0x10904
+_locked	MOUSE.OBJ	_BSS	local	2	0x10908
+_workp	MOUSE.OBJ	_BSS	local	2	0x1090c
+_last_left	MOUSE.OBJ	_BSS	local	2	0x10920
+_left	MOUSE.OBJ	_BSS	local	2	0x10924
+_timer	MOUSE.OBJ	_BSS	local	2	0x10928
+_x	MOUSE.OBJ	_BSS	local	2	0x1092c
+_y	MOUSE.OBJ	_BSS	local	2	0x10930
+_last_x	MOUSE.OBJ	_BSS	local	2	0x10934
+_last_y	MOUSE.OBJ	_BSS	local	2	0x10938
+_save	MOUSE.OBJ	_BSS	local	2	0x1093c
+_held	MOUSE.OBJ	_BSS	local	2	0x10950
+_real_event_seg	MOUSE.OBJ	_BSS	local	2	0x10954
+_real_event_sel	MOUSE.OBJ	_BSS	local	2	0x10958
+_last_right	MOUSE.OBJ	_BSS	local	2	0x1095c
+_right	MOUSE.OBJ	_BSS	local	2	0x10960
+_work	MOUSE.OBJ	_BSS	local	2	0x10964
+_SND_off	SOUND32.OBJ	_BSS	public	2	0x109e0
+_XMI_fn	SOUND32.OBJ	_BSS	public	2	0x10a60
+_SND_blk	SOUND32.OBJ	_BSS	public	2	0x10a80
+_SND_size	SOUND32.OBJ	_BSS	public	2	0x10b00
+_XMI_desc	SOUND32.OBJ	_BSS	public	2	0x10b80
+_hXMI_cache	SOUND32.OBJ	_BSS	public	2	0x10ba8
+_hSEQ	SOUND32.OBJ	_BSS	public	2	0x10bac
+_hPCM	SOUND32.OBJ	_BSS	public	2	0x10bb0
+_hXMI_buffer	SOUND32.OBJ	_BSS	public	2	0x10bb4
+_XMI_driver	SOUND32.OBJ	_BSS	public	2	0x10bb8
+_hXMI_state	SOUND32.OBJ	_BSS	public	2	0x10bbc
+_hXMI	SOUND32.OBJ	_BSS	public	2	0x10bc0
+_PCM_storage	SOUND32.OBJ	_BSS	public	2	0x10bc4
+_EMS_offset	SOUND32.OBJ	_BSS	public	2	0x10bc8
+_MEL	SOUND32.OBJ	_BSS	public	2	0x10be6
+_XMI_device_type	SOUND32.OBJ	_BSS	public	2	0x10c38
+_sound_on	SOUND32.OBJ	_BSS	public	2	0x10c3a
+_music_resident	SOUND32.OBJ	_BSS	public	2	0x10c3c

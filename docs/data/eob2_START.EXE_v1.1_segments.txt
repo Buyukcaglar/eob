@@ -1,0 +1,276 @@
+# _extracted/eob2/gog/en-US/START.EXE
+load image 238800 bytes, header 12800, relocations 3102, entry 0000:0000, stack 3a45:0080
+DGROUP = 2b16 (file 0x2e360): b'Borland C++ - Copyright 1991 Borland Intl.\x00D'
+FBOV: overlay data 81712 bytes at 0x3d6d0, segment table at 0x2d520, 269 entries
+segments: 269 (code 74, overlay 13, data 15, other 167)
+totals: overlay_code=78556, overlay_prologues=224, resident_code=148064, resident_prologues=705
+  0 0000 code    size=34970 prologues=111
+  1 0889 code    size=  597 prologues=1
+  2 08ae code    size=    5 prologues=0
+  3 08ae code    size=  660 prologues=2
+  4 08d7 code    size= 3076 prologues=27
+  5 0997 code    size= 7133 prologues=38
+  6 0b54 code    size= 1535 prologues=17
+  7 0bb3 code    size= 4277 prologues=36
+  8 0cbe code    size= 5134 prologues=23
+  9 0dfe code    size=  613 prologues=6
+ 10 0e24 code    size= 4892 prologues=31
+ 11 0f55 code    size= 6358 prologues=29
+ 12 10e2 code    size=11346 prologues=44
+ 13 13a7 code    size= 5211 prologues=65
+ 14 14ec code    size=11455 prologues=50
+ 15 17b7 code    size= 3864 prologues=20
+ 16 18a8 code    size= 1436 prologues=6
+ 17 1901 code    size= 4848 prologues=8
+ 18 1a30 code    size=  127 prologues=2
+ 19 1a37 code    size=  786 prologues=5
+ 20 1a68 code    size=    2 prologues=0
+ 21 1a68 code    size= 4399 prologues=8
+ 22 1b7a code    size= 4697 prologues=14
+ 23 1c9f code    size=  645 prologues=5
+ 24 1cc7 code    size= 1147 prologues=7
+ 25 1d0e code    size=  761 prologues=4
+ 26 1d3d code    size= 1370 prologues=11
+ 27 1d92 code    size=  147 prologues=1
+ 28 1d9b code    size=   48 prologues=2
+ 29 1d9e code    size=   87 prologues=1
+ 30 1da3 code    size=  693 prologues=10
+ 31 1dce code    size= 5809 prologues=29
+ 32 1f39 code    size=   89 prologues=2
+ 33 1f3e code    size=   65 prologues=2
+ 34 1f42 code    size=   40 prologues=2
+ 35 1f44 code    size=  867 prologues=4
+ 36 1f7a code    size=  203 prologues=1
+ 37 1f86 code    size= 3502 prologues=5
+ 38 2060 code    size=   68 prologues=1
+ 39 2064 code    size=   80 prologues=1
+ 40 2069 code    size=    0 prologues=0
+ 41 2069 code    size=  565 prologues=4
+ 42 208c code    size=  156 prologues=2
+ 43 2095 code    size= 1832 prologues=5
+ 44 2107 code    size=   65 prologues=1
+ 45 210b code    size=   25 prologues=1
+ 46 210c code    size=   93 prologues=1
+ 47 2111 code    size=  459 prologues=3
+ 48 212d code    size=  800 prologues=1
+ 49 215f code    size=  122 prologues=1
+ 50 2166 code    size=  114 prologues=1
+ 51 216d code    size=  425 prologues=1
+ 52 2187 code    size=  115 prologues=2
+ 53 218e code    size=  444 prologues=0
+ 54 21a9 code    size=  118 prologues=2
+ 55 21b0 code    size= 2297 prologues=13
+ 56 223f code    size=  118 prologues=2
+ 57 2246 code    size=   41 prologues=1
+ 58 2248 code    size=  433 prologues=1
+ 59 2263 code    size=  104 prologues=2
+ 60 2269 code    size=  703 prologues=5
+ 61 2295 code    size=    0 prologues=0
+ 62 2295 code    size= 3572 prologues=3
+ 63 2374 code    size=  144 prologues=2
+ 64 237d code    size=  234 prologues=1
+ 65 238b code    size=  869 prologues=6
+ 66 23c1 code    size=  201 prologues=2
+ 67 23cd code    size=  244 prologues=2
+ 68 23dc code    size=   54 prologues=1
+ 69 23df code    size=   31 prologues=2
+ 70 23e1 code    size=  180 prologues=2
+ 71 23ec code    size=  395 prologues=2
+ 72 2404 code    size=   69 prologues=2
+ 73 2409 seg     size=    0 
+ 74 2409 seg     size=  156 
+ 75 2413 seg     size=  328 
+ 76 2428 seg     size=   60 
+ 77 242c seg     size=  153 
+ 78 2436 seg     size=   38 
+ 79 2439 seg     size=   14 
+ 80 243a seg     size=   26 
+ 81 243c seg     size=   26 
+ 82 243e seg     size=  360 
+ 83 2455 seg     size=  200 
+ 84 2462 seg     size=  382 
+ 85 247a seg     size= 2070 
+ 86 24fc seg     size=    4 
+ 87 24fd seg     size=    4 
+ 88 24fe seg     size=    4 
+ 89 24ff seg     size=   14 
+ 90 2500 seg     size=   49 
+ 91 2504 seg     size=   24 
+ 92 2506 seg     size=   50 
+ 93 250a seg     size=   32 
+ 94 250c seg     size=   67 
+ 95 2511 seg     size=   24 
+ 96 2513 seg     size=   25 
+ 97 2515 seg     size=   25 
+ 98 2517 seg     size=   33 
+ 99 251a seg     size=   33 
+100 251d seg     size=   25 
+101 251f seg     size=   44 
+102 2522 seg     size=   35 
+103 2525 seg     size=   18 
+104 2527 seg     size=   40 
+105 252a seg     size=   26 
+106 252c seg     size=   23 
+107 252e seg     size=   16 
+108 252f seg     size=   30 
+109 2531 seg     size=   22 
+110 2533 seg     size=   35 
+111 2536 seg     size=   33 
+112 2539 seg     size=   55 
+113 253d seg     size=   55 
+114 2541 seg     size=   55 
+115 2545 seg     size=   44 
+116 2548 seg     size=   33 
+117 254b seg     size=   44 
+118 254e seg     size=   33 
+119 2551 seg     size=   55 
+120 2555 seg     size=   66 
+121 255a seg     size=  176 
+122 2565 seg     size=   66 
+123 256a seg     size=   44 
+124 256d seg     size=  110 
+125 2574 seg     size=  176 
+126 257f seg     size=   33 
+127 2582 seg     size=  473 
+128 25a0 seg     size=   77 
+129 25a5 seg     size=  352 
+130 25bb seg     size=   55 
+131 25bf seg     size=   44 
+132 25c2 seg     size=   66 
+133 25c7 seg     size=   44 
+134 25ca seg     size=   22 
+135 25cc seg     size=   22 
+136 25ce seg     size=   22 
+137 25d0 seg     size=   22 
+138 25d2 seg     size=   22 
+139 25d4 seg     size=   22 
+140 25d6 seg     size=   22 
+141 25d8 seg     size=   22 
+142 25da seg     size=   22 
+143 25dc seg     size=   22 
+144 25de seg     size=   22 
+145 25e0 seg     size=  121 
+146 25e8 seg     size=  132 
+147 25f1 seg     size=   55 
+148 25f5 seg     size=   88 
+149 25fb seg     size=  154 
+150 2605 seg     size=  154 
+151 260f seg     size=  154 
+152 2619 seg     size=   55 
+153 261d seg     size=  154 
+154 2627 seg     size=   88 
+155 262d seg     size=   55 
+156 2631 seg     size=   90 
+157 2637 seg     size=   12 
+158 2638 seg     size=   60 
+159 263c seg     size=  108 
+160 2643 seg     size=   33 
+161 2646 seg     size=   39 
+162 2649 seg     size=   34 
+163 264c seg     size=   24 
+164 264e seg     size=   34 
+165 2651 seg     size=   38 
+166 2654 seg     size=   19 
+167 2656 seg     size=   46 
+168 2659 seg     size=   32 
+169 265b seg     size=   30 
+170 265d seg     size=   46 
+171 2660 seg     size=   11 
+172 2661 seg     size=   62 
+173 2665 seg     size=   34 
+174 2668 seg     size=   35 
+175 266b seg     size=   28 
+176 266d seg     size=   30 
+177 266f seg     size=   11 
+178 2670 seg     size=   36 
+179 2673 seg     size=   29 
+180 2675 seg     size=   32 
+181 2677 seg     size=    4 
+182 2678 seg     size=  120 
+183 2680 seg     size=  121 
+184 2688 seg     size=   99 
+185 268f seg     size=   44 
+186 2692 seg     size=   66 
+187 2697 seg     size=   88 
+188 269d seg     size=   77 
+189 26a2 seg     size=   22 
+190 26a4 seg     size=   66 
+191 26a9 seg     size=   33 
+192 26ac seg     size=   77 
+193 26b1 seg     size=   33 
+194 26b4 seg     size=   88 
+195 26ba seg     size=  154 
+196 26c4 seg     size=  198 
+197 26d1 seg     size=  253 
+198 26e1 seg     size=  253 
+199 26f1 seg     size=  264 
+200 2702 seg     size=  209 
+201 2710 seg     size=  143 
+202 2719 seg     size=  220 
+203 2727 seg     size=  308 
+204 273b seg     size=   24 
+205 273d seg     size=   18 
+206 273f seg     size=   24 
+207 2741 seg     size=   54 
+208 2745 seg     size=   24 
+209 2747 seg     size= 2317 
+210 27d8 seg     size=   19 
+211 27da seg     size= 4550 
+212 28f7 seg     size= 2509 
+213 2994 seg     size=    2 
+214 2995 seg     size=    8 
+215 2996 seg     size=    8 
+216 2997 seg     size=    8 
+217 2998 seg     size=    8 
+218 2999 seg     size=    8 
+219 299a seg     size=    8 
+220 299b seg     size=    8 
+221 299c seg     size=    8 
+222 299d seg     size=    8 
+223 299e seg     size=    8 
+224 299f seg     size=    8 
+225 29a0 seg     size=    8 
+226 29a1 seg     size=    8 
+227 29a2 seg     size=    8 
+228 29a3 seg     size=    8 
+229 29a4 seg     size=    8 
+230 29a5 seg     size=    8 
+231 29a6 seg     size= 1750 
+232 2a14 seg     size=   32 
+233 2a16 seg     size=   16 
+234 2a17 seg     size=    4 
+235 2a18 seg     size=    0 
+236 2a18 seg     size=    0 
+237 2a18 seg     size= 2584 
+238 2a29 data    size=    0 
+239 2a2b data    size=    0 
+240 2a2c data    size=    0 
+241 2a2d data    size=    0 
+242 2a32 data    size=    0 
+243 2aba code    size=    0 prologues=0
+244 2aba OVERLAY size=  142 ovl fileoff=+0x0 code=8497 relocs=30 entries=22 prologues=21
+245 2ac3 OVERLAY size=  157 ovl fileoff=+0x2180 code=10250 relocs=192 entries=25 prologues=30
+246 2acd OVERLAY size=   72 ovl fileoff=+0x4b30 code=1687 relocs=16 entries=8 prologues=9
+247 2ad2 OVERLAY size=   72 ovl fileoff=+0x51f0 code=9807 relocs=200 entries=8 prologues=17
+248 2ad7 OVERLAY size=   87 ovl fileoff=+0x7a00 code=5357 relocs=184 entries=11 prologues=12
+249 2add OVERLAY size=   87 ovl fileoff=+0x9080 code=3418 relocs=70 entries=11 prologues=11
+250 2ae3 OVERLAY size=  152 ovl fileoff=+0x9e70 code=6850 relocs=99 entries=24 prologues=28
+251 2aed OVERLAY size=  107 ovl fileoff=+0xba00 code=5147 relocs=109 entries=15 prologues=16
+252 2af4 OVERLAY size=  177 ovl fileoff=+0xcf10 code=6241 relocs=155 entries=29 prologues=33
+253 2b00 OVERLAY size=   37 ovl fileoff=+0xe8b0 code=432 relocs=2 entries=1 prologues=1
+254 2b03 OVERLAY size=   92 ovl fileoff=+0xea70 code=4200 relocs=71 entries=12 prologues=12
+255 2b09 OVERLAY size=  107 ovl fileoff=+0xfb70 code=7582 relocs=114 entries=15 prologues=15
+256 2b10 OVERLAY size=   82 ovl fileoff=+0x11a10 code=9088 relocs=191 entries=10 prologues=19
+257 2b16 seg     size=62182 
+258 31be data    size=    3 
+259 31be data    size=    3 
+260 31be data    size=    3 
+261 31da data    size=    9 
+262 31da data    size=    9 
+263 31dc data    size=    1 
+264 31dc data    size=    1 
+265 31dc data    size=    7 
+266 31dc data    size=    7 
+267 3a44 data    size=    5 
+268 3a45 seg     size=  128 
+data-file names in DGROUP (46): COIN.CPS CREDITS.TXT CREDITS2.CPS CREDITS3.CPS DESTROY0.CPS DESTROY1.CPS DESTROY2.CPS DESTROY3.CPS DOORWAY1.CPS DOORWAY2.CPS DRAGON1.CPS DRAGON2.CPS EOBDATA.SAV EOSPREFS.DAT FADING.DAT FINAL.SAV FONT6.FNT FONT8.FNT HEROES.CPS HURRY1.CPS HURRY2.CPS INTRO.EGA ITEM.DAT ITEMTYPE.DAT KHELBAN1.CPS KHELBAN2.CPS KHELBAN3.CPS KHELBAN4.CPS KHELBAN5.CPS KHELBAN6.CPS LEVELS.TMP MAGIC.CPS MENU.CPS MENU.EGA PALETTE0.PAL PALETTE1.PAL PALETTE2.PAL PALETTE3.PAL PALETTE4.PAL START.EXE STREET1.CPS STREET2.CPS TEXT.DAT THANKS.CPS WESTWOOD.CPS WINDING.CPS

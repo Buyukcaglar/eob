@@ -1,0 +1,61 @@
+EOBREPLAY 1
+# EOB1 1.7 (CD): answer START's questions (MCGA, AdLib, mouse), skip the intro, START A NEW PARTY, create four
+# characters with the mouse (race, class, alignment, first face, KEEP, name), PLAY, then walk a few steps.
+game  eob1-1.7-cd
+run   START.EXE
+config driver=MCGA sound=adlib mouse=yes
+clock 1992-01-01T12:00:00
+cpu   ips=4000000
+pit0  divisor-at-start=65536
+start tick=0
+@20 type "4"
+@40 type "1"
+@60 type "y"
+@200 press esc
+@1900 mark menu
+@2000 click 130 178
+# character 1
+@3600 click 35 70
+@4300 click 180 80
+@4900 click 170 80
+@5500 click 180 80
+@6200 click 190 80
+@6900 click 282 181
+@7600 type "Ann"
+@7700 press enter
+# character 2
+@8300 click 100 70
+@9000 click 180 80
+@9600 click 170 80
+@10200 click 180 80
+@10900 click 190 80
+@11600 click 282 181
+@12300 type "Bob"
+@12400 press enter
+# character 3
+@13000 click 35 140
+@13700 click 180 80
+@14300 click 170 80
+@14900 click 180 80
+@15600 click 190 80
+@16300 click 282 181
+@17000 type "Cid"
+@17100 press enter
+# character 4
+@17700 click 100 140
+@18400 click 180 80
+@19000 click 170 80
+@19600 click 180 80
+@20300 click 190 80
+@21000 click 282 181
+@21700 type "Dee"
+@21800 press enter
+@22500 click 65 187
+@25200 mark dungeon
+@25500 click 50 135
+@26000 click 33 135
+@26500 click 33 135
+@27000 click 15 135
+@27500 click 33 135
+@28200 mark walked
+end @28300
