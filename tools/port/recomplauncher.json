@@ -8,7 +8,6 @@
       "id": "eob1",
       "label": "Your Eye of the Beholder folder (version 1.7: the CD or GOG release).",
       "role": "game",
-      "optional": true,
       "formats": [{ "type": "folder" }],
       "check": { "file": "EOBDATA1.PAK" }
     },
@@ -16,7 +15,6 @@
       "id": "eob2",
       "label": "Your Eye of the Beholder II folder (English version 1.1: the CD or GOG release).",
       "role": "game",
-      "optional": true,
       "formats": [{ "type": "folder" }],
       "check": { "file": "DARKMOON.CPS" }
     },
@@ -24,7 +22,6 @@
       "id": "eob3",
       "label": "Your Eye of the Beholder III folder (version 1.1: the CD or GOG release).",
       "role": "game",
-      "optional": true,
       "formats": [{ "type": "folder" }],
       "check": { "file": "EYE.RES" }
     }
