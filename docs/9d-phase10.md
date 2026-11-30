@@ -150,9 +150,8 @@ On the owner's Mac mini M4 (macOS 27, Apple clang 21), a universal build (arm64 
     export MACOSX_DEPLOYMENT_TARGET=12.0 CC="cc -arch arm64 -arch x86_64"
     export PKG_CONFIG_PATH=$PWD/build/sdl3/universal/lib/pkgconfig
     python3 -I tools/port/build.py
-    EOB_CODESIGN_IDENTITY="Developer ID Application: ..." python3 -I tools/port/package.py
-    xcrun notarytool submit build/package/EOB64-v<version>-macOS-universal.zip --keychain-profile <profile> --wait
-    xcrun stapler staple build/package/EOB64.app    # then zip the app again (ditto -c -k --keepParent)
+    EOB_CODESIGN_IDENTITY="Developer ID Application: ..." EOB_NOTARY_PROFILE=<profile> \
+        python3 -I tools/port/package.py    # signs, notarises, staples, zips build/package/macOS/ again
 
 `build/asm/<game>/<program>/*.EXE` (the MZ headers the build reads) are the originals from `_extracted/`, which the
 rebuilt executables equal byte for byte (tools/build/build.py's SHA-1s). Found by the first build, fixed:
@@ -167,7 +166,8 @@ rebuilt executables equal byte for byte (tools/build/build.py's SHA-1s). Found b
    `eob`, signing with `$EOB_CODESIGN_IDENTITY` (hardened runtime, timestamp; no entitlements needed: no JIT, the
    program libraries carry the same team).
 
-The notarised v1.0 archive is a file of the private repository's release `v1.0-macos` (never committed: the tree
+The zip's top holds `EOB64.app` and `recomplauncher.json` (outside the bundle, whose signature stays whole), without
+extended attributes (no `._` files). The notarised v1.0 archive is a file of the private repository's release `v1.0-macos` (never committed: the tree
 takes no binaries, `tools/check_tree.py`).
 
 ### 4.8 Game launchers and listings (added 2026-11-30, release v1.0.0)
@@ -177,7 +177,10 @@ them. What each one reads, and what the project gives it:
 
 | Launcher or site | Reads | The project gives |
 |---|---|---|
-| RecompLauncher (recomplauncher.com) | one file per system named `<Name>-v<x.y.z>-<System>-<arch>`, a `v` tag; `recomplauncher.json` at the top of the package (its schema, `format` 1) | the package names of §4.6; `tools/port/recomplauncher.json` in every package: the three games (`games`), each with its own optional folder input (`check.file` EOBDATA1.PAK, DARKMOON.CPS, EYE.RES) passed as `--game=DIR` (`src/frontend/eob.c` splits `--name=value`; a folder the player did not choose drops the argument, and the game's folder comes from `eob.ini`), the saves `{install}/save` and `{install}/eob.ini`. Validated against the published schema |
+| RecompLauncher (recomplauncher.com) | one file per system named `<Name>-v<x.y.z>-<System>-<arch>`, a `v` tag; `recomplauncher.json` at the top of the package (its schema, `format` 1) | the package names of §4.6; `tools/port/recomplauncher.json` in every package: the three games (`games`), each with its own optional folder input (`check.file` EOBDATA1.PAK, DARKMOON.CPS, EYE.RES) passed as `--game=DIR` (`src/frontend/eob.c` splits `--name=value`; a folder the player did not choose drops the argument, and the game's folder comes from `eob.ini`), the saves `{install}/save` and `{install}/eob.ini`; for macOS (2026-11-30, the Mac) the program also as
+`EOB64.app/Contents/MacOS/eob` (the schema's own form for a bundle, valid before its Beta 55) and the saves also in
+`{home}/Library/Application Support/EOB64` (where the bundle keeps them, §4.3; the schema has no macOS placeholder of
+its own). Validated against the published schema |
 | Quiver | the GitHub release; the system and processor from the file's name | the package names |
 | Decomp Buddy | the repository link (a submission form); no format | — |
 | sp00nznet's recomp-launcher | `launcher/launcher.json` and a setup command; its installers are built by its reusable workflow | `launcher/launcher.json` and `launcher/setup.ps1` (fetches the newest Windows package into the folder and names the chosen game folder in `eob.ini`). The workflow is not added: it runs that repository's code at `main` with write access to the releases, which is the owner's call |
@@ -219,9 +222,10 @@ WP1–WP9 done 2026-11-28; WP10 (the Mac run) open. The phase closes with X5 and
 2026-11-30: **v1.0.0** released on the owner's order (public repository) with one package per system and its
 `.sha256`: `EOB64-v1.0.0-Windows-x64.zip` (Windows hostcheck PASSED on the release's tree),
 `EOB64-v1.0.0-Linux-x64.tar.gz` (`port_vm.py --ref` the release's commit, HOSTCHECK PASSED in the VM) and
-`EOB64-v1.0.0-macOS-universal.zip` (the Mac's notarised build of §4.7 from 5cd4cdc, the private release
-`v1.0-macos`'s file renamed to the names of §4.6; it lacks the sidebar border and `--name=value` below, which do not
-change the games). Not released: Linux ARM64, whose package carries the console-only SDL3 of the checks (no window
+`EOB64-v1.0.0-macOS-universal.zip` (first the Mac's notarised build of §4.7 from 5cd4cdc, renamed; it lacked the
+sidebar border, `--name=value` and `recomplauncher.json`. Rebuilt the same day on the Mac from the release's tree with
+the macOS entries of §4.8: notarised, stapled, `eob1-intro` and `eob2-newparty` equal on arm64 and x86-64; the
+launcher's scripted UI not run there, its seeds are in the Windows records bundle). Not released: Linux ARM64, whose package carries the console-only SDL3 of the checks (no window
 system); a desktop build needs SDL3 cross-built with X11 and Wayland. The release's changes: the
 launcher's sidebar marks the chosen game with the gold border of the other lists instead of a bar at its left; the
 launchers' files of §4.8; the README's screenshots (`tools/port/readme_shots.py`, `docs/images/`).

@@ -13,7 +13,9 @@ Usage: python -I tools/port/package.py [--out DIR] [--check [REPLAY]]
            Contents/Frameworks/libSDL3.0.dylib with the executable's load path set to it, Contents/Resources/
            eob.icns and the licences, Info.plist), signed ad hoc (no developer identity: the first start needs the
            user's confirmation in Finder; a locally built bundle starts as it is), or with $EOB_CODESIGN_IDENTITY
-           (a Developer ID Application identity: hardened runtime and a secure timestamp, ready for notarisation).
+           (a Developer ID Application identity: hardened runtime and a secure timestamp), then with
+           $EOB_NOTARY_PROFILE notarised (xcrun notarytool's keychain profile), stapled and zipped again. The zip's
+           top holds EOB64.app and recomplauncher.json (built in DIR/macOS/).
            <arch> is `universal` when the executable holds arm64 and x86_64 (CC="cc -arch arm64 -arch x86_64"
            with a universal SDL3)
   and <package>.sha256 beside each. The names carry the system and the processor (<arch> x64, arm64 or universal)
@@ -236,8 +238,9 @@ def macos(out, ver, pb):
     exe, libs = files(pb)
     archs = run(['lipo', '-archs', exe]).split()
     machine = 'universal' if len(archs) > 1 else archs[0] if archs else platform.machine()
-    app = os.path.join(out, 'EOB64.app')
-    shutil.rmtree(app, ignore_errors=True)
+    stage = os.path.join(out, 'macOS')                 # the zip's top: EOB64.app and recomplauncher.json
+    shutil.rmtree(stage, ignore_errors=True)
+    app = os.path.join(stage, 'EOB64.app')
     mac, res, fw = (os.path.join(app, 'Contents', d) for d in ('MacOS', 'Resources', 'Frameworks'))
     for d in (mac, res, fw):
         os.makedirs(d)
@@ -289,10 +292,31 @@ def macos(out, ver, pb):
     run(sign + [app])
     if ident:
         run(['codesign', '--verify', '--deep', '--strict', app])
+    # RecompLauncher's description beside the bundle (outside it: the bundle's signature stays whole)
+    shutil.copy2(MANIFEST, os.path.join(stage, 'recomplauncher.json'))
     path = os.path.join(out, 'EOB64-v%s-macOS-%s.zip' % (ver, arch(machine)))
-    if os.path.exists(path):
-        os.remove(path)
-    run(['ditto', '-c', '-k', '--keepParent', app, path])      # keeps the bundle's modes and links
+
+    def pack():
+        if os.path.exists(path):
+            os.remove(path)
+        # the folder's contents at the top, modes kept; no extended attributes (._ files in the zip)
+        run(['ditto', '-c', '-k', '--norsrc', '--noextattr', '--noqtn', '--noacl', stage, path])
+    pack()
+    profile = os.environ.get('EOB_NOTARY_PROFILE')
+    if profile:
+        # Apple's notary service (a keychain profile of xcrun notarytool store-credentials), then the ticket
+        # stapled to the bundle and the zip made again with it
+        if not ident:
+            raise SystemExit('package: EOB_NOTARY_PROFILE needs EOB_CODESIGN_IDENTITY')
+        r = subprocess.run(['xcrun', 'notarytool', 'submit', path, '--keychain-profile', profile, '--wait',
+                            '--timeout', '30m'], capture_output=True, text=True)
+        sub = [l.split(':', 1)[1].strip() for l in r.stdout.splitlines() if l.strip().startswith('id:')]
+        status = [l.split(':', 1)[1].strip() for l in r.stdout.splitlines() if l.strip().startswith('status:')]
+        print('  notarisation %s: %s' % (sub[0] if sub else '?', status[-1] if status else r.stderr.strip()))
+        if r.returncode or not status or status[-1] != 'Accepted':
+            raise SystemExit('package: notarisation failed\n' + r.stdout + r.stderr)
+        run(['xcrun', 'stapler', 'staple', app])
+        pack()
     return path
 
 

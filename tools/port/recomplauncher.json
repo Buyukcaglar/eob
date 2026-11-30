@@ -26,11 +26,12 @@
       "check": { "file": "EYE.RES" }
     }
   ],
-  "start": { "program": ["eob.exe", "eob"] },
+  "start": { "program": ["eob.exe", "eob", "EOB64.app/Contents/MacOS/eob"] },
   "games": [
     { "id": "eob1", "name": "Eye of the Beholder", "args": ["--play", "eob1", "--game={input:eob1}"], "inputs": ["eob1"] },
     { "id": "eob2", "name": "Eye of the Beholder II: The Legend of Darkmoon", "args": ["--play", "eob2", "--game={input:eob2}"], "inputs": ["eob2"] },
     { "id": "eob3", "name": "Eye of the Beholder III: Assault on Myth Drannor", "args": ["--play", "eob3", "--game={input:eob3}"], "inputs": ["eob3"] }
   ],
-  "saves": ["{install}/save", "{install}/eob.ini"]
+  "saves": ["{install}/save", "{install}/eob.ini", "{home}/Library/Application Support/EOB64/save",
+            "{home}/Library/Application Support/EOB64/eob.ini"]
 }
