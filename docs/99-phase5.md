@@ -165,8 +165,8 @@ Started 2026-11-13.
 | Q5 | met: each check compares the files the native VM writes (`SAVEGAME.DIR`, `ITEMS_ss.BIN`, `LVLll_ss.BIN`, the `.TMP` copies) with the oracle's |
 | Q6 | met: `tools/aesop/cine_check.py --suite`: INTRO, LICH, DARK, FINALE equal on every record |
 | Q7 | met: CHGEN and the cut-scenes run in the process; replays `eob3-newgame`, `eob3-intro`, `eob3-ending` cross launches |
-| Q8 | moved to Phase 10 (R6) |
-| Q9 | open: the owner's manual test (checklist §6.1), begun 2026-11-27: steps 1 to 6 pass, 7-12 not yet reported (results under the checklist) |
+| Q8 | moved to Phase 10 (R6); met there 2026-11-28 as X2 (`9d-phase10.md` §6) |
+| Q9 | **closed 2026-11-28**: the owner's manual test (checklist §6.1), begun 2026-11-27: steps 1 to 6 pass; steps 7-12 closed by the owner's decision: the checklist is not walked step by step; the owner plays the games and reports problems as they meet them |
 
 * **WP1** (done; the chain with the helpers: Q7 below): the 32-bit oracle runs `AESOP.EXE eye start` headless and deterministically to the main menu
   (tick 63, 3.5 virtual seconds; 4 s on the host), with the Sound Blaster digital driver and the AdLib music driver
@@ -291,7 +291,7 @@ Results (the owner, on `eob.exe` of 2026-11-27, the Windows-subsystem build with
 | 4 | ok (2026-11-27) |
 | 5 | ok (2026-11-27) |
 | 6 | ok (2026-11-27) |
-| 7-12 | not yet reported |
+| 7-12 | not walked: closed by the owner on 2026-11-28: the checklist is not walked step by step; the owner plays the games and reports problems as they meet them |
 
 ## 7. Order
 

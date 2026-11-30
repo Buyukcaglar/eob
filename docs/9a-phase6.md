@@ -205,7 +205,7 @@ Started 2026-11-13.
 | A5 | **withdrawn 2026-11-14** by the owner (met in M8c, then removed; §4.5). `automap_ui.py` still renders every level of the three games (EOB1 12, EOB2 22, EOB3 14) fully revealed, hashed with the rest |
 | A6 | **met 2026-11-14 (M8c)**: `tests/run.py --port --automap -j 4` (the automap opened, used and closed every 5 frames): the port suite 13/13 equal (digests and files), the AESOP suite 9/9 (traces and files), the cut-scenes 4/4. The automap's keys go to it only (`pump` takes Tab when no events are scripted; the map's loop takes the rest) |
 | A7 | **met 2026-11-14**: §4.6 as built; the debug cases of `automap_ui.py` change a character's hit points and strength in each game and read them back (`state`), heal, restore spells, identify, reveal, teleport (EOB2, EOB3; EOB1's party faces a wall there and the refusal is checked), then save: the sidecar is marked. Deviations: no inventory editing (moving items needs the game's own item chains, `60` §9) and no level change in the teleport; EOB3 has no identify |
-| A8 | open: the owner's test, §6.1 |
+| A8 | **closed 2026-11-28**: closed by the owner on 2026-11-28: the checklist is not walked step by step; the owner plays the games and reports problems as they meet them (§6.1 stays as a guide) |
 
 * **WP1 done**: `src/inspect/inspect.h` (views `InspPos`, `InspCell`, `InspMonster`, `InspItem`, `InspMember`;
   events moved/turned/level/program by `insp_poll`), `inspect.c` for EOB1/EOB2 over the program libraries' state

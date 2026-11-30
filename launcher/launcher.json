@@ -1,0 +1,17 @@
+{
+  "title": "Eye of the Beholder I-III",
+  "repo": "Buyukcaglar/eob",
+  "accent": "#e2b55a",
+  "note": {
+    "windows": "The setup downloads the newest Windows build (about 5 MB) of Eye of the Beholder 64bit from the project's releases. No game files are downloaded: you choose your own game folder, and the program's launcher finds the other two games.",
+    "default": "This installer sets up the Windows build only. On Linux, download the release package from the project's page."
+  },
+  "game": {
+    "name": "Eye of the Beholder",
+    "files": ["EOBDATA1.PAK", "DARKMOON.CPS", "EYE.RES"]
+  },
+  "setup": {
+    "windows": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "launcher\\setup.ps1", "-Yes", "-Game", "{game}"]
+  },
+  "play": "eob.exe"
+}

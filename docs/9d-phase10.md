@@ -1,0 +1,258 @@
+# Phase 10 — Linux and macOS ports: detailed plan
+
+Phase 10 of [`90-roadmap.md`](90-roadmap.md) in working detail. Input: the one executable `eob` of Phase 7
+([`9b-phase7.md`](9b-phase7.md)) with the enhancements of Phase 8 ([`9c-phase8.md`](9c-phase8.md)), which run the
+three games on Windows; Phase 4's Linux check of EOB1 and EOB2 in the pinned Debian VM ([`98-phase4.md`](98-phase4.md)
+N7, `tools/vm/port_vm.py`); Phase 5's criterion Q8 (EOB3 on Linux), moved here by the owner on 2026-11-13 ("Linux
+and macOS ports are Phase 10 items themselves": macOS first, Linux last). Planned and started 2026-11-28 on the
+owner's go-ahead ("complete all rest of the open tasks"; the owner's manual tests of the earlier phases were closed
+the same day: the owner plays and reports problems as they meet them). The choices of §8 are taken as recommended
+and can be revised by the owner.
+
+## 1. What this phase delivers
+
+1. **One source tree for three systems**: everything `tools/port/build.py` builds on Windows (the program libraries
+   of EOB1, EOB2 and EOB3's CHGEN, the one executable with the launcher, the AESOP VM, the cut-scene player, the
+   inspectors, the automap, the enhancements) builds with clang on Linux and on macOS, on x86-64 and on ARM64
+   (Apple silicon), with no source file of its own per system beyond the window chrome.
+2. **The same checks on each system**: the port suite (EOB1 and EOB2 against the oracle's schedules, the graphics
+   modes included), CHGEN's check, the AESOP VM's trace check, the cut-scene player's, the inspector's views, the
+   automap's models and scripted UI, the launcher's scripted UI, the unit tests; all against the oracle's records
+   of the Windows machine (the oracle is deterministic across systems, `91` E2).
+3. **What Windows has in its own way**, in a portable form: the window's icon, the About box with the licences, the
+   EOB2 import in EOB3, MIDI output, the settings' and saves' places.
+4. **Packages**: a `.tar.gz` for Linux and an application bundle (`EOB64.app`, zipped) for macOS, beside Windows'
+   zip, made by one tool.
+
+## 2. Targets
+
+| System | Compiler | SDL3 | Checked on |
+|---|---|---|---|
+| Linux x86-64 | Debian 13's clang 19 (clang only: the build uses its `-nostdlibinc`) | 3.4 or later: built from the pinned source release (`tools/port/sdl_build.py`; Debian 13 has 3.2) | the pinned Debian 13 VM under QEMU (`tools/vm/port_vm.py`) |
+| Linux ARM64 | the same clang, `--target=aarch64-linux-gnu` (`EOB_TARGET`) | the same source, built without window systems | the same VM: built there, run by `qemu-user` (stands for the ARM64 questions of Apple silicon as far as Linux can) |
+| macOS 12 or later, ARM64 and x86-64 | Apple clang (Xcode command line tools) | Homebrew's `sdl3` | a Mac: `tools/port/hostcheck.py` with the records bundle (§4.5) |
+
+The games' versions are Phase 7's (`9b` §2).
+
+## 3. Exit criteria
+
+| # | Criterion | How it is checked |
+|---|---|---|
+| X1 | **Builds everywhere**: `tools/port/build.py` builds every program library and `eob` on Linux x86-64, Linux ARM64 and macOS (both architectures), from the sources Windows builds | the build step of `tools/port/hostcheck.py` |
+| X2 | **Linux, the games**: in the Debian VM the port suite (all replays `tools/port/check.py` runs on Windows, `eob3-chgen` included), the AESOP suite and the cut-scenes are equal to the oracle's records; `status.py --check`; this is also Phase 5's Q8 | `tools/vm/port_vm.py` |
+| X3 | **Linux, the rest**: the inspector's views, the automap's level models and scripted UI, the launcher's scripted UI, the Phase 8 checks (rules, quick-save, MIDI stream) and the unit tests that do not need the DOS tool chain pass in the VM | `tools/vm/port_vm.py` (hostcheck's further steps) |
+| X4 | **ARM64**: X2 holds for the ARM64 build run under `qemu-user` | `tools/vm/port_vm.py --arch arm64` |
+| X5 | **macOS**: X1–X3 on a Mac | `tools/port/hostcheck.py --bundle` on the Mac, its result file |
+| X6 | **System parts**: window icon, About box (licences), EOB2 import, MIDI, full screen and remembered windows work without Windows' API; settings and saves live beside the executable or, for an installed program, in the user's own folder | scripted runs on SDL's dummy drivers; the code paths shared with X2/X3 |
+| X7 | **Packages**: `tools/port/package.py` writes the system's package; the unpacked package starts and passes a headless run of one replay | in the VM; on the Mac |
+| X8 | **No regression** on Windows: all suites as at Phase 8's exit | the suites |
+| X9 | **Playable**: the owner plays each game on macOS and on Linux | owner; as decided 2026-11-28, by reports as problems are met, not a checklist |
+
+## 4. Design decisions
+
+### 4.1 One POSIX path, no Objective-C
+
+The hosts already separate Windows' API from the rest (`#ifdef _WIN32` with a POSIX branch: `dlopen`, `opendir`,
+`nanosleep`). Phase 10 keeps two families, Windows and POSIX; macOS takes the POSIX branch and differs only where
+the system does (`__APPLE__`): the libraries' suffix (`.dylib`), the place of the user's files, the way a URL is
+opened (SDL does both for us: `SDL_GetPrefPath`, `SDL_OpenURL`). Nothing is written in Objective-C: what the window
+needs beyond SDL's own (an About box, a file chooser) is done with SDL3 (`SDL_ShowMessageBox`,
+`SDL_ShowOpenFileDialog`), so the same C is compiled and checked in the Linux VM.
+
+### 4.2 The window chrome without Windows
+
+`src/platform/host/win_chrome.c` (title bar theme, system menu, About dialog) stays Windows' own. The other systems
+get `sdl_chrome.c` with the same interface: the window's icon from the PNG the launcher already carries
+(`fe_assets.c`), the About box as a message box with the version, the licences' summary and a button that opens the
+repository's page, and the EOB2 import through SDL's file dialog. They are reached by keys, since there is no
+system menu to extend: Ctrl+F1 About (F1 alone is a key of the games), Ctrl+I import (EOB3, as on Windows).
+
+### 4.3 Files' places
+
+On Windows the settings (`eob.ini`) and the saves (`save/<game>/`) are beside the executable, and stay there. A
+macOS bundle and a Linux package installed system-wide cannot be written to, so on the other systems: beside the
+executable when `eob.ini` is there or the directory can be written and is not inside an application bundle (the
+build tree, a package unpacked in the user's folder), otherwise the user's folder
+(`~/Library/Application Support/EOB64/`; `$XDG_DATA_HOME/EOB64/` or `~/.local/share/EOB64/`):
+`src/frontend/settings.c` `data_directory()`, unit test `tests/unit/test_frontend.py` `UserFolder`.
+
+### 4.4 ARM64
+
+The port's C is 16-bit code lowered to fixed-width C (`98` §4.2) and built with `-fwrapv -fsigned-char
+-fno-strict-aliasing`; x86-64 is the only processor it has run on. What can differ on ARM64 and is not visible to a
+compiler: shifts by the width or more, division by zero (no trap on ARM), unaligned or type-punned access, calls
+through function pointers of another type (Apple's ARM64 passes variadic arguments on the stack), `char`'s sign,
+`long double`. The replays are the check: the ARM64 build must pass them (X4). (Runs with
+`-fsanitize=undefined` were planned as a first look and not made: the ARM64 replays answer the question directly.)
+
+Looked at for Apple's convention, which Linux ARM64 cannot show (2026-11-28): every declaration of the 15 functions
+defined with `...` in the games' C and the run-time library is variadic too; the 89 calls through pointers declared
+without a prototype (`drawLineFunc`, `printTextFunc`, `copyBlockFunc`, `fillRectFunc`, `copyPageFunc`,
+`endCallback`) all reach functions with fixed arguments, which Apple passes as Linux does.
+
+Found by the ARM64 run (2026-11-28): five EOB2 replays differed (`eob2-camp`, `-combat`, `-ega`, `-newparty`,
+`-saveload`: decorations drawn that the original does not draw, then the timing after them). EOB2 writes past the end
+of `wllVmpMap[46]` (wall types up to 80) into the variables after it in DGROUP (`illusionWallsShown`,
+`wllVmpMapRest`); the native build had other neighbours there, which differ by system: x86-64 aligns an array of
+16 bytes or more to 16, ARM64 packs, so the writes landed in different entries of `wllShapeMap` (on x86-64 in
+entries that the replays did not show). Now `tools/port/lower16.py` gives every initialised file-scope variable of
+the games' C without pointers alignment 1, and the games' C is compiled with `-fno-zero-initialized-in-bss`: the
+initialised data keep the original's order, sizes and neighbours on every system.
+
+### 4.4a Constant data the games write (macOS)
+
+The games change what C calls constant: Borland keeps literals and `const` data in DGROUP (`98` §4.3). On Windows
+and Linux the program library's read-only data is made writable when it is loaded (`src/platform/rtl/image.c`). A
+Mach-O library keeps them in `__TEXT`, which can never become writable, so for macOS the games' C is compiled with
+`-fwritable-strings -Dconst=` (`tools/port/native.py` `DATA_FLAGS`): nothing of it is read-only and `image.c` has
+nothing to do. `EOB_DATA_FLAGS=1` builds that way on any system; the Linux VM's port suite passes built so (22 of
+22, 2026-11-28), which is the check of this path short of a Mac.
+
+### 4.5 Checking on a machine without the oracle's tool chain
+
+`tools/port/hostcheck.py` is what the VM ran from a shell script until now, as one tool for any host: build, status
+table, unit tests, each suite with `--reuse`, a result line per step. It needs the repository, and a **records
+bundle** (`tools/port/bundle.py`, a tar): the games' working copies, the rebuilt executables whose headers the
+build reads, the seeds and the oracle's records of every replay. The VM gets the bundle from the host over HTTP as
+before; a Mac gets it as a file (`hostcheck.py --bundle FILE`). The bundle holds game files: it is never committed
+or published.
+
+The Mac run (X5, X7 on macOS), on a Mac with the private repository (`eob-dev`) checked out:
+
+    xcode-select --install                       # the compiler, once
+    brew install sdl3 pkgconf                    # SDL3 3.4 or later
+    python3 -m venv build/venv && build/venv/bin/pip install unicorn==2.1.4
+    build/venv/bin/python -I tools/port/hostcheck.py --bundle eob-records.tar -j 4
+
+`eob-records.tar` is written on the Windows machine by `python -I tools/port/bundle.py build/eob-records.tar` and
+carried over by hand. The result is `build/hostcheck/result.txt` (one `<STEP>-RESULT` line a step, `HOSTCHECK
+PASSED` at the end); the package is `build/package/EOB64-v<version>-macOS-<arch>.zip`.
+
+### 4.6 Packages
+
+`tools/port/package.py` writes `build/package/EOB64-v<version>-<system>-<arch>` (`x64`, `arm64` or `universal`, since v1.0.0, §4.8): Windows the zip of `eob.exe`,
+`SDL3.dll`, the program libraries and `LICENSE` (as the first release was made by hand); Linux a `.tar.gz` of
+`eob`, the libraries, `libSDL3.so.0` (the pinned build; `eob` looks beside itself, `$ORIGIN`), `LICENSE`, the
+third parties' licences, a README, a `.desktop` file and the icon; macOS
+`EOB64.app` (`Contents/MacOS/eob` with the libraries beside it, `Info.plist`, `eob.icns` written from the icon's
+PNG, SDL3 copied into `Contents/Frameworks` with the executable's load path set), zipped. No game files in any.
+Signing and notarisation need the owner's Apple developer identity and are left to the owner (an unsigned bundle
+runs after the user's confirmation; a locally built one runs as is). `package.py --check` unpacks the package and
+runs `eob --detect` and one replay's check with the unpacked executable (X7).
+
+### 4.7 The first Mac build (2026-11-30, v1.0)
+
+On the owner's Mac mini M4 (macOS 27, Apple clang 21), a universal build (arm64 and x86-64, macOS 12 or later):
+
+    # SDL 3.4.18 from the pinned source (not tools/port/sdl_build.py), by CMake with
+    #   -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0 into build/sdl3/universal
+    #   (Homebrew's sdl3 is arm64 only)
+    export MACOSX_DEPLOYMENT_TARGET=12.0 CC="cc -arch arm64 -arch x86_64"
+    export PKG_CONFIG_PATH=$PWD/build/sdl3/universal/lib/pkgconfig
+    python3 -I tools/port/build.py
+    EOB_CODESIGN_IDENTITY="Developer ID Application: ..." python3 -I tools/port/package.py
+    xcrun notarytool submit build/package/EOB64-v<version>-macOS-universal.zip --keychain-profile <profile> --wait
+    xcrun stapler staple build/package/EOB64.app    # then zip the app again (ditto -c -k --keepParent)
+
+`build/asm/<game>/<program>/*.EXE` (the MZ headers the build reads) are the originals from `_extracted/`, which the
+rebuilt executables equal byte for byte (tools/build/build.py's SHA-1s). Found by the first build, fixed:
+
+1. **Unaligned pointers in initialised data**: the games' C is packed (`#pragma pack(1)`), so a struct with a
+   pointer field (EOB1's `FileData fileData[204]`) leaves 8-byte pointers at odd addresses. ARM64's chained fixups
+   cannot rebase them and ld64 refuses; the game libraries are linked with `-Wl,-no_fixup_chains` (classic rebase
+   opcodes, which x86-64's ld64 falls back to by itself): `tools/port/native.py` `link_flags`.
+2. **The residue's BSS labels** (`_program.c`'s assembler) need Mach-O's leading underscore: `tools/port/build.py`.
+3. `src/platform/pc/dos.c`'s `undelete` clashed with macOS' `unistd.h`: now `dos_undelete`.
+4. `tools/port/package.py`: `-universal` in the name of a fat build, the build machine's run paths taken out of
+   `eob`, signing with `$EOB_CODESIGN_IDENTITY` (hardened runtime, timestamp; no entitlements needed: no JIT, the
+   program libraries carry the same team).
+
+The notarised v1.0 archive is a file of the private repository's release `v1.0-macos` (never committed: the tree
+takes no binaries, `tools/check_tree.py`).
+
+### 4.8 Game launchers and listings (added 2026-11-30, release v1.0.0)
+
+The owner asked for the release to suit the launchers that install ports from GitHub releases and the sites that list
+them. What each one reads, and what the project gives it:
+
+| Launcher or site | Reads | The project gives |
+|---|---|---|
+| RecompLauncher (recomplauncher.com) | one file per system named `<Name>-v<x.y.z>-<System>-<arch>`, a `v` tag; `recomplauncher.json` at the top of the package (its schema, `format` 1) | the package names of §4.6; `tools/port/recomplauncher.json` in every package: the three games (`games`), each with its own optional folder input (`check.file` EOBDATA1.PAK, DARKMOON.CPS, EYE.RES) passed as `--game=DIR` (`src/frontend/eob.c` splits `--name=value`; a folder the player did not choose drops the argument, and the game's folder comes from `eob.ini`), the saves `{install}/save` and `{install}/eob.ini`. Validated against the published schema |
+| Quiver | the GitHub release; the system and processor from the file's name | the package names |
+| Decomp Buddy | the repository link (a submission form); no format | — |
+| sp00nznet's recomp-launcher | `launcher/launcher.json` and a setup command; its installers are built by its reusable workflow | `launcher/launcher.json` and `launcher/setup.ps1` (fetches the newest Windows package into the folder and names the chosen game folder in `eob.ini`). The workflow is not added: it runs that repository's code at `main` with write access to the releases, which is the owner's call |
+| recomp.fyi | `.recomp.json`, `.recomp-2.json` ... at the repository's root, one row each | one file per game (`tools/public/`, put at the public root by `tools/public_tree.py`) |
+
+## 5. Work packages
+
+| WP | Content | Output |
+|---|---|---|
+| WP1 | **Baseline**: the VM run on today's tree; what does not build or pass on Linux since Phase 4 | this file's §6 |
+| WP2 | **hostcheck and bundle**; the VM tool on them, with a development mode (a VM that stays up, reached by ssh) | `tools/port/hostcheck.py`, `tools/port/bundle.py`, `tools/vm/port_vm.py` |
+| WP3 | **POSIX build and fixes** until X2 holds | `tools/port/`, `src/` |
+| WP4 | **System parts** (§4.2, §4.3), MIDI on the other systems | `src/platform/host/sdl_chrome.c`, hosts, `src/frontend/` |
+| WP5 | **The other suites** on Linux (X3) | tools, tests |
+| WP6 | **ARM64** (X4) | `tools/vm/port_vm.py --arch arm64` |
+| WP7 | **macOS**: build path (`.dylib`, SDL3 from Homebrew or the framework), bundle | `tools/port/native.py`, `build.py`, `package.py` |
+| WP8 | **Packages** (X7) | `tools/port/package.py` |
+| WP9 | **Final runs** on Windows and in the VM (X8), documentation (`00`, `90`, READMEs) | |
+| WP10 | **The Mac run** (X5): decided 2026-11-28, on the owner's Mac mini M4 (Apple silicon, arm64), where the macOS port is developed further; an Intel (x86-64) macOS build stays unchecked until such a Mac is at hand | result file |
+
+## 6. Status
+
+Started 2026-11-28.
+
+| Exit criterion | Status |
+|---|---|
+| X1 | met for Windows, Linux x86-64 and Linux ARM64 (2026-11-28); macOS universal (arm64 and x86-64) 2026-11-30 on the Mac mini M4 (§4.7) |
+| X2 | met 2026-11-28: clean `tools/vm/port_vm.py` run, HOSTCHECK PASSED (port 22/22, AESOP 9/9, cine 4/4, `status.py --check`); Phase 5's Q8 with it |
+| X3 | met 2026-11-28 in the same run: inspect 22/22, levels, automap, launcher, rules, unit (with `UserFolder`, run as a plain user) |
+| X4 | met 2026-11-28: `port_vm.py --arch arm64`, HOSTCHECK PASSED, after the DGROUP layout fix (§4.4) |
+| X5 | partly 2026-11-30 (§4.7): `eob1-intro` equal on arm64 and on x86-64 (Rosetta), `eob2-newparty` equal on arm64, the oracle run on the Mac; the full `hostcheck.py` run is open |
+| X6 | met on Linux 2026-11-28 (icon, Ctrl+F1 About, data folder rule by `test_frontend.UserFolder`, MIDI and EOB2 import on the shared code paths); macOS with X5 |
+| X7 | met for Windows and Linux (x86-64, aarch64 tarballs; the package check plays `eob1-intro` equal) 2026-11-28; macOS: `EOB64-1.0.0-macOS-universal.zip`, signed, notarised and stapled, 2026-11-30 (§4.7) |
+| X8 | met 2026-11-28: Windows hostcheck PASSED with all Phase 10 changes (port 22/22, AESOP 9/9, cine 4/4, inspect 22/22, the rest) |
+| X9 | by the owner's reports (2026-11-28) |
+
+WP1–WP9 done 2026-11-28; WP10 (the Mac run) open. The phase closes with X5 and the owner's reports (X9).
+
+2026-11-30: **v1.0.0** released on the owner's order (public repository) with one package per system and its
+`.sha256`: `EOB64-v1.0.0-Windows-x64.zip` (Windows hostcheck PASSED on the release's tree),
+`EOB64-v1.0.0-Linux-x64.tar.gz` (`port_vm.py --ref` the release's commit, HOSTCHECK PASSED in the VM) and
+`EOB64-v1.0.0-macOS-universal.zip` (the Mac's notarised build of §4.7 from 5cd4cdc, the private release
+`v1.0-macos`'s file renamed to the names of §4.6; it lacks the sidebar border and `--name=value` below, which do not
+change the games). Not released: Linux ARM64, whose package carries the console-only SDL3 of the checks (no window
+system); a desktop build needs SDL3 cross-built with X11 and Wayland. The release's changes: the
+launcher's sidebar marks the chosen game with the gold border of the other lists instead of a bar at its left; the
+launchers' files of §4.8; the README's screenshots (`tools/port/readme_shots.py`, `docs/images/`).
+
+## 7. Order
+
+The owner's order is macOS first, Linux last. The work for both is the same POSIX code, and the only machine here
+that is not Windows is the Linux VM, so the shared work (WP1–WP6) is checked there first; the macOS parts (WP7) are
+written alongside and the Mac run (WP10) closes the macOS port. Linux's package and exit come after the macOS
+parts are written.
+
+## 8. Owner decisions (taken as recommended on 2026-11-28; revisable)
+
+1. **D1 SDL only, no Cocoa code** (§4.1): one portable chrome for macOS and Linux, less native than a macOS menu
+   bar entry, but checked on every build. A native macOS menu can be added later.
+2. **D2 Ctrl+F1 opens the About box** on macOS and Linux (§4.2).
+3. **D3 Files beside the executable when possible, else the user's folder** (§4.3); Windows unchanged.
+4. **D4 SDL3 bundled** in the Linux package (built from the pinned source: the distributions' SDL3 is still
+   older than 3.4) and in the macOS application (Homebrew's).
+5. **D5 No signing** of the macOS bundle by the project's tools (§4.6). Revised by the owner 2026-11-30: the v1.0
+   bundle is signed with the owner's Developer ID and notarised (`EOB_CODESIGN_IDENTITY`, §4.7).
+6. **D6 ARM64 Linux under emulation** as the stand-in for Apple silicon until a Mac runs the check (§4.4).
+
+## 9. Risks
+
+1. No Mac is reachable from the development machine, and no cross compiler for macOS is installed on it: the
+   macOS-only lines (`__APPLE__` in `settings.c`, the hosts' library path, CoreMIDI in `eob3_main.c`, `native.py`
+   and `package.py`'s bundle) are compiled and run for the first time on the Mac. They are kept few (§4.1), and
+   hostcheck reports each step.
+2. Apple's ARM64 calling convention for variadic functions differs from Linux's: a call through a mismatched
+   function pointer that works on Linux ARM64 can fail on a Mac. Looked at in §4.4: none found.
+3. SDL's software renderer or text rasteriser giving other pixels on another system would break the scripted UI
+   hashes (launcher, automap): the pictures are drawn by our own code into a buffer, so only the scaling could
+   differ; such hashes are taken before SDL's scaling.

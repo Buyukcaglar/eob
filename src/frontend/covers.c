@@ -8,13 +8,15 @@
          at 80,108, a line every 8 pixels, colour 15 with the shadow of colour 12, the first line chosen in
          colour 6); without the font the box stays empty;
    EOB3  the main menu as the game draws it: EYE.RES's "Backdrop" (190), then "Menu shapes" (188) over it, in the
-         colours of "Title palette" (334); the ordinals are those of the one supported EYE.RES (detect.c checks its
-         hash), and a file that does not fit them gives no picture.
+         colours of "Title palette" (334); the ordinals are those of the supported EYE.RES files (GOG's and the
+         retail 1.1, whose bitmaps src/aesop/res16.c converts; detect.c checks their hashes), and a file that does
+         not fit them gives no picture.
 
    A picture is 320x200 colour numbers and 256 colours of 6 bits each, as on the VGA. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "../aesop/res16.h"
 #include "ui.h"
 #include "../automap/wwfile.h"
 #include "../aesop/vfx.h"
@@ -154,6 +156,7 @@ static int eob3_cover(const char *dir, uint32_t *out)
     uint8_t *res = NULL;
     uint32_t len, bs = 0, ms = 0, ps = 0;
     const uint8_t *back, *menu, *pal;
+    uint8_t *conv_back = NULL, *conv_menu = NULL;
     int ok = 0;
     snprintf(path, sizeof path, "%s/EYE.RES", dir);
     if (!(f = fopen(path, "rb")))
@@ -167,6 +170,11 @@ static int eob3_cover(const char *dir, uint32_t *out)
         back = res_entry(res, len, 190, &bs);
         menu = res_entry(res, len, 188, &ms);
         pal = res_entry(res, len, 334, &ps);
+        /* the retail AESOP/16 file keeps them in GIL's form (src/aesop/res16.c) */
+        if (res16_is_gil_bitmap(back, bs) && (conv_back = res16_bitmap(back, bs, &bs)) != NULL)
+            back = conv_back;
+        if (res16_is_gil_bitmap(menu, ms) && (conv_menu = res16_bitmap(menu, ms, &ms)) != NULL)
+            menu = conv_menu;
         if (full_screen_shape(back, bs) && rows_inside(back, bs) && full_screen_shape(menu, ms) &&
             rows_inside(menu, ms) && pal && ps >= 4) {
             uint32_t count = (uint32_t)(pal[0] | pal[1] << 8), rgb = (uint32_t)(pal[2] | pal[3] << 8);
@@ -189,6 +197,8 @@ static int eob3_cover(const char *dir, uint32_t *out)
             }
         }
     }
+    free(conv_back);
+    free(conv_menu);
     free(res);
     fclose(f);
     return ok;

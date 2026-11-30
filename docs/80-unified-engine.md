@@ -32,7 +32,7 @@ Two conclusions follow:
    (platform, audio, video) and beside (inspector, automap, launcher, party transfer) the game logic.
 3. **The AESOP core targets AESOP/32**, the engine GOG actually ships (with the DAESOP-converted `EYE.RES`,
    `11-aesop-vogons-thread.md`). Supporting the reconstructed retail AESOP/16 `EYE.RES` (GIL bitmaps/fonts, 16-bit
-   pointer shape in `menu`) is an optional extra. Dungeon Hack, the other AESOP/16 game, would need about 45 extra
+   pointer shape in `menu`) was an optional extra; done 2026-11-28 for the retail 1.1 file (`10-aesop.md` §4.3a). Dungeon Hack, the other AESOP/16 game, would need about 45 extra
    natives (`ADDITIONAL_DH_RUNTIME_FUNCTIONS`); it is out of scope but cheap to keep possible.
 
 ## 2. Target architecture

@@ -55,8 +55,14 @@
 #include <mmsystem.h>                   /* midiOut: MIDI music (docs/9c-phase8.md section 4.7) */
 #else
 #include <dirent.h>
+#include <strings.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#ifdef __APPLE__
+#include <CoreMIDI/CoreMIDI.h>          /* MIDI music on macOS */
+#elif defined HAVE_ALSA
+#include <alsa/asoundlib.h>             /* MIDI music on Linux: ALSA's sequencer */
+#endif
 #endif
 #include <SDL3/SDL.h>
 #include "opl3.h"
@@ -70,6 +76,9 @@
 void chrome_preinit(void);              /* win_chrome.c: the OS theme and the About box */
 void chrome_init(void *hwnd);
 void chrome_set_game(const char *id);
+#else
+void chrome_set_game(const char *id);   /* sdl_chrome.c: the icon and the About box on macOS and Linux */
+void chrome_window(SDL_Window *win);
 #endif
 
 static SDL_Window *win;
@@ -379,7 +388,8 @@ static void feed_audio(void)
 static uint64_t fm_frames;               /* the music's frames generated so far */
 
 /* ---- MIDI music (docs/9c-phase8.md section 4.7): eob.ini music=mt32 or gm sends the game's MT-32 sequences to
-   a MIDI device (midi_device: its name, else the first; Windows' midiOut), at the music's own pace ---- */
+   a MIDI device (midi_device: its name, else the first; Windows' midiOut, macOS' CoreMIDI, Linux' ALSA
+   sequencer), at the music's own pace ---- */
 #ifdef _WIN32
 static HMIDIOUT midi_out;
 
@@ -426,8 +436,182 @@ static void midi_close(void)
         midi_out = NULL;
     }
 }
+#elif defined __APPLE__
+/* macOS: CoreMIDI. The destination named by midi_device (its display name, any case), else the first one; macOS
+   has no synthesiser of its own among them: an MT-32, Munt or a software synthesiser must be there. */
+static MIDIClientRef midi_client;
+static MIDIPortRef midi_port;
+static MIDIEndpointRef midi_dest;
+
+static void midi_send(const uint8_t *m, int len)
+{
+    static Byte buf[4096 + 64];
+    MIDIPacketList *list = (MIDIPacketList *)buf;
+    MIDIPacket *p;
+    if (!midi_dest || len <= 0 || len > 4096)
+        return;
+    p = MIDIPacketListInit(list);
+    p = MIDIPacketListAdd(list, sizeof buf, p, 0, (ByteCount)len, m);
+    if (p)
+        MIDISend(midi_port, midi_dest, list);
+}
+
+static int midi_open(const char *name)
+{
+    ItemCount i, n = MIDIGetNumberOfDestinations();
+    int named = 0;
+    if (!n)
+        return 0;
+    midi_dest = MIDIGetDestination(0);
+    for (i = 0; i < n && name[0]; i++) {
+        MIDIEndpointRef e = MIDIGetDestination(i);
+        CFStringRef s = NULL;
+        char text[128] = "";
+        if (MIDIObjectGetStringProperty(e, kMIDIPropertyDisplayName, &s) == noErr && s) {
+            CFStringGetCString(s, text, sizeof text, kCFStringEncodingUTF8);
+            CFRelease(s);
+        }
+        if (!strcasecmp(text, name)) {
+            midi_dest = e;
+            named = 1;
+        }
+    }
+    if (name[0] && !named)
+        fprintf(stderr, "eob3: no MIDI device %s, the first one plays\n", name);
+    if (MIDIClientCreate(CFSTR("Eye of the Beholder 64bit"), NULL, NULL, &midi_client) != noErr ||
+        MIDIOutputPortCreate(midi_client, CFSTR("MIDI out"), &midi_port) != noErr) {
+        midi_dest = 0;
+        return 0;
+    }
+    return 1;
+}
+
+static void midi_close(void)
+{
+    if (midi_dest) {
+        int ch;
+        for (ch = 0; ch < 16; ch++) {   /* all notes off, as midiOutReset does */
+            uint8_t off[3] = {(uint8_t)(0xB0 | ch), 123, 0};
+            midi_send(off, 3);
+        }
+        MIDIPortDispose(midi_port);
+        MIDIClientDispose(midi_client);
+        midi_dest = 0;
+    }
+}
+#elif defined HAVE_ALSA
+/* Linux: ALSA's sequencer (tools/port/build.py defines HAVE_ALSA when the system has its headers). Our output
+   port is connected to the port named by midi_device ("client:port" numbers as `aconnect -o` lists them, or a
+   part of the client's or the port's name, any case), else to the first port that takes MIDI and is not the
+   system's own "Midi Through" (a synthesiser such as FluidSynth or Munt, or a hardware interface). */
+static snd_seq_t *midi_seq;
+static snd_midi_event_t *midi_coder;
+static int midi_port = -1;
+
+static void midi_send(const uint8_t *m, int len)
+{
+    snd_seq_event_t ev;
+    if (!midi_seq || len <= 0)
+        return;
+    snd_seq_ev_clear(&ev);
+    snd_midi_event_reset_encode(midi_coder);
+    if (snd_midi_event_encode(midi_coder, m, len, &ev) <= 0 || ev.type == SND_SEQ_EVENT_NONE)
+        return;
+    snd_seq_ev_set_source(&ev, midi_port);
+    snd_seq_ev_set_subs(&ev);
+    snd_seq_ev_set_direct(&ev);
+    snd_seq_event_output_direct(midi_seq, &ev);
+}
+
+static int midi_has(const char *text, const char *part)
+{
+    size_t n = strlen(part);
+    for (; *text; text++)
+        if (!strncasecmp(text, part, n))
+            return 1;
+    return 0;
+}
+
+static int midi_open(const char *name)
+{
+    snd_seq_client_info_t *ci;
+    snd_seq_port_info_t *pi;
+    snd_seq_addr_t to;
+    int found = 0, first_client = -1, first_port = -1;
+    if (snd_seq_open(&midi_seq, "default", SND_SEQ_OPEN_OUTPUT, 0) < 0) {
+        midi_seq = NULL;
+        return 0;
+    }
+    snd_seq_set_client_name(midi_seq, "Eye of the Beholder 64bit");
+    midi_port = snd_seq_create_simple_port(midi_seq, "MIDI out", SND_SEQ_PORT_CAP_READ | SND_SEQ_PORT_CAP_SUBS_READ,
+                                           SND_SEQ_PORT_TYPE_MIDI_GENERIC | SND_SEQ_PORT_TYPE_APPLICATION);
+    if (midi_port < 0 || snd_midi_event_new(4096, &midi_coder) < 0)
+        goto fail;
+    snd_midi_event_no_status(midi_coder, 1);    /* every message with its status byte */
+    if (name[0] && strchr(name, ':') && snd_seq_parse_address(midi_seq, &to, name) == 0)
+        found = 1;
+    snd_seq_client_info_alloca(&ci);
+    snd_seq_port_info_alloca(&pi);
+    snd_seq_client_info_set_client(ci, -1);
+    while (!found && snd_seq_query_next_client(midi_seq, ci) >= 0) {
+        int client = snd_seq_client_info_get_client(ci);
+        if (client == SND_SEQ_CLIENT_SYSTEM || client == snd_seq_client_id(midi_seq))
+            continue;
+        snd_seq_port_info_set_client(pi, client);
+        snd_seq_port_info_set_port(pi, -1);
+        while (!found && snd_seq_query_next_port(midi_seq, pi) >= 0) {
+            unsigned cap = snd_seq_port_info_get_capability(pi);
+            if ((cap & (SND_SEQ_PORT_CAP_WRITE | SND_SEQ_PORT_CAP_SUBS_WRITE)) !=
+                (SND_SEQ_PORT_CAP_WRITE | SND_SEQ_PORT_CAP_SUBS_WRITE) ||
+                !(snd_seq_port_info_get_type(pi) & SND_SEQ_PORT_TYPE_MIDI_GENERIC))
+                continue;
+            if (name[0] && (midi_has(snd_seq_client_info_get_name(ci), name) ||
+                            midi_has(snd_seq_port_info_get_name(pi), name))) {
+                to.client = (unsigned char)client;
+                to.port = (unsigned char)snd_seq_port_info_get_port(pi);
+                found = 1;
+            } else if (first_client < 0 && !midi_has(snd_seq_client_info_get_name(ci), "Midi Through")) {
+                first_client = client;
+                first_port = snd_seq_port_info_get_port(pi);
+            }
+        }
+    }
+    if (!found && first_client >= 0) {
+        if (name[0])
+            fprintf(stderr, "eob3: no MIDI device %s, the first one plays\n", name);
+        to.client = (unsigned char)first_client;
+        to.port = (unsigned char)first_port;
+        found = 1;
+    }
+    if (found && snd_seq_connect_to(midi_seq, midi_port, to.client, to.port) == 0)
+        return 1;
+fail:
+    if (midi_coder)
+        snd_midi_event_free(midi_coder);
+    midi_coder = NULL;
+    snd_seq_close(midi_seq);
+    midi_seq = NULL;
+    return 0;
+}
+
+static void midi_close(void)
+{
+    if (midi_seq) {
+        int ch;
+        for (ch = 0; ch < 16; ch++) {   /* all notes off, as midiOutReset does */
+            uint8_t off[3] = {(uint8_t)(0xB0 | ch), 123, 0};
+            midi_send(off, 3);
+        }
+        snd_seq_drain_output(midi_seq);
+        snd_midi_event_free(midi_coder);
+        snd_seq_close(midi_seq);
+        midi_seq = NULL;
+        midi_coder = NULL;
+    }
+}
 #else
-static int midi_open(const char *name) { (void)name; return 0; }     /* Phase 10 */
+/* no MIDI interface built in (Linux without ALSA's headers): the AdLib music plays, with the message */
+static int midi_open(const char *name) { (void)name; return 0; }
 static void midi_send(const uint8_t *m, int len) { (void)m; (void)len; }
 static void midi_close(void) {}
 #endif
@@ -559,7 +743,7 @@ static void quicksave(uint64_t now)
     }
 }
 
-static void sync(void)
+static void host_sync(void)     /* not sync: unistd.h has one */
 {
     uint64_t now = SDL_GetTicksNS();
     if (now - last_pump > 4000000)
@@ -612,7 +796,7 @@ static void on_native(int idx, int32_t argc, const uint32_t *args, uint32_t resu
 }
 
 /* ---- files ------------------------------------------------------------------------------------------------ */
-static char exe_dir[1024];
+static char exe_dir[1024];              /* where eob.ini and the saves are (data_directory) */
 
 static int file_exists(const char *path)
 {
@@ -1070,20 +1254,8 @@ int aesop_main(int argc, char **argv)
             return 2;
         }
     }
-    {
-        char *p;
-#ifdef _WIN32
-        GetModuleFileNameA(NULL, exe_dir, sizeof exe_dir);
-#else
-        ssize_t n = readlink("/proc/self/exe", exe_dir, sizeof exe_dir - 1);
-        exe_dir[n > 0 ? n : 0] = 0;
-#endif
-        p = strrchr(exe_dir, '\\');
-        if (!p)
-            p = strrchr(exe_dir, '/');
-        if (p)
-            *p = 0;
-    }
+    /* eob.ini and the saves: beside the executable, or in the user's folder (src/frontend/settings.c) */
+    snprintf(exe_dir, sizeof exe_dir, "%s", data_directory());
     {                                   /* eob.ini's [eob3] (docs/9b-phase7.md section 4.3) */
         Settings set;
         settings_load(&set, exe_dir);
@@ -1104,8 +1276,8 @@ int aesop_main(int argc, char **argv)
         snprintf(game, sizeof game, "%s", game_arg);
     else if (has_game("."))
         snprintf(game, sizeof game, ".");
-    else
-        snprintf(game, sizeof game, "%s", ini_game);
+    else if (ini_game[0])
+        beside_exe(game, sizeof game, ini_game);    /* relative: beside the executable, as the launcher reads it */
     if (!game[0] || !has_game(game))
         fail("The game's files (EYE.RES) were not found. Choose the game's folder in the launcher (eob), give "
              "eob --play eob3 --game DIR, or name the folder in eob.ini ([eob3] game=DIR).");
@@ -1144,6 +1316,9 @@ int aesop_main(int argc, char **argv)
         fail(SDL_GetError());
 #ifdef _WIN32
     chrome_init(SDL_GetPointerProperty(SDL_GetWindowProperties(win), SDL_PROP_WINDOW_WIN32_HWND_POINTER, NULL));
+#else
+    chrome_set_game(GAME_ID);           /* sdl_chrome.c: the window's icon; Ctrl+F1 is the About box */
+    chrome_window(win);
 #endif
     /* played by hand: the window where it was left (eob.ini window=, winstate.c), kept again at the end */
     winstate_restore(win, hev ? NULL : gset.window);
@@ -1190,7 +1365,7 @@ int aesop_main(int argc, char **argv)
             idle_native = i;
     natives_generic_register();
     eob3_natives_register();
-    aesop_sync = sync;
+    aesop_sync = host_sync;
     aesop_fatal_hook = fatal_box;
     trace_native = on_native;
     gfx_vblank = vblank;

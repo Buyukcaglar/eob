@@ -1021,9 +1021,7 @@ static void sidebar(void)
         const char *sub, *state;
         char name[64];
         ui_round(F, x, y, w, h, R(10), sel ? C_SEL : hot ? C_HOVER : C_PANEL);
-        ui_ring(F, x, y, w, h, R(10), line(1), sel || hot ? C_EDGE_HI : C_EDGE);
-        if (sel)
-            ui_round(F, x, y + U(16), U(3), h - U(32), R(2), C_GOLD);
+        ui_ring(F, x, y, w, h, R(10), sel ? line(1.5f) : line(1), sel ? C_GOLD : hot ? C_EDGE_HI : C_EDGE);
         ui_image_draw(F, icon_of(i, U(40)), x + U(14), y + U(12), 0, 1, sel ? 0 : 70);
         title_parts(i, name, sizeof name, &sub);
         state = !gs(i)->game[0] ? "Not found yet" : !L.known[i] ? "Not this game" : L.det[i].label;
@@ -1585,6 +1583,13 @@ int launcher_main(int argc, char **argv)
     {
         void chrome_init(void *hwnd);
         chrome_init(SDL_GetPointerProperty(SDL_GetWindowProperties(win), SDL_PROP_WINDOW_WIN32_HWND_POINTER, NULL));
+    }
+#else
+    {
+        void chrome_set_game(const char *id);   /* sdl_chrome.c: the icon; Ctrl+F1 is the About box */
+        void chrome_window(SDL_Window *win);
+        chrome_set_game("launcher");
+        chrome_window(win);
     }
 #endif
     winstate_restore(win, L.set.launcher_window);   /* where it was left (eob.ini [launcher] window), and shown */

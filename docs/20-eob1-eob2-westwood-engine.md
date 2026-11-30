@@ -213,7 +213,7 @@ randomness.
 ## Open questions
 
 1. Exact semantics of each driver slot (needs runtime tracing in DOSBox‑X with breakpoints on the link routine).
-2. Whether GOG's EOB2 v1.1 copy-protection check is neutralised (requires runtime test or an original v1.1 binary).
+2. Whether GOG's EOB2 v1.1 copy-protection check is neutralised (requires runtime test or an original v1.1 binary). *Answered 2026-11-28:* yes, one byte (`74`→`EB` at file offset 0x4742F), against the compilation CD's pristine v1.1 (`01` §7).
 3. Whether the engine keeps any per-level "visited" bits at all. Probably not: ASE and CFou!'s Amiga AGA ports both track
    exploration themselves (`40-ase.md`, `70-amiga.md`). Confirm in the code; the native automap stores its own exploration data.
 4. Which Borland overlay-manager version/options were used (affects a byte-exact relink); `TLINK /o` configuration.

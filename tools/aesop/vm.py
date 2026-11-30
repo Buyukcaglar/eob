@@ -12,10 +12,11 @@ import native  # noqa: E402
 
 SRC = os.path.join(ROOT, 'src', 'aesop')
 EOB3 = os.path.join(ROOT, 'derived', 'port', 'eob3', 'natives')
-VM_SOURCES = ['vm.c', 'interp.c', 'event.c', 'natives.c', 'vfx.c', 'graphics.c', 'mouse.c', 'persist.c', 'sound.c', 'music.c']
+VM_SOURCES = ['vm.c', 'res16.c', 'interp.c', 'event.c', 'natives.c', 'vfx.c', 'graphics.c', 'mouse.c', 'persist.c', 'sound.c', 'music.c']
 OUT = os.path.join(ROOT, 'build', 'aesop')
 EXE = os.path.join(OUT, 'vmrun' + ('.exe' if os.name == 'nt' else ''))
-RES = os.path.join(ROOT, 'build', 'work', 'eob3-gog', 'EYE.RES')
+# EOB3_RES: another EYE.RES with its SAVEGAME\ beside it (the retail 1.1 one: the same checks, src/aesop/res16.c)
+RES = os.environ.get('EOB3_RES') or os.path.join(ROOT, 'build', 'work', 'eob3-gog', 'EYE.RES')
 
 
 def sources(extra=()):

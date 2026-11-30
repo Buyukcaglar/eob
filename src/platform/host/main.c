@@ -69,6 +69,9 @@
 void chrome_preinit(void);              /* win_chrome.c: the OS theme and the About box */
 void chrome_init(void *hwnd);
 void chrome_set_game(const char *id);
+#elif !defined PORT_HEADLESS_ONLY
+void chrome_set_game(const char *id);   /* sdl_chrome.c: the icon and the About box on macOS and Linux */
+void chrome_window(SDL_Window *win);
 #endif
 static const char *game_id = "eob1";    /* ww_main's game: eob1, eob2, eob3 (CHGEN.EXE) */
 #define GAME_ID game_id
@@ -483,6 +486,9 @@ static void sdl_init(void)
     }
 #ifdef _WIN32
     chrome_init(SDL_GetPointerProperty(SDL_GetWindowProperties(win), SDL_PROP_WINDOW_WIN32_HWND_POINTER, NULL));
+#else
+    chrome_set_game(GAME_ID);           /* sdl_chrome.c: the window's icon; Ctrl+F1 is the About box */
+    chrome_window(win);
 #endif
     /* played by hand: the window where it was left (eob.ini window=, winstate.c), kept again at the end */
     winstate_restore(win, nevents_any() ? NULL : gset.window);
@@ -735,7 +741,7 @@ static void on_vsync_record(void)
 }
 
 /* ---- programs ------------------------------------------------------------------------------------------- */
-static char exe_dir[1024];
+static char exe_dir[1024];              /* where eob.ini and the saves are (data_directory) */
 
 static void lib_name(const char *dos_path, char *out, size_t cap)
 {
@@ -749,9 +755,13 @@ static void lib_name(const char *dos_path, char *out, size_t cap)
         base[n++] = (char)tolower((unsigned char)*p);
     base[n] = 0;
 #ifdef _WIN32
-    snprintf(out, cap, "%s\\%s_%s.dll", exe_dir, GAME_ID, base);
+    snprintf(out, cap, "%s\\%s_%s.dll", exe_directory(), GAME_ID, base);
 #else
-    snprintf(out, cap, "%s/%s_%s.so", exe_dir, GAME_ID, base);
+#ifdef __APPLE__
+    snprintf(out, cap, "%s/%s_%s.dylib", exe_directory(), GAME_ID, base);
+#else
+    snprintf(out, cap, "%s/%s_%s.so", exe_directory(), GAME_ID, base);
+#endif
 #endif
 }
 
@@ -955,7 +965,8 @@ static int find_game(PcConfig *cfg)
     g = settings_game(&set, GAME_ID);
     if (g) {
         gset = *g;
-        snprintf(game, sizeof game, "%s", g->game);
+        if (g->game[0])
+            beside_exe(game, sizeof game, g->game);  /* relative: beside the executable, as the launcher reads it */
         snprintf(save, sizeof save, "%s", g->save);
 #ifdef WITH_AUTOMAP
         if (g->automap_debug)
@@ -1134,20 +1145,8 @@ static int host_main(int argc, char **argv)
         fprintf(stderr, "eob: bad --clock %s\n", clock);
         return 2;
     }
-    {
-        char *p;
-#ifdef _WIN32
-        GetModuleFileNameA(NULL, exe_dir, sizeof exe_dir);
-#else
-        ssize_t n = readlink("/proc/self/exe", exe_dir, sizeof exe_dir - 1);
-        exe_dir[n > 0 ? n : 0] = 0;
-#endif
-        p = strrchr(exe_dir, '\\');
-        if (!p)
-            p = strrchr(exe_dir, '/');
-        if (p)
-            *p = 0;
-    }
+    /* eob.ini and the saves: beside the executable, or in the user's folder (src/frontend/settings.c) */
+    snprintf(exe_dir, sizeof exe_dir, "%s", data_directory());
     if (!embedded)                      /* inside the AESOP host its inspector stays (src/inspect/dispatch.c) */
         insp_init(GAME_ID);
     cfg.mode = sched_path ? PC_REPLAY : headless ? PC_FREE : PC_INTERACTIVE;

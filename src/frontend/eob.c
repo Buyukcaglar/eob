@@ -6,7 +6,9 @@
           eob --play eob3 [options]         the AESOP host (src/platform/host/eob3_main.c, aesop_main)
           eob --play eob3pc [options]       CHGEN.EXE alone on the Westwood host (the check against the oracle)
           eob --detect DIR...               what each directory holds (src/frontend/detect.c)
-   The options after the game are the host's own (main.c and eob3_main.c list them).
+   The options after the game are the host's own (main.c and eob3_main.c list them); an option with its value may
+   also be one argument, --game=DIR (game launchers such as RecompLauncher drop an argument whose folder the player
+   did not choose, so that the game's folder comes from eob.ini).
 
    On Windows the executable is a program of the Windows subsystem (tools/port/build.py, native.link_exe gui): a
    double click, a shortcut or the launcher starting a game opens no console window. What it prints still arrives:
@@ -48,12 +50,34 @@ static void use_parent_console(void)
 }
 #endif
 
+/* --name=value as the two arguments --name value */
+static char **split_options(int *argc, char **argv)
+{
+    static char *out[256];
+    int i, n = 0;
+    for (i = 0; i < *argc && n < 254; i++) {
+        char *eq = argv[i][0] == '-' && argv[i][1] == '-' ? strchr(argv[i], '=') : NULL;
+        if (eq) {
+            *eq = 0;
+            out[n++] = argv[i];
+            out[n++] = eq + 1;
+        } else
+            out[n++] = argv[i];
+    }
+    if (i < *argc)
+        return argv;                    /* too many to split: as given */
+    out[n] = NULL;
+    *argc = n;
+    return out;
+}
+
 int main(int argc, char **argv)
 {
 #ifdef _WIN32
     use_parent_console();
 #endif
     if (argc >= 3 && !strcmp(argv[1], "--play")) {
+        argv = split_options(&argc, argv);
         const char *g = argv[2];
         argv[2] = argv[0];              /* the host sees its options after its own name */
         if (!strcmp(g, "eob1") || !strcmp(g, "eob2"))

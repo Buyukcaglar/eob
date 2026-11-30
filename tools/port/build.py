@@ -173,16 +173,17 @@ def build_game_file(pid, module, src, inc, sync):
     os.makedirs(sdir, exist_ok=True)
     os.makedirs(odir, exist_ok=True)
     hdrs = sorted(glob.glob(os.path.join(inc, '*.h')) + glob.glob(os.path.join(inc, 'sys', '*.h')))
-    key = digest([src] + hdrs + [os.path.join(HERE, 'lower16.py')], '\0'.join(sync) + ' '.join(native.CFLAGS) +
+    key = digest([src] + hdrs + [os.path.join(HERE, 'lower16.py')], '\0'.join(sync) + ' '.join(native.CFLAGS + native.DATA_FLAGS) +
                  repr(hooks))
     obj = os.path.join(odir, module + '.o')
     stamp = obj + '.key'
     if os.path.exists(obj) and os.path.exists(stamp) and open(stamp).read() == key:
         return obj, []
     low = os.path.join(sdir, module + '.c')
-    warns = lower16.run(src, low, [inc], ['DT_PORT'], sync, cc=native.cc(), target=native.TARGET, hooks=hooks)
-    err = native.compile_obj(low, obj, ['-nostdlibinc', '-DDT_PORT', '-I', inc, '-fvisibility=hidden', '-w'] +
-                             native.PIC, host_lib=False)
+    warns = lower16.run(src, low, [inc], ['DT_PORT'], sync, cc=native.cc(), target=native.TARGET or native.CROSS, hooks=hooks)
+    err = native.compile_obj(low, obj, ['-nostdlibinc', '-DDT_PORT', '-I', inc, '-fvisibility=hidden', '-w',
+                                             '-fno-zero-initialized-in-bss'] + native.PIC + native.DATA_FLAGS,
+                             host_lib=False)
     with open(stamp, 'w') as fh:
         fh.write(key)
     return obj, warns
@@ -226,6 +227,8 @@ BIN = os.path.join(OUT, 'bin')
 def build_host_c(src, obj, extra=(), headers=()):
     """compile one file of the platform (host C, the host's C library) unless its object is current."""
     hdrs = sorted(glob.glob(os.path.join(PCDIR, '*.h')) + glob.glob(os.path.join(RTL, '*.h'))) + list(headers)
+    if native.DATA_FLAGS:               # image.c then leaves the library's read-only data alone
+        extra = list(extra) + ['-DRTL_DATA_FLAGS']
     key = digest([src] + hdrs, ' '.join(list(extra) + native.CFLAGS))
     stamp = obj + '.key'
     if os.path.exists(obj) and os.path.exists(stamp) and open(stamp).read() == key:
@@ -534,6 +537,12 @@ def program_glue(pid):
             else:
                 asm += ['.globl %s' % name, '%s:' % name, '.zero %d' % max(size, 1)]
         asm += ['.p2align 4', '.zero 16']
+        if native.MAC:
+            # Mach-O's C symbols carry a leading underscore: the labels must have it to be the C's variables
+            asm = [re.sub(r'^(\.globl |\.set )?([A-Za-z_]\w*)(:|,|$)', lambda m: (m.group(1) or '') + '_' +
+                          m.group(2) + m.group(3), a) if not a.startswith(('.bss', '.p2align', '.zero')) else a
+                   for a in asm]
+            asm = [re.sub(r'(, )([A-Za-z_]\w*)( \+)', r'\1_\2\3', a) for a in asm]
         lines.append('/* the residue\'s _BSS (data only: labels and zero fill) */')
         lines.append('__asm__(' + ''.join('\n    "%s\\n"' % a for a in asm) + ');')
     src = os.path.join(OUT, tag, 'src', '_program.c')
@@ -547,7 +556,7 @@ def program_glue(pid):
 
 def link_program(pid, objs):
     game, prog = pid.split('/')
-    out = os.path.join(BIN, '%s_%s%s' % (game, prog, '.dll' if native.WIN else '.so'))
+    out = os.path.join(BIN, '%s_%s%s' % (game, prog, native.LIB))
     objs = list(objs) + [program_glue(pid)] + rtl_objects()
     native.link_shared(objs, out)
     print('%s: %s' % (pid, os.path.relpath(out, ROOT)))
@@ -555,7 +564,7 @@ def link_program(pid, objs):
 
 
 # the native programs' version (the About box, VERSIONINFO) and the window's titles
-PORT_VERSION = (0, 4, 0)
+PORT_VERSION = (1, 0, 0)
 CAPTION_ALL = 'Eye of the Beholder 64bit'      # the games' own captions: src/frontend/games.c
 PRODUCT_ALL = "Eye of the Beholder I-III"
 RESDIR = os.path.join(HOSTDIR, 'res')
@@ -676,10 +685,12 @@ def build_eob():
     cine = os.path.join(ROOT, 'derived', 'port', 'eob3', 'cine')     # the cut-scene player (docs/99 WP10)
     insp = os.path.join(ROOT, 'src', 'inspect')
     front = os.path.join(ROOT, 'src', 'frontend')
+    midi_c, midi_l = native.midi_flags()
     defs = ['-DPORT_VERSION=\"%s\"' % '.'.join(map(str, PORT_VERSION)), '-I', vm.SRC, '-I', vm.EOB3, '-I', native.OPL,
-            '-I', cine, '-I', native.STB, '-O2'] + sdl_c
+            '-I', cine, '-I', native.STB, '-O2'] + sdl_c + midi_c
     hdrs = (vm.headers() + [os.path.join(cine, 'cine.h')] + automap_headers() +
-            sorted(glob.glob(os.path.join(front, '*.h'))) + sorted(glob.glob(os.path.join(PCDIR, '*.h'))) +
+            sorted(glob.glob(os.path.join(front, '*.h'))) + sorted(glob.glob(os.path.join(front, '*.inc'))) +
+            sorted(glob.glob(os.path.join(PCDIR, '*.h'))) +
             sorted(glob.glob(os.path.join(HOSTDIR, '*.h'))))
     units = [(f, 'vm_') for f in vm.sources([os.path.join(HOSTDIR, 'eob3_main.c'), os.path.join(cine, 'cine.c')])]
     units += [(f, 'pc_') for f in sorted(glob.glob(os.path.join(PCDIR, '*.c'))) + [os.path.join(HOSTDIR, 'main.c')]]
@@ -698,16 +709,18 @@ def build_eob():
     objs.append(build_host_c(os.path.join(insp, 'inspect3.c'), os.path.join(odir, 'insp_a3.o'), defs + ['-DINSP_A3'],
                              hdrs))
     objs.append(build_host_c(build_assets(odir), os.path.join(odir, 'fe_assets.o'), [], []))
-    extra = [] if native.WIN else ['-ldl', '-lm']
+    extra = [] if native.WIN else ['-ldl'] + native.math_lib()
+    if not native.WIN:                  # the icon and the About box with SDL alone (sdl_chrome.c)
+        objs.append(build_host_c(os.path.join(HOSTDIR, 'sdl_chrome.c'), os.path.join(odir, 'sdl_chrome.o'), defs,
+                                 hdrs))
     if native.WIN:                      # the window's OS theme and the About box (win_chrome.c), the resources, MIDI
         objs.append(build_host_c(os.path.join(HOSTDIR, 'win_chrome.c'), os.path.join(odir, 'win_chrome.o'), defs,
                                  hdrs))
         objs.append(build_resources(odir))
         extra += ['-ldwmapi', '-luxtheme', '-lshell32', '-luser32', '-lgdi32', '-ladvapi32', '-lole32', '-lwinmm']
     out = os.path.join(BIN, 'eob' + ('.exe' if native.WIN else ''))
-    native.link_exe(objs, out, sdl_l + extra, gui=True)
-    for f in native.sdl_runtime():
-        shutil.copy2(f, BIN)
+    native.link_exe(objs, out, sdl_l + midi_l + extra, gui=True)
+    native.sdl_runtime(BIN)             # SDL3.dll; libSDL3.so.0 of a local build
     print('host eob: %s' % os.path.relpath(out, ROOT))
     write_ini()
     return True

@@ -494,6 +494,17 @@ def lower_text(itext, ast, sync=(), name='?'):
     for d in ast.get('inner', []):
         if d.get('isImplicit'):
             continue
+        if d.get('kind') == 'VarDecl' and d.get('init') and d.get('storageClass') != 'extern' and \
+                '*' not in d.get('type', {}).get('qualType', '*'):
+            # The original's initialised data follow each other in DGROUP without gaps, and the games index past
+            # an array's end into the next variable (EOB2's wllVmpMap[46] runs on into illusionWallsShown and
+            # wllVmpMapRest). Each system pads differently (x86-64 aligns an array of 16 bytes or more to 16,
+            # ARM64 does not), so the overrun would land elsewhere on each: alignment 1 keeps the original's
+            # neighbours on all of them (with -fno-zero-initialized-in-bss, tools/port/build.py, which keeps the
+            # zeros among the others). Variables holding pointers differ in size from the original's anyway.
+            r = lo.rng(d)
+            if r:
+                lo.ins.append((r[0], (1, -1, -1), '__attribute__((aligned(1))) '))
         if d.get('kind') in ('FunctionDecl', 'VarDecl'):
             lo.func = d.get('name') if d.get('kind') == 'FunctionDecl' else None
             lo.walk(d)

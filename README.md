@@ -7,22 +7,57 @@ wizard and remappable keys.
 **You need your own copy of the games** (for example the GOG releases). This repository and its releases contain no
 game files and never will.
 
+## Screenshots
+
+Each game in its own window (Windows 11), with the party, the dungeon and a fight:
+
+| Eye of the Beholder | Eye of the Beholder II | Eye of the Beholder III |
+|---|---|---|
+| ![Eye of the Beholder](docs/images/eob1.png) | ![Eye of the Beholder II: The Legend of Darkmoon](docs/images/eob2.png) | ![Eye of the Beholder III: Assault on Myth Drannor](docs/images/eob3.png) |
+
+The launcher: the games it found, each game's settings, the saved games and the party transfer between the games.
+
+| Games | Settings |
+|---|---|
+| ![The launcher's Games page](docs/images/launcher-games.png) | ![The launcher's Settings page](docs/images/launcher-settings.png) |
+| **Saves** | **Transfer** |
+| ![The launcher's Saves page](docs/images/launcher-saves.png) | ![The launcher's Transfer page](docs/images/launcher-transfer.png) |
+
 ## Download
 
-The Windows build is under [Releases](../../releases). Unpack it anywhere and start `eob.exe`. The launcher asks for
-the folder of each game you own ("Find games in a folder...") and names what it found.
+The builds are under [Releases](../../releases), one file per system:
+
+| System | File | Start |
+|---|---|---|
+| Windows 10 or 11, 64-bit | `EOB64-v<version>-Windows-x64.zip` | unpack anywhere, `eob.exe` |
+| macOS 12 or later, Apple silicon and Intel | `EOB64-v<version>-macOS-universal.zip` (signed and notarised) | unpack, `EOB64.app` |
+| Linux x86-64 | `EOB64-v<version>-Linux-x64.tar.gz` (carries its own SDL3) | unpack, `./eob` (its `README.txt` adds a menu entry) |
+
+The launcher asks for the folder of each game you own ("Find games in a folder...") and names what it found.
 
 | Game | Supported version |
 |---|---|
 | Eye of the Beholder | 1.7 (the CD release; the GOG release holds the same files) |
-| Eye of the Beholder II: The Legend of Darkmoon | 1.1 (GOG, English) |
-| Eye of the Beholder III: Assault on Myth Drannor | GOG (AESOP/32) |
+| Eye of the Beholder II: The Legend of Darkmoon | 1.1, English (the CD release and the GOG release) |
+| Eye of the Beholder III: Assault on Myth Drannor | 1.1 (the CD release, on its 16-bit AESOP, and the GOG release, AESOP/32) |
 
-Other versions are recognised and named, but not played. Settings and saved games are kept beside `eob.exe`
-(`eob.ini`, `save/`); your game folders are only read.
+The CD releases are those of SSI's 1995 compilation CD of the three games. Other versions are recognised and named,
+but not played. Settings and saved games are kept beside the program (`eob.ini`, `save/`), or in your own folder when
+the program's folder cannot be written (on macOS always: `~/Library/Application Support/EOB64`); your game folders
+are only read.
 
 Keys the port adds: Alt+Enter for full screen, Tab for the automap; the others are listed, and can be changed, on the
-launcher's Settings page. macOS and Linux builds are planned.
+launcher's Settings page. A Linux ARM64 build is in preparation.
+
+### Game launchers
+
+The release suits the launchers that install ports from GitHub releases: each package's name carries the system
+and the processor, and `recomplauncher.json` inside it describes the three games for
+[RecompLauncher](https://recomplauncher.com/) (start a game directly with its own folder:
+`eob.exe --play eob1|eob2|eob3 --game=DIR`). [Quiver](https://quiverlauncher.com/) and
+[Decomp Buddy](https://decompbuddy.com/) install it from the release; `launcher/launcher.json` and
+`launcher/setup.ps1` are for [sp00nznet's recomp-launcher](https://github.com/sp00nznet/recomp-launcher); the
+`.recomp*.json` files list the three games on [recomp.board](https://recomp.fyi/).
 
 ## What is in this repository
 

@@ -7,7 +7,7 @@ Usage: python -I tools/public_tree.py OUT_DIR
 
 Left out (owner, 2026-11-28): derived/ (the code derived from the games' executables, which the project cannot
 license) and _references/, _extracted/ (the games' files, which only the development repository carries). Changed on
-the way: README.md is tools/public/README.md; .gitignore loses the development repository's exceptions for the
+the way: README.md, the .recomp*.json files and launcher/ are tools/public/'s; .gitignore loses the development repository's exceptions for the
 games' folders (so that there no game file can be added again); .gitattributes loses the lines about them.
 
 The script only writes the directory. Committing it to the public repository (github.com/Buyukcaglar/eob) is done by
@@ -21,7 +21,7 @@ PUBLIC = ['.gitattributes', '.gitignore', 'LICENSE', 'docs', 'src', 'tests', 'to
 NEVER = ('derived/', '_references/', '_extracted/')
 IGNORE_FROM = '# User-supplied originals and everything extracted from them.'
 IGNORE_TO = '# Game data must never enter the repository'
-IGNORE_TAIL = "# The games' own files (see the top)"
+IGNORE_TAIL = "# The games' own files"
 PUBLIC_IGNORE = ('# User-supplied originals and everything extracted from them: never committed\n'
                  '/_references/\n/_extracted/\n\n')
 
@@ -45,9 +45,12 @@ def main(argv):
     with tarfile.open(fileobj=io.BytesIO(data)) as tar:
         tar.extractall(out, filter='data')
 
-    # the public README
-    os.replace(os.path.join(out, 'tools', 'public', 'README.md'), os.path.join(out, 'README.md'))
-    os.rmdir(os.path.join(out, 'tools', 'public'))
+    # the public README, the game launchers' files (docs/9d-phase10.md section 4.8): recomp.fyi's .recomp*.json and
+    # sp00nznet's launcher/ at the root
+    pub = os.path.join(out, 'tools', 'public')
+    for name in os.listdir(pub):
+        os.replace(os.path.join(pub, name), os.path.join(out, name))
+    os.rmdir(pub)
 
     # .gitignore: the two folders wholly ignored again
     p = os.path.join(out, '.gitignore')

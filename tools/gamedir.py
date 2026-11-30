@@ -30,10 +30,15 @@ VARIANTS = {
     ('eob1', 'unofficial-patch-1.9.2'): ('eob1-1.9.2-up', 'en', 'EOB1 Unofficial Patch 1.9.2'),
     ('eob2', 'floppy-1.0 en (from "EOB2 Dn 1_0.img")'): ('eob2-1.0-floppy-en', 'en', 'EOB2 v1.0 floppy, English'),
     ('eob2', 'gog-1.1 en-US'): ('eob2-1.1-gog-en', 'en', 'EOB2 v1.1 GOG, English'),
+    ('eob2', 'cd-1.1 en (1995 compilation CD, DARKMOON.PAK members)'): ('eob2-1.1-cd-en', 'en', 'EOB2 v1.1 compilation CD, English (pristine START.EXE)'),
     ('eob2', 'gog de-DE (V 1.6)'): ('eob2-1.6-gog-de', 'de', 'EOB2 V 1.6 GOG, German'),
     ('eob2', 'gog es-ES (V 1.0)'): ('eob2-1.0-gog-es', 'es', 'EOB2 V 1.0 GOG, Spanish'),
     ('eob3', 'gog (AESOP/32 V1.00 runtime, 1996 launcher)'): ('eob3-gog', 'en', 'EOB3 GOG (AESOP/32 runtime)'),
     ('eob3', 'gog CHARGEN subdir'): ('eob3-gog-chargen', 'en', 'EOB3 GOG CHARGEN subdirectory'),
+    ('eob3', 'cd-1.1 (AESOP/16 retail, 1995 compilation CD, EOB3.PAK members)'): ('eob3-1.1-cd', 'en', 'EOB3 retail 1.1 (AESOP/16), compilation CD'),
+    ('eob3', 'cd-1.1 CHARGEN subdir (CHARGEN.PAK members)'): ('eob3-1.1-cd-chargen', 'en', 'EOB3 retail 1.1 CHARGEN subdirectory'),
+    ('eob3', 'floppy-1.0 (AESOP/16 retail, DATA1-4.ARJ members)'): ('eob3-1.0-floppy', 'en', 'EOB3 retail 1.0 (AESOP/16), floppies'),
+    ('eob3', 'floppy-1.0 CHARGEN subdir (DATA6.ARJ members)'): ('eob3-1.0-floppy-chargen', 'en', 'EOB3 retail 1.0 CHARGEN subdirectory'),
 }
 # Files the games (or their setup programs) write: they may be missing or differ without making a directory unknown.
 MUTABLE = {'LEVELS.TMP', 'EOSPREFS.DAT', 'SOUND.CFG', 'SAVEGAME.DIR', 'CREATE.SAV'}

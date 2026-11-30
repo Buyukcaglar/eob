@@ -13,8 +13,16 @@
 #include "winstate.h"
 #include "../../frontend/frontend.h"
 
+#ifndef _WIN32
+int chrome_key(SDL_Window *win, const SDL_Event *e);    /* sdl_chrome.c: Ctrl+F1, the About box */
+#endif
+
 int winstate_key(SDL_Window *win, const SDL_Event *e)
 {
+#ifndef _WIN32
+    if (chrome_key(win, e))             /* macOS, Linux: the About box has no menu entry, it has this key */
+        return 1;
+#endif
     if ((e->type != SDL_EVENT_KEY_DOWN && e->type != SDL_EVENT_KEY_UP) || !(e->key.mod & SDL_KMOD_ALT) ||
         (e->key.scancode != SDL_SCANCODE_RETURN && e->key.scancode != SDL_SCANCODE_KP_ENTER))
         return 0;

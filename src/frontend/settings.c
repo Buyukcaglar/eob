@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
-/* settings.c: eob.ini beside the executable (docs/9b-phase7.md section 4.3), replacing the originals' START, SETUP
-   and SOUND. Sections [launcher], [eob1], [eob2], [eob3]; keys game, save, graphics, sound, mouse, scale,
+/* settings.c: eob.ini beside the executable (docs/9b-phase7.md section 4.3; on macOS and Linux in the user's own
+   folder when the executable's cannot hold it, data_directory, docs/9d-phase10.md section 4.3), replacing the
+   originals' START, SETUP and SOUND. Sections [launcher], [eob1], [eob2], [eob3]; keys game, save, graphics, sound, mouse, scale,
    fullscreen, automap_panel, automap_debug; Phase 8's scale_mode, filter, speed, high_contrast, no_flash, EOB1's
    rules and patch, EOB3's music and midi_device, and key.<host key> rows (docs/9c-phase8.md; tools/port/ini.py
    reads and writes the same file). Keys this version
@@ -10,11 +11,16 @@
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
+#include <stdint.h>
 #ifdef _WIN32
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #else
 #include <unistd.h>
+#include <sys/stat.h>
+#ifdef __APPLE__
+#include <mach-o/dyld.h>
+#endif
 #endif
 #include "frontend.h"
 
@@ -26,6 +32,16 @@ const char *exe_directory(void)
         return dir;
 #ifdef _WIN32
     GetModuleFileNameA(NULL, dir, sizeof dir);
+#elif defined __APPLE__
+    {
+        char raw[SET_PATH], *real;
+        uint32_t n = sizeof raw;
+        if (_NSGetExecutablePath(raw, &n) != 0)
+            raw[0] = 0;
+        real = realpath(raw, NULL);     /* without the links and the ./ of the path it was started by */
+        snprintf(dir, sizeof dir, "%s", real ? real : raw);
+        free(real);
+    }
 #else
     {
         ssize_t n = readlink("/proc/self/exe", dir, sizeof dir - 1);
@@ -38,6 +54,45 @@ const char *exe_directory(void)
     if (p)
         *p = 0;
     return dir;
+}
+
+/* Where eob.ini and the saves' folders are (docs/9d-phase10.md section 4.3). Windows: the executable's directory.
+   macOS and Linux: the executable's directory when eob.ini is there already or the directory can be written and
+   is not inside an application bundle (the build tree, a package unpacked in the user's own folder); otherwise
+   the user's folder for the program's files: ~/Library/Application Support/EOB64 on macOS, $XDG_DATA_HOME/EOB64
+   or ~/.local/share/EOB64 on Linux (made at the first use). */
+const char *data_directory(void)
+{
+#ifdef _WIN32
+    return exe_directory();
+#else
+    static char dir[SET_PATH];
+    char ini[SET_PATH + 16];
+    const char *exe = exe_directory(), *home = getenv("HOME"), *xdg = getenv("XDG_DATA_HOME");
+    size_t i;
+    if (dir[0])
+        return dir;
+    snprintf(ini, sizeof ini, "%s/eob.ini", exe);
+    if (access(ini, F_OK) == 0 || (access(exe, W_OK) == 0 && !strstr(exe, ".app/Contents/")) || !home || !home[0])
+        return exe;
+#ifdef __APPLE__
+    (void)xdg;
+    snprintf(dir, sizeof dir, "%s/Library/Application Support/EOB64", home);
+#else
+    if (xdg && xdg[0] == '/')
+        snprintf(dir, sizeof dir, "%s/EOB64", xdg);
+    else
+        snprintf(dir, sizeof dir, "%s/.local/share/EOB64", home);
+#endif
+    for (i = 1; dir[i]; i++)            /* the folder and its parents */
+        if (dir[i] == '/') {
+            dir[i] = 0;
+            mkdir(dir, 0777);
+            dir[i] = '/';
+        }
+    mkdir(dir, 0777);
+    return dir;
+#endif
 }
 
 void settings_defaults(GameSettings *g, const char *id)
@@ -182,7 +237,7 @@ void settings_load(Settings *s, const char *exe_dir)
     int seen[GAME_N] = {0}, i;
     FILE *f;
     memset(s, 0, sizeof *s);
-    snprintf(s->exe_dir, sizeof s->exe_dir, "%s", exe_dir ? exe_dir : exe_directory());
+    snprintf(s->exe_dir, sizeof s->exe_dir, "%s", exe_dir ? exe_dir : data_directory());
     for (i = 0; i < GAME_N; i++)
         settings_defaults(&s->g[i], game_info[i].id);
     s->launcher_scale = 3;

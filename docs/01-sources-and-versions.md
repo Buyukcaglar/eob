@@ -25,6 +25,9 @@ Machine-readable companions: `docs/data/file_hashes.tsv` (size/MD5/SHA-1 of ever
   interpreter is **not** in the references. The GOG build is therefore the one to analyse: it is the only EOB3 build available.
 * EOB3's character generator (`CHARGEN\CHGEN.EXE`) is a **Westwood/EOB2‑lineage program** (Borland C++ 1991, VROOMM
   overlays) and uses **byte-identical EOB2 v1.1 files** (`MGA.OVL`, `XGA.OVL`, `ITEM.DAT`, `CHARGEN.CPS`, fonts…).
+* **Added 2026-11-28:** the retail EOB3 1.0 floppies (§5) and the owner's 1995 compilation CD (§7) now give the retail
+  AESOP/16 interpreter, the retail 1.1 `EYE.RES` (= our reconstruction, byte for byte) and the pristine EOB2 v1.1
+  `START.EXE` (GOG's crack: one byte). The statements above about what the references lack predate them.
 * Two Amiga source archives are **AES‑256 encrypted** (password needed; listing only — see `70-amiga.md`).
 
 ## 1. What is in `_references/`
@@ -94,6 +97,9 @@ Floppy v1.0 vs GOG v1.1 (English): **230 identical**, 2 differ (`START.EXE`, `CR
 Language trees differ in TEXT.DAT, ITEM.DAT, all LEVELn.INF (texts inside level scripts), fonts, some CPS screens, SETUP.EXE.
 Copy protection: v1.1 still contains the manual-lookup prompt strings ("On the page with this symbol… Find line %d");
 whether GOG neutralised the check was **not verified** (no original v1.1 binary to diff against) — open question.
+*Answered 2026-11-28 by the compilation CD (§7):* its pristine v1.1 `START.EXE` (SHA-1 `de49ace3…`) differs from GOG's
+in one byte, file offset 0x4742F, `74`→`EB` (`je`→`jmp short`, o2add:0ccf): GOG's crack, as the rebuild's `cpatch` row
+already assumed. Every rebuilt `START.EXE` without that patch equals the CD's file.
 
 ## 5. Eye of the Beholder III — versions
 
@@ -110,6 +116,23 @@ whether GOG neutralised the check was **not verified** (no original v1.1 binary 
 
 `SOUND.CFG` is the only engine-side file that differs from runtime.zip (it is a per-install configuration).
 
+**Retail floppies (added 2026-11-28).** `_references/eob3/dos/disk images/eye-of-the-beholder-3.zip` holds four
+inner ZIPs, one per disk: `INSTALL.EXE`, `INSTALL.NFO`, `DEARJ.EXE` and the ARJ volumes `DATA1`–`DATA4.ARJ` (one
+multi-volume archive for the game's folder), `DATA5.ARJ` (`SAVEGAME`) and `DATA6.ARJ` (`CHARGEN`), dated
+1993-04-14. This is **release 1.0**, older than the 1.1/706 data in GOG's file:
+
+| File | Retail 1.0 floppies |
+|---|---|
+| `AESOP.EXE` (142,704) | the **retail AESOP/16 interpreter** (16-bit; no DOS4GW, no `A32*.DLL`), 1993-04-14 |
+| `EYE.RES` (4,405,066) | `AESOP/16 V1.00`, created 1993-04-13 19:08:00, modified 1993-04-14 17:22:14; MD5 `4bd198ae83032d6140fb6e43b0ead1bd` |
+| `CINE.EXE`, the four `.GFF`, `XVA.DRV`, `*.ADV`, `STDPATCH.AD`, `SBLASTER.COM`, `SOUND.CFG`, `CHARCOPY.DAT`, `CHARGEN\` data files | byte-identical to GOG's |
+| `CHARCOPY.EXE`, `SOUND.EXE`, `EYE.BAT` | different builds or sizes from GOG's |
+| `CHARGEN\CHGEN.EXE`, `CHARGEN\CREATE.SAV`, `SAVEGAME\*.BIN/.TMP` | same sizes as GOG's, different contents (not yet looked at) |
+
+7-Zip unpacks the ARJ volumes. A file that continues across volumes comes out of the later volume with zeros in
+place of the earlier part, so `EYE.RES`, `DARK.GFF` and `LICH.GFF` are put together from both parts. What the
+comparison with the reconstructed 1.1 file shows is in `10-aesop.md` §4.3.
+
 ## 6. Consequences for the project
 
 1. Use **GOG EOB1 v1.7** with the pristine `EOB.EXE` from `EYE.PAK` as the byte-exact rebuild target (the cracked GOG EXE is
@@ -122,3 +145,25 @@ whether GOG neutralised the check was **not verified** (no original v1.1 binary 
    reconstruct the retail 1993 `EYE.RES` from the superseded resources embedded in the GOG file (useful if a retail
    AESOP/16 interpreter is ever obtained as a second oracle).
 4. The Unofficial Patch is a useful **catalogue of known bugs**; its changes should become optional "fix" switches, not the baseline.
+
+## 7. The compilation CD (added 2026-11-28)
+
+The owner's physical CD *Eye of the Beholder / Eye of the Beholder II / Eye of the Beholder III* (SSI, 1995; volume label
+`EYE`, serial `BE27-7088`) was imaged to `_references/eob-trilogy-cd/EYE.iso` (32,280,576 bytes, 15,762 sectors; MD5
+`b531c3c75f782e983d6731f730b24348`, SHA-1 `0e1ba1e9c98740222339ef4ee95e6819b782870b`). Root: `INSTALL.EXE` (1994-12-06),
+`INSTALL.FIL` (installer script, "Version 1.0"), `INSTALL.TXT`, the archives `EYE.PAK`, `DARKMOON.PAK`, `EOB3.PAK`,
+`SAVEGAME.PAK`, `CHARGEN.PAK` (the `EYE.PAK` format, `tools/gamedir.py` `eyepak_members`, CRCs pass) and the folders
+`EYE`, `DARKMOON`, `EOB3` (with `SAVEGAME`, `CHARGEN`), which hold exactly the archives' members (plus a copy of the archive).
+The installer unpacks them to `C:\EYE`, `C:\DARKMOON`, `C:\EOB3`. Files dated 1995-08-18.
+
+| Game | On the CD | Compared |
+|---|---|---|
+| EOB1 | v1.7 CD, 17 files | **identical** to the pristine `eob1-1.7-cd` (GOG's `EYE.PAK` members; `EYE.PAK` MD5 `9a4933c3…`) |
+| EOB2 | English **v1.1**, 233 files | 229 identical to GOG en; `START.EXE` pristine (one byte, §4); `CREDITS.TXT` line endings only; CD has `EOBDATA0.SAV`, `LEVELS.TMP`; GOG adds `MEZZ.DAT`, `READ.ME` |
+| EOB3 | retail **1.1/706 on AESOP/16**: `AESOP.EXE` (142,704, = the 1.0 floppies' interpreter), `EYE.RES` 4,405,354 | `EYE.RES` **byte-identical to the reconstruction** (MD5 `cb92a414ebff1769e64e4e6b674d65fe`, `10-aesop.md` §4.3); `CINE.EXE`, `.GFF`, drivers, `CHARGEN\`, `SAVEGAME\`, `CHARCOPY.EXE`, `SOUND.EXE` identical to GOG's; `EYE.BAT` is `aesop eye start` |
+
+So GOG's EOB1 and EOB2 English are this CD's games plus a one-byte crack each, and GOG's EOB3 is this CD's 1.1 with
+DAESOP's conversion, the `camp` crack and the AESOP/32 runtime. **The port plays all three from the CD** (2026-11-28):
+its detection knows the CD's EOB2 (`eob2-1.1-cd-en`, the same pictures as GOG's after 3,000 and 12,000 ticks) and
+EOB3 (`eob3-1.1-cd`, read as GOG's by `src/aesop/res16.c`, `10-aesop.md` §4.3a); the EOB3 1.0 floppies are known
+but not supported.

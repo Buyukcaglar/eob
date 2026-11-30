@@ -136,7 +136,15 @@
     the capture); `compare_frames.py` — harness against DOSBox-X (exit criterion E3)
 * `port/` — the Phase 4 native build of EOB1 and EOB2 (`docs/98-phase4.md`):
   * `build.py` — the native programs (one shared library per DOS program) and the hosts `eob1`/`eob2` into
-    `build/port/bin/` (`--headless`: without SDL3); `native.py` the host compiler (clang, or Linux's cc)
+    `build/port/bin/` (`--headless`: without SDL3); `native.py` the host compiler (clang; Apple's cc on macOS;
+    `EOB_TARGET=<triple>` a cross build), SDL3 and MIDI flags per system
+  * `hostcheck.py [--bundle FILE] [--steps A,B] [--skip A,B] [-j N]` — every check a machine without the oracle's
+    tool chain can make, one result line a step (build, status, unit, port, aesop, cine, inspect, levels, automap,
+    launcher, rules, package): what the VM and a Mac run (`docs/9d-phase10.md`); `bundle.py` writes the records
+    bundle it needs (holds game files: never committed or published)
+  * `sdl_build.py` — SDL3 from the pinned source release for a Linux whose own is older than 3.4
+  * `package.py [--check]` — the system's package into `build/package/` (Windows zip, Linux `.tar.gz`, macOS
+    `EOB64.app` zipped); `--check` unpacks it and runs it
   * `lower16.py` — the lowering pass: Borland's 16-bit integer semantics for the game's C; `probe16.py` its
     differential test against the original compilers in DOSBox-X (N3)
   * `check.py REPLAY... | --suite [-j N] [--reuse]` — the check against the oracle: the oracle's schedule replayed
@@ -145,7 +153,8 @@
     hashes; `--window` through the SDL3 front end
   * `status.py [--check]` — the residue table `docs/data/phase4_port.tsv` (N2)
 * `vm/e2_vm.py` — runs the replay tests in a headless Debian VM under QEMU (second-machine check, exit criterion E2);
-  `vm/port_vm.py` builds the native programs in the VM and checks suite `port` there (N7)
+  `vm/port_vm.py [--arch arm64] [--dev] [--steps A,B]` runs `port/hostcheck.py` in the VM on the working tree
+  (Phase 10; `--arch arm64`: a cross build run by qemu-user; `--dev`: the VM stays up, reached by ssh)
 * `dosbox/` — pinned DOSBox-X configurations per variant (`<variant>.conf`, optional `.seed` and `.run`)
 * `gamedir.py` — identify an installation against `tests/golden/versions.tsv`, materialise a pristine working copy
 * `check_tree.py` + `hooks/pre-commit` — repository hygiene (enable with `git config core.hooksPath tools/hooks`)

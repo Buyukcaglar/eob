@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /* The AESOP VM's address space, resource file, dictionaries, thunks and objects (docs/99-phase5.md §4.3). */
 #include "aesop.h"
+#include "res16.h"
 
 #include <stdarg.h>
 #include <stdio.h>
@@ -195,6 +196,121 @@ static uint32_t *res_index;                   /* entry header offset per ordinal
 
 static uint32_t le32(const uint8_t *p) { return p[0] | p[1] << 8 | p[2] << 16 | (uint32_t)p[3] << 24; }
 
+/* ---- a retail AESOP/16 file (res16.c): converted copies that res_data serves in place of the file's bytes ---- */
+static uint8_t **ov_data;                     /* per ordinal: the converted copy, or NULL */
+static uint32_t *ov_size;
+int res_retail16;                             /* the file was the retail AESOP/16 one (1 after res_open) */
+
+static const uint8_t *file_data(uint32_t num, uint32_t *size);
+
+static void override(uint32_t num, uint8_t *data, uint32_t size)
+{
+    if (num >= nres || !ov_data) {
+        free(data);
+        return;
+    }
+    free(ov_data[num]);
+    ov_data[num] = data;
+    ov_size[num] = size;
+}
+
+typedef struct { const char *name; int32_t num; } Find;
+
+static int find_name(const char *tag, const char *def, void *ctx)
+{
+    Find *f = (Find *)ctx;
+    if (strcmp(tag, f->name))
+        return 0;
+    f->num = ascnum(def);
+    return 1;
+}
+
+static int32_t ordinal_of(const char *name)
+{
+    uint32_t size;
+    const uint8_t *roed = file_data(0, &size);  /* ROED: name -> ordinal */
+    Find f;
+    f.name = name;
+    f.num = -1;
+    if (roed)
+        res16_dict_each(roed, size, find_name, &f);
+    return f.num;
+}
+
+static int ends_with(const char *s, const char *tail)
+{
+    size_t n = strlen(s), k = strlen(tail), i;
+    if (n < k)
+        return 0;
+    for (i = 0; i < k; i++)
+        if (toupper((unsigned char)s[n - k + i]) != tail[i])
+            return 0;
+    return 1;
+}
+
+/* RDEP's entries (name -> the source file): the .BMP/.SHP and .FNT ones in GIL's forms become VFX's */
+static int convert_one(const char *tag, const char *def, void *ctx)
+{
+    int32_t num;
+    uint32_t size, n;
+    const uint8_t *d;
+    uint8_t *out = NULL;
+    int bitmap = ends_with(def, ".BMP") || ends_with(def, ".SHP"), font = ends_with(def, ".FNT");
+    (void)ctx;
+    if ((!bitmap && !font) || (num = ordinal_of(tag)) < 0 || !(d = file_data((uint32_t)num, &size)))
+        return 0;
+    if (bitmap && res16_is_gil_bitmap(d, size))
+        out = res16_bitmap(d, size, &n);
+    else if (font && res16_is_gil_font(d, size))
+        out = res16_font(d, size, &n);
+    if (out) {
+        override((uint32_t)num, out, n);
+        res_retail16 = 1;
+    }
+    return 0;
+}
+
+/* a class's code with single bytes changed (at[i]: old[i] -> now[i]), when every old byte is there */
+static void patch_class(const char *name, const uint32_t *at, const uint8_t *old, const uint8_t *now, int k)
+{
+    int32_t num = ordinal_of(name);
+    uint32_t size;
+    const uint8_t *d;
+    uint8_t *copy;
+    int i;
+    if (num < 0 || !(d = res_data((uint32_t)num, &size)))
+        return;
+    for (i = 0; i < k; i++)
+        if (at[i] >= size || d[at[i]] != old[i])
+            return;
+    if (!(copy = (uint8_t *)malloc(size)))
+        return;
+    memcpy(copy, d, size);
+    for (i = 0; i < k; i++)
+        copy[at[i]] = now[i];
+    override((uint32_t)num, copy, size);
+}
+
+static void retail16(void)
+{
+    /* DAESOP's change to "menu" (its 16-bit pointer test, LNGC 0xFF000000; BAND, made one AESOP/32 passes) */
+    static const uint32_t menu_at[4] = {0x345, 0x346, 0x348, 0x349};
+    static const uint8_t menu_old[4] = {0x00, 0x00, 0xFF, 0x0F}, menu_new[4] = {0xFF, 0xFF, 0x00, 0x1A};
+    /* GOG's crack in "camp": NOT -> SETB after the manual word's string_compare (CALL 2; NOT; BRF 0x3D2A) */
+    static const uint32_t camp_at[4] = {0x3D21, 0x3D22, 0x3D23, 0x3D24};
+    static const uint8_t camp_old[4] = {0x21, 0x02, 0x06, 0x01}, camp_new[4] = {0x21, 0x02, 0x07, 0x01};
+    uint32_t size;
+    const uint8_t *rdep = file_data(2, &size);   /* RDEP: name -> the source file */
+    if (!rdep || !(ov_data = (uint8_t **)calloc(nres, sizeof *ov_data)) ||
+        !(ov_size = (uint32_t *)calloc(nres, sizeof *ov_size)))
+        return;
+    res16_dict_each(rdep, size, convert_one, NULL);
+    if (!res_retail16)
+        return;
+    patch_class("menu", menu_at, menu_old, menu_new, 4);
+    patch_class("camp", camp_at, camp_old, camp_new, 4);
+}
+
 int res_open(const char *path)
 {
     FILE *f = fopen(path, "rb");
@@ -229,12 +345,22 @@ int res_open(const char *path)
     names = (NameEntry *)calloc(nres, sizeof(NameEntry));
     for (next = 0; next < nres; next++)
         names[next].thunk = HNONE;
+    retail16();
     return 0;
 }
 
 uint32_t res_count(void) { return nres; }
 
 const uint8_t *res_data(uint32_t num, uint32_t *size)
+{
+    if (ov_data && num < nres && ov_data[num]) {
+        *size = ov_size[num];
+        return ov_data[num];
+    }
+    return file_data(num, size);
+}
+
+static const uint8_t *file_data(uint32_t num, uint32_t *size)
 {
     uint32_t off;
     if (num >= nres || !(off = res_index[num]) || off + 12 > res_len)
@@ -386,6 +512,17 @@ static int mv_cmp(const void *a, const void *b)
     return x->sd > y->sd ? -1 : x->sd < y->sd;   /* derived class (higher SD offset) first */
 }
 
+/* a native's vector offset: 4 * its index in native_names, as GOG's CRFD (AESOP/32) gives them; the retail
+   AESOP/16 CRFD lacks aprint and so numbers the later ones 4 lower. Names the table lacks: the CRFD's value. */
+static int32_t native_vector(HRES crfd, const char *name)
+{
+    int i;
+    for (i = 0; i < NUM_NATIVES; i++)
+        if (!strcmp(native_names[i], name))
+            return 4 * i;
+    return ascnum(dict_lookup(h_addr(crfd), name));
+}
+
 static HRES construct_thunk(uint32_t object)
 {
     HRES code[MAX_G], impt[MAX_G], expt[MAX_G];
@@ -453,7 +590,7 @@ static HRES construct_thunk(uint32_t object)
             dict_first(&it, h_addr(impt[d]));
             while (dict_next(&it, &tag, &def)) {
                 if (tag[0] == 'C') {
-                    int32_t off = ascnum(dict_lookup(h_addr(crfd), tag + 2));
+                    int32_t off = native_vector(crfd, tag + 2);
                     if (off < 0)
                         aesop_fatal("missing code resource '%s'", tag + 2);
                     wr32(t + m + (uint32_t)ascnum(def), AESOP_NATIVE_TAG | (uint32_t)(off & 0xFFFF));

@@ -9,9 +9,10 @@ Exit status 0 when clean, 1 when a file breaks a rule. Installed as the pre-comm
 `git config core.hooksPath tools/hooks` (see tools/hooks/pre-commit).
 
 Rules (docs/91-phase0.md WP10): a file fails if it
-  * lies under _references/ or _extracted/ (user originals and everything extracted from them), other than the
-    three games' own folders there (GAME_DIRS: this private development repository carries them, owner 2026-11-28;
-    no rule applies inside them, and tools/public_tree.py leaves them out of the public repository),
+  * lies under _extracted/ (everything extracted from the user's originals), other than the three games' own
+    folders there, or under tools/external/; all of _references/ and those three folders are GAME_DIRS: this private
+    development repository carries them (owner 2026-11-28), no rule applies inside them, and tools/public_tree.py
+    leaves them out of the public repository,
   * has a game-data or binary-program extension (GAME_EXT),
   * is larger than 1 MB,
   * contains more than BINARY_LIMIT bytes that are not text (UTF-8 text with tabs/newlines passes).
@@ -20,7 +21,7 @@ import os, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FORBIDDEN_DIRS = ('_references/', '_extracted/', 'tools/external/')
-GAME_DIRS = tuple('%s/eob%d/' % (d, n) for d in ('_references', '_extracted') for n in (1, 2, 3))
+GAME_DIRS = ('_references/',) + tuple('_extracted/eob%d/' % n for n in (1, 2, 3))
 # Westwood/SSI data formats (docs/20 §5, docs/10), program files and archives the originals come in
 GAME_EXT = {
     '.pak', '.res', '.sav', '.gff', '.cps', '.cmp', '.maz', '.inf', '.vcn', '.vmp', '.ecn', '.emp', '.dat',
@@ -34,6 +35,9 @@ BINARY_LIMIT = 4096
 # '/' separated. The native executables' icons: the owner's artwork (2026-11-13, src/platform/host/res/README.md).
 ALLOW = {'src/platform/host/res/eob1.ico', 'src/platform/host/res/eob2.ico', 'src/platform/host/res/eob3.ico',
          'src/platform/host/res/eob.ico'}   # the three as one picture (tools/port/make_collage.py)
+# The README's screenshots of the games and the launcher in their windows (owner, 2026-11-30; tools/port/readme_shots.py)
+ALLOW |= {'docs/images/%s.png' % n for n in ('eob1', 'eob2', 'eob3', 'launcher-games', 'launcher-settings',
+                                              'launcher-saves', 'launcher-transfer')}
 
 
 def binary_bytes(data):

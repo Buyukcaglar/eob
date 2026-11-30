@@ -102,7 +102,8 @@ def host_command(r, out):
         oracle.write_seeds(r, save)
     # the one executable (docs/9b-phase7.md section 4.1); EOB3's 16-bit helper (CHGEN.EXE) runs on its Westwood
     # host, `--play eob3pc`; `--play eob3` is the AESOP VM's
-    exe = os.path.join(ROOT, 'build', 'port', 'bin', 'eob' + ('.exe' if WIN else ''))
+    # EOB_EXE: another copy of the executable (an unpacked package, tools/port/package.py --check)
+    exe = os.environ.get('EOB_EXE') or os.path.join(ROOT, 'build', 'port', 'bin', 'eob' + ('.exe' if WIN else ''))
     gamedir = os.path.join(ROOT, 'build', 'work', WORK[game])
     cmd = [exe, '--play', game + ('pc' if game == 'eob3' else ''), '--game', gamedir, '--save', save, '--program', r.run, '--clock', r.clock]
     if r.args:

@@ -244,7 +244,7 @@ static void save_sidecar(int slot)
     snprintf(dir, sizeof dir, "%s/automap", savedir);
     make_dir(dir);
     sidecar_path(path, sizeof path, slot);
-    if (!(f = fopen(path, "w")))
+    if (!(f = fopen(path, "wb")))           /* the same bytes on every system: LF line ends */
         return;
     fprintf(f, "EOBAUTOMAP 1 %s\npos %d %d %d %d\n", game == 1 ? "eob1" : game == 2 ? "eob2" : "eob3",
             now.valid ? now.level : -1, now.sub, now.x, now.y);
@@ -1047,7 +1047,7 @@ int am_script(const char *path, const char *outdir)
             FILE *o;
             int slot, fld, lo, hi;
             snprintf(out, sizeof out, "%s/%s.txt", outdir, b);
-            if (!(o = fopen(out, "w"))) {
+            if (!(o = fopen(out, "wb"))) {
                 rc = -1;
                 continue;
             }

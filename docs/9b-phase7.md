@@ -183,7 +183,7 @@ Started 2026-11-19.
 | U5 | met: `src/frontend/saves.c` (slots with name, party and level; back up, import, export, delete, the automap's sidecars with them, a backup before every change); the scripted UI checks the files |
 | U6 | met: the transfer puts an EOB1 slot in EOB2's folder as `EOBDATA.SAV` and an EOB2 slot in EOB3's as `TRANSFER.SAV` after a size check (scripted UI); replay `eob2-transfer` (EOB2's own TRANSFER EOB I PARTY over such a file, the four EOB1 characters shown) in the port suite; `eob3-summon` (EOB3's import) unchanged |
 | U7 | met: `derived/dec/ww/`, `derived/port/ww/` (§4.6); `tests/run.py --dec` all programs identical; port suite, AESOP 9/9, cut-scenes 4/4, inspector and automap with `eob.exe` (§6.2) |
-| U8 | open: the owner's test, §6.1 |
+| U8 | **closed 2026-11-28**: closed by the owner on 2026-11-28: the checklist is not walked step by step; the owner plays the games and reports problems as they meet them (§6.1 stays as a guide) |
 
 ### 6.1 U8: the owner's manual test (checklist)
 

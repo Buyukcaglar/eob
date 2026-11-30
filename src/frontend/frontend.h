@@ -62,8 +62,10 @@ typedef struct Settings {
 } Settings;
 
 const char *exe_directory(void);                    /* the running executable's directory */
+const char *data_directory(void);                   /* where eob.ini and the saves are: the executable's
+                                                       directory, or the user's folder (macOS, Linux) */
 void settings_defaults(GameSettings *g, const char *id);
-/* eob.ini of exe_dir (NULL: the executable's); the old <game>.ini files there are taken over when eob.ini lacks
+/* eob.ini of exe_dir (NULL: data_directory()); the old <game>.ini files there are taken over when eob.ini lacks
    the game's section */
 void settings_load(Settings *s, const char *exe_dir);
 int settings_save(const Settings *s);               /* 0: written */

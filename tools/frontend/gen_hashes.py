@@ -23,11 +23,16 @@ VARIANTS = [
     ('eob1', 'unofficial-patch-1.9.2', 'Unofficial Patch 1.9.2', 0,
      'the patched files are not supported; the patch\'s fixes are game rules in the settings (Phase 8)', ''),
     ('eob2', 'gog-1.1 en-US', '1.1 (GOG, English)', 1, '', ''),
+    ('eob2', 'cd-1.1 en (1995 compilation CD, DARKMOON.PAK members)', '1.1 (CD, English)', 1, '', ''),
     ('eob2', 'floppy-1.0 en (from "EOB2 Dn 1_0.img")', '1.0 (floppy)', 0, 'only version 1.1 is supported', ''),
     ('eob2', 'gog de-DE (V 1.6)', 'German (GOG)', 0, 'translations are not supported', ''),
     ('eob2', 'gog es-ES (V 1.0)', 'Spanish (GOG)', 0, 'translations are not supported', ''),
     ('eob3', 'gog (AESOP/32 V1.00 runtime, 1996 launcher)', 'GOG (AESOP/32)', 1, '', ''),
     ('eob3', 'gog CHARGEN subdir', 'GOG (AESOP/32)', 1, '', 'CHARGEN/'),
+    ('eob3', 'cd-1.1 (AESOP/16 retail, 1995 compilation CD, EOB3.PAK members)', '1.1 (CD)', 1, '', ''),
+    ('eob3', 'cd-1.1 CHARGEN subdir (CHARGEN.PAK members)', '1.1 (CD)', 1, '', 'CHARGEN/'),
+    ('eob3', 'floppy-1.0 (AESOP/16 retail, DATA1-4.ARJ members)', '1.0 (floppy)', 0, 'only release 1.1 is supported', ''),
+    ('eob3', 'floppy-1.0 CHARGEN subdir (DATA6.ARJ members)', '1.0 (floppy)', 0, 'only release 1.1 is supported', 'CHARGEN/'),
 ]
 REQUIRED_SKIP_EXT = {'EXE', 'COM', 'BAT', 'TXT', 'ME', 'SAV', 'TMP', 'CFG', 'ADV', 'DLL', 'DRV', 'DOC', 'ICO'}
 REQUIRED_SKIP = {'EOSPREFS.DAT', 'CHARCOPY.DAT', 'SBLASTER.COM'}

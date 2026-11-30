@@ -75,7 +75,7 @@ static int is_deleted(const char *name)
     return 0;
 }
 
-static void undelete(const char *name)
+static void dos_undelete(const char *name)
 {
     int i;
     for (i = 0; i < ndeleted; i++)
@@ -186,7 +186,7 @@ static void flush(VFile *v)
     fclose(f);
     v->dirty = 0;
     v->written = 1;
-    undelete(v->name);
+    dos_undelete(v->name);
 }
 
 static int new_handle(VFile *v)

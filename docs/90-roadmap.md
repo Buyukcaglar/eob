@@ -230,7 +230,8 @@ the one process (step 6). Its exit is on Windows; Linux and macOS are Phase 10 (
 7. Decompile `EYE.RES` with DAESOP for documentation (launch points, level objects for the inspector). The
    copy-protection check and GOG's one-byte crack are already located (`10` §4.3). The retail AESOP/16 `EYE.RES`
    can already be rebuilt from the embedded originals (`eob3_res_parse.py --reconstruct`); verifying it against a
-   real retail install remains open.
+   real retail install remains open: the project has no retail EOB3 copy (the images once labelled "EOB3" in
+   `_extracted/eob3/floppy_d1`-`d3` are EOB2 1.0, `01`), so it waits for one (looked at again 2026-11-28).
 
 Exit: EOB3 playable natively from start to finish; saves interchangeable with the DOS version; cut-scenes and
 character creation run inside the same process.
@@ -257,8 +258,8 @@ EOB2) and the VM's export names (EOB3), checked against the oracle's views on ev
 from the game's own tables for every level of the three games (M8b); the automap `src/automap/` in all three hosts
 (Tab), with exploration kept in sidecars per save slot, layers, notes, peek, zoom, the level browser, PNG export, the
 side panel, and debug tools behind `automap_debug=1` that mark the saves made after
-them (M8c). The suites run unchanged with the automap in use (`tests/run.py --port --automap`). Open: the owner's
-manual test A8 (`9a` §6.1). Not done: the optional ASE/ASE3 progress import, inventory editing, a teleport across
+them (M8c). The suites run unchanged with the automap in use (`tests/run.py --port --automap`). The owner's manual test A8 (`9a` §6.1) was closed by the
+owner on 2026-11-28. Not done: the optional ASE/ASE3 progress import, inventory editing, a teleport across
 levels.
 
 ### Phase 7 — Unified engine and front-end (2–4 PM)
@@ -272,7 +273,7 @@ Exit: one binary runs all supported versions, and all replays of all games pass.
 Done in Phase 7 (`9b` §6, 2026-11-19): `eob` (`eob.exe`) runs EOB1, EOB2 and EOB3, started alone it opens the
 launcher (the games found and identified by their files' hashes, settings in `eob.ini`, saves, the party transfer);
 the modules EOB1 and EOB2 share are kept once in `derived/dec/ww/` and `derived/port/ww/`; all programs identical,
-all replays pass with the one binary. The owner's manual test (U8) is open.
+all replays pass with the one binary. The owner's manual test (U8) was closed by the owner on 2026-11-28.
 
 ### Phase 8 — Enhancements (1–3 PM, open-ended)
 
@@ -289,7 +290,7 @@ Done in Phase 8 (`9c` §6, 2026-11-19): the EOB1 Unofficial Patch's parts as gam
 `spellnames`); the original EGA, CGA and Tandy drivers (EOB1) and EGA (EOB2) in C, chosen in the launcher and
 applied at the next start, their replays equal in the port suite; scale modes and filters; key remapping; quick-save
 (F12); MIDI music for EOB3 (MT-32 and General MIDI); speed, no flash, high contrast. All suites pass. The owner's test
-(E9) is open.
+(E9) was closed by the owner on 2026-11-28 (as Q9, A8 and U8: problems met in play are reported as they come).
 
 ### Phase 9 — Amiga (dropped 2026-11-19)
 
@@ -305,6 +306,9 @@ oracle's records, packaging), then to Linux (`tools/vm/port_vm.py` with EOB3's c
 
 Exit: on macOS and on Linux, every game builds, all replays pass the checks that hold on Windows, and the owner plays
 each.
+
+Plan and status: [`9d-phase10.md`](9d-phase10.md). Status 2026-11-28: Linux x86-64 and ARM64 met (X1–X4, X6–X8
+for Linux, packages built); macOS code written but not yet built or run, waiting for a Mac (X5).
 
 ## 5. Milestones and critical path
 
@@ -371,17 +375,23 @@ in Phases 4–6.
 
 ## 9. Decisions needed from the project owner
 
-1. ~~Licence and distribution model~~ — **decided 2026-11-03: GPLv3 open source.** Still open within it: whether and
-   when to publish the decompilation-derived code (Phase 0, §8).
+1. ~~Licence and distribution model~~ — **decided 2026-11-03: GPLv3 open source.** The decompilation-derived code
+   (Phase 0, §8): **decided 2026-11-28: not published.** The public repository holds everything but `derived/`
+   (written by `tools/public_tree.py`); `derived/` and the games' files stay in the private development
+   repository; the binaries are published as release packages.
 2. ~~Whether to obtain the original compilers (TC++ 1.00, BC++ 2.0, optionally Watcom 9.x), i.e. Route M or
    Route T~~ — **decided 2026-11-03: Route M.** Both compilers are owner-supplied, pinned in `tools/toolchain.lock`
    and pass the fingerprint test (`91` §5 item 6): Turbo C++ 1.00 with `-O` for EOB1, Borland C++ 2.0 with
    `-O -G` for EOB2. Route T stays the fallback for code that cannot be matched. This meets Phase 0 exit
    criterion E6 (`91` §2).
-3. Supported versions beyond the primary targets (retail AESOP/16 data; Dungeon Hack still open). **Decided
+3. Supported versions beyond the primary targets (retail AESOP/16 data; the retail 1.0 floppies, analysed 2026-11-28, confirm the
+   reconstructed 1.1 `EYE.RES` except for 12 resources changed in 1.1, `10` §4.3; the owner's 1995 compilation CD's
+   retail 1.1 `EYE.RES` equals it byte for byte, `01` §7. The port plays the CD's EOB2 1.1 and its retail AESOP/16
+   EOB3 1.1 since 2026-11-28, `10` §4.3a; the 1.0 floppies are not supported). **Dungeon Hack: decided 2026-11-28, out of scope** for this
+   project (owner). **Decided
    2026-11-05 for EOB1/EOB2:** EOB1 GOG (crack as a switch) and EOB2 GOG English 1.1; no translations (EOB2 de/es
    are out) and no EOB2 v1.0; the EOB1 Unofficial Patch becomes optional game rules (Phase 8) (`96` §8).
-4. Target platforms (Windows/Linux/macOS; others?).
+4. ~~Target platforms~~ — **decided 2026-11-13: Windows, macOS and Linux** (Phase 10, `9d`). No others are planned.
 5. Contact authors: nixheb (EOB2 sources), Joonas Hirvonen (ASE/ASE3), VOGONS staff (MHT archive of the original thread).
 6. ~~The password for the two encrypted Amiga source archives (`70`)~~ — **moot 2026-11-19: Phase 9 (Amiga) dropped.**
 7. **New (2026-11-03, `94` §6):** EOB3 `CHGEN.EXE` was not built with Borland C++ 2.0. **Identified 2026-11-04:

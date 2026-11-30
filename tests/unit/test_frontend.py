@@ -94,8 +94,7 @@ class HostPhase8(unittest.TestCase):
                 ('src', 'platform', 'host', 'keymap.c'))]
         native.compile_exe(srcs, exe, c + ['-I', os.path.join(ROOT, 'src', 'frontend'),
                                            '-I', os.path.join(ROOT, 'src', 'platform', 'host'), '-Wall'] + l)
-        for f in native.sdl_runtime():
-            shutil.copy2(f, out)
+        native.sdl_runtime(out)
         with tempfile.TemporaryDirectory() as d:
             r = subprocess.run([exe, d], capture_output=True, text=True, timeout=120)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
@@ -104,3 +103,50 @@ class HostPhase8(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+@unittest.skipIf(os.name == 'nt', 'Windows keeps eob.ini beside the executable')
+@unittest.skipIf(hasattr(os, 'geteuid') and os.geteuid() == 0, 'root can write everywhere')
+class UserFolder(unittest.TestCase):
+    """docs/9d-phase10.md section 4.3 (X6): eob.ini beside the executable while its folder can be written, else in
+    the user's folder (src/frontend/settings.c data_directory)."""
+
+    def run_launcher(self, prog, home, d):
+        import shutil
+        os.makedirs(prog)
+        os.makedirs(home)
+        for f in ('eob', 'libSDL3.so.0'):
+            if os.path.exists(os.path.join(os.path.dirname(EXE), f)):
+                shutil.copy2(os.path.join(os.path.dirname(EXE), f), prog)
+        script = os.path.join(d, 'script.txt')
+        with open(script, 'w', newline='\n') as f:
+            f.write('key 2\nkey down\nkey enter\nshot settings\n')      # Settings: a setting changed, so saved
+        env = {k: v for k, v in os.environ.items() if k != 'XDG_DATA_HOME'}
+        env['HOME'] = home
+        return script, env
+
+    def test_read_only_folder(self):
+        with tempfile.TemporaryDirectory() as d:
+            prog, home = os.path.join(d, 'prog'), os.path.join(d, 'home')
+            script, env = self.run_launcher(prog, home, d)
+            os.chmod(prog, 0o555)
+            try:
+                r = subprocess.run([os.path.join(prog, 'eob'), '--launcher-script', script, '--launcher-shots',
+                                    os.path.join(d, 'shots')], capture_output=True, text=True, env=env, timeout=120)
+            finally:
+                os.chmod(prog, 0o755)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            user = os.path.join(home, 'Library', 'Application Support', 'EOB64') if sys.platform == 'darwin' \
+                else os.path.join(home, '.local', 'share', 'EOB64')
+            self.assertTrue(os.path.exists(os.path.join(user, 'eob.ini')), r.stdout + r.stderr)
+            self.assertFalse(os.path.exists(os.path.join(prog, 'eob.ini')))
+
+    def test_writable_folder(self):
+        with tempfile.TemporaryDirectory() as d:
+            prog, home = os.path.join(d, 'prog'), os.path.join(d, 'home')
+            script, env = self.run_launcher(prog, home, d)
+            r = subprocess.run([os.path.join(prog, 'eob'), '--launcher-script', script, '--launcher-shots',
+                                os.path.join(d, 'shots')], capture_output=True, text=True, env=env, timeout=120)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertTrue(os.path.exists(os.path.join(prog, 'eob.ini')), r.stdout + r.stderr)
+            self.assertEqual(os.listdir(home), [])

@@ -218,7 +218,7 @@ Started 2026-11-19.
 | E6 | met: `src/aesop/music.c` `music_midi`, `music_gm`; `tools/aesop/midi_check.py`: the four cut-scenes' songs as mt32 and gm (notes, programs, controllers; GM: programs through mt32_gm, the rest equal; the same on a second run) |
 | E7 | met: `speed=`, `no_flash`, `high_contrast`, launcher scale; `test_phase8.c`: the ini's parse and clamping, no_flash's limited rise |
 | E8 | met 2026-11-19: dec gate all identical; port suite 20/20 equal (with the mode replays), AESOP 9/9, cut-scenes 4/4, inspector and automap; unit tests 71 OK; launcher UI 17 screens (goldens updated for the Settings page's new rows) |
-| E9 | open: the owner's test, §6.1 |
+| E9 | **closed 2026-11-28**: closed by the owner on 2026-11-28: the checklist is not walked step by step; the owner plays the games and reports problems as they meet them (§6.1 stays as a guide) |
 
 ### 6.1 E9: the owner's test (checklist)
 

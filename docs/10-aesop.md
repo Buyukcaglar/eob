@@ -211,8 +211,43 @@ the thread: a 2010 player of a DAESOP conversion still met the check and needed 
 `cb92a414ebff1769e64e4e6b674d65fe` / `ef1a8e882c07fe20edf1c279cfab64745506b16c`. That is **our best estimate of the retail 1.1/706 `EYE.RES`**;
 compare it with a retail install when one turns up (§18).
 
+**Checked against the retail 1.0 floppies (2026-11-28; `01-sources-and-versions.md` §5).** The floppies hold release 1.0
+(`EYE.RES` modified 1993-04-14, 4,405,066 bytes), not 1.1/706, so a byte-equal match was not possible. Resource by resource,
+against the reconstruction (`--restore-cp`): the same 20 directory blocks and 2,449 ordinals. **1,869 resources have the
+same contents and attributes** and differ only in their timestamps (1.0 has 1993-04-13 for all; 1.1's ARC run re-stamped them).
+**12 differ in content**, all explained by a 1.0→1.1 update: the dictionaries ROED, RDES, RDEP and CRFD; `Menu shapes`
+(8 bytes); the string `new level`; the classes `PC` (and `PC.EXPT`), `wall of force` (with its `.IMPT`/`.EXPT`) and
+`niches`; and one string new in 1.1, ordinal 2448 `no spell items in niches` (a fix that stops spell items being put in
+niches). The 312 GIL bitmaps and 3 fonts taken back from the orphans are among the identical resources (except
+`Menu shapes`). So the reconstruction holds up wherever 1.0 and 1.1 should agree.
+**The copy-protection byte is now confirmed:** retail 1.0's `camp` (same contents as the reconstruction's) has `NOT`
+(0x06) at code offset 0x3D23 (`21 02 06 01 2A 3D`), where GOG has `SETB` (0x07). The value `--restore-cp` writes is
+correct. **Byte-exact (2026-11-28):** the compilation CD's retail 1.1 `EYE.RES` equals the reconstruction, MD5 `cb92a414…`, 0 bytes
+different (`01-sources-and-versions.md` §7).
+
 Uses: original GIL bitmaps and fonts plus the AESOP/16 native table, to support retail (non-GOG) installs and to test that the port accepts
 both data generations. Never ship the output; it is SSI data.
+
+### 4.3a The port reads the retail 1.1 file (2026-11-28)
+
+The port plays the retail 1.1 install of the compilation CD (`01-sources-and-versions.md` §7) as it plays GOG's.
+`src/aesop/res16.c` does at load time what DAESOP 0.85 did to make GOG's file, and `res_open` (`vm.c`) hands the
+results to everything that reads resources:
+
+| Step | Rule | Check |
+|---|---|---|
+| bitmaps | RDEP's entries ending `.BMP`/`.SHP` (312) whose bytes are GIL's (u32 size = the resource's, no `1.10`) become VFX shapes, token for token as DAESOP writes them (string and run tokens split into 63s above 127, skips into 127s above 255) | all 312 equal to GOG's file's |
+| fonts | RDEP's `.FNT` entries (3) in GIL's form (u16 characters, u16 height, 4 zero bytes, offsets at 0x108) become VFX fonts (`2.`, u32 counts, u32 offsets) | all 3 equal |
+| `menu` | DAESOP's four bytes at 0x345, 0x346, 0x348, 0x349 (`00 00 FF 0F` → `FF FF 00 1A`), when they are the originals | equal to GOG's |
+| `camp` | GOG's crack, `NOT` → `SETB` at 0x3D23 (§4.3), so that both installs behave alike | equal to GOG's |
+| natives | resolved by name (4 × the index in `native_names`), not by the CRFD's offsets: GOG's CRFD gives exactly those; the retail CRFD lacks `aprint` and numbers the 51 natives after it 4 lower | GOG unchanged |
+
+A file already converted needs none of it (each step looks for the original bytes), so GOG's file is read as before.
+The launcher's EOB3 cover converts its two bitmaps the same way (`src/frontend/covers.c`). Checked 2026-11-28: the
+9 AESOP replays pass on the retail file (`EOB3_RES=<retail EYE.RES> python -I tools/aesop/check.py --suite`), with the
+same traces as on GOG's; `tools/aesop/hostrun.py eob3-quickstart` gives the same three screens from both; the
+launcher draws the same cover. Detection (`src/frontend/hashes.inc`) knows the CD's 1.1 as playable and the 1.0
+floppies as not supported (12 resources differ from 1.1, §4.3; no replay covers them).
 
 ---
 
@@ -562,8 +597,12 @@ No DH files are in our reference set.
 9. `INTERP.C` is the only interpreter source without a shipped object. Confirm that its `main` matches the binary (entry `obj1:0x16D50`).
 10. Check the reconstructed `EYE.RES` against a retail EOB3 1.1 install. Expected MD5: `cb92a414ebff1769e64e4e6b674d65fe` (copy-protection byte
     restored); `2199a89250f92c3b16321b971d50e01f` is the structural reconstruction with GOG's crack byte left in. A mismatch would mean more
-    in-place edits than the one in §4.3.
-11. The retail AESOP/16 interpreter (and Dungeon Hack's) is needed only for an AESOP/16 test oracle. Is a copy of either obtainable?
+    in-place edits than the one in §4.3. *Partly answered 2026-11-28:* the retail **1.0** floppies agree with it except
+    for 12 resources changed in 1.1, and they confirm the copy-protection byte (§4.3). *Answered 2026-11-28:* the compilation CD's
+    retail 1.1 `EYE.RES` is byte-identical to the reconstruction (MD5 `cb92a414…`, `01-sources-and-versions.md` §7).
+11. The retail AESOP/16 interpreter is needed only for an AESOP/16 test oracle. *Answered 2026-11-28:* the retail 1.0
+    floppies contain it (`AESOP.EXE`, 142,704 bytes, `01-sources-and-versions.md` §5). Its data is release 1.0, so an
+    oracle built on it checks 1.0 behaviour. (Dungeon Hack is out of scope, `90-roadmap.md` decision 3.)
 
 ## Files written by this analysis
 `docs/10-aesop.md`; `docs/data/eob3_res_parse.py` (RES parser/indexer, orphan pairing, `--reconstruct`); `docs/data/eob3_eye_res_index.tsv` (2,449 resources);

@@ -3,7 +3,20 @@
 
    Borland's string literals are data in DGROUP that a program may change, and the games do (strupr on a file name
    given as a literal). The host compiler puts literals in read-only data; at the program's start its library's
-   read-only, non-executable sections (Windows) or segments (Linux) become writable. */
+   read-only, non-executable sections (Windows) or segments (Linux) become writable.
+
+   macOS (docs/9d-phase10.md): a Mach-O library's literals and constants are in __TEXT, which can never be made
+   writable (its maximum protection is read and execute). There the game's C is compiled so that nothing of it is
+   read-only (tools/port/native.py DATA_FLAGS: literals as data, no const; RTL_DATA_FLAGS here), and this function
+   has nothing to do. */
+#if defined __APPLE__ || defined RTL_DATA_FLAGS
+#include "rtl.h"
+
+void rtl_writable_data(void *inside)
+{
+    (void)inside;
+}
+#else
 #if !defined _WIN32 && !defined _GNU_SOURCE
 #define _GNU_SOURCE                     /* dl_iterate_phdr; before any libc header */
 #endif
@@ -69,4 +82,5 @@ void rtl_writable_data(void *inside)
 {
     dl_iterate_phdr(phdr_cb, inside);
 }
+#endif
 #endif
