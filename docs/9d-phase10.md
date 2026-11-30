@@ -228,7 +228,11 @@ the macOS entries of §4.8: notarised, stapled, `eob1-intro` and `eob2-newparty`
 launcher's scripted UI not run there, its seeds are in the Windows records bundle). Not released: Linux ARM64, whose package carries the console-only SDL3 of the checks (no window
 system); a desktop build needs SDL3 cross-built with X11 and Wayland. The release's changes: the
 launcher's sidebar marks the chosen game with the gold border of the other lists instead of a bar at its left; the
-launchers' files of §4.8; the README's screenshots (`tools/port/readme_shots.py`, `docs/images/`).
+launchers' files of §4.8; the README's screenshots (`tools/port/readme_shots.py`, `docs/images/`). With the
+rebuilt macOS zip, the Windows and Linux packages were repacked with the same `recomplauncher.json` (only that file
+changed; public tree 4e7c035). Submitted the same day: RecompLauncher and PlayPorted (one entry a game) and recomp.fyi
+(neurocontrarian/recomp-board#445, which reads `.recomp.json`; the daily read adds `.recomp-2.json` and `-3`).
+sp00nznet's shared GitHub workflow is left out for good (owner): it runs their code with write access to releases.
 
 ## 7. Order
 
