@@ -184,7 +184,7 @@ its own). Validated against the published schema |
 | Quiver | the GitHub release; the system and processor from the file's name | the package names |
 | Decomp Buddy | the repository link (a submission form); no format | — |
 | sp00nznet's recomp-launcher | `launcher/launcher.json` and a setup command; its installers are built by its reusable workflow | `launcher/launcher.json` and `launcher/setup.ps1` (fetches the newest Windows package into the folder and names the chosen game folder in `eob.ini`). The workflow is not added: it runs that repository's code at `main` with write access to the releases, which is the owner's call |
-| recomp.fyi | `.recomp.json`, `.recomp-2.json` ... at the repository's root, one row each | one file per game (`tools/public/`, put at the public root by `tools/public_tree.py`) |
+| recomp.fyi | `.recomp.json`, `.recomp-2.json` ... at the repository's root, one row each | one `.recomp.json` for the trilogy as one entry (game "Eye of the Beholder Trilogy", owner 2026-12-01; until then one file per game) (`tools/public/`, put at the public root by `tools/public_tree.py`) |
 
 ## 5. Work packages
 
@@ -240,7 +240,9 @@ Linux menu entry, `recomplauncher.json`, the `.recomp*.json` files, the README; 
 Beholder 64bit", and the short name EOB64 of the packages, the bundle and the settings folders stays), and the
 program's icon is the owner's "Eye of the Beholder Trilogy Icon" (`src/platform/host/res/eob.ico`,
 `tools/port/make_icon.py`, replacing the three icons as one picture; the games' own icons stay). Windows and Linux
-x86-64 released first; the Mac builds the macOS package from the same tree and adds it to the release.
+x86-64 released first; the Mac builds the macOS package from the same tree and adds it to the release. Added the
+same day: `EOB64-v1.0.1-macOS-universal.zip` built on the Mac from 8109063 (§4.7), notarised and stapled
+(`eob1-intro` and `eob2-newparty` equal on arm64 and x86-64; Gatekeeper accepts the downloaded app).
 
 ## 7. Order
 

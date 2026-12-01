@@ -1,6 +1,6 @@
 {
   "$schema": "https://recomp.fyi/schema/v1.json",
-  "game": "Eye of the Beholder",
+  "game": "Eye of the Beholder Trilogy",
   "system": "PC (DOS)",
   "type": "port",
   "project": "Eye of the Beholder Trilogy 64bit",
@@ -29,8 +29,5 @@
       "in": "repo"
     }
   ],
-  "original": {
-    "revision": "1.7"
-  },
-  "notes": "One program for all three games, with a launcher, an automap, party transfer between the games and remappable keys. Bring your own copy of the game (the CD or GOG release, 1.7)."
+  "notes": "Eye of the Beholder, Eye of the Beholder II: The Legend of Darkmoon and Eye of the Beholder III: Assault on Myth Drannor as one trilogy in one program, with a launcher, an automap, party transfer between the games and remappable keys. Bring your own copy of the games (the CD or GOG releases: EOB 1.7, EOB II 1.1 English, EOB III 1.1)."
 }

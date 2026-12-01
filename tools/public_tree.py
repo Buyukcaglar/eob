@@ -7,7 +7,7 @@ Usage: python -I tools/public_tree.py OUT_DIR
 
 Left out (owner, 2026-11-28): derived/ (the code derived from the games' executables, which the project cannot
 license) and _references/, _extracted/ (the games' files, which only the development repository carries). Changed on
-the way: README.md, the .recomp*.json files and launcher/ are tools/public/'s; .gitignore loses the development repository's exceptions for the
+the way: README.md, the .recomp.json file and launcher/ are tools/public/'s; .gitignore loses the development repository's exceptions for the
 games' folders (so that there no game file can be added again); .gitattributes loses the lines about them.
 
 The script only writes the directory. Committing it to the public repository (github.com/Buyukcaglar/eob) is done by
@@ -45,7 +45,7 @@ def main(argv):
     with tarfile.open(fileobj=io.BytesIO(data)) as tar:
         tar.extractall(out, filter='data')
 
-    # the public README, the game launchers' files (docs/9d-phase10.md section 4.8): recomp.fyi's .recomp*.json and
+    # the public README, the game launchers' files (docs/9d-phase10.md section 4.8): recomp.fyi's .recomp.json and
     # sp00nznet's launcher/ at the root
     pub = os.path.join(out, 'tools', 'public')
     for name in os.listdir(pub):

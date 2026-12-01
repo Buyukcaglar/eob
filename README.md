@@ -57,7 +57,7 @@ and the processor, and `recomplauncher.json` inside it describes the three games
 `eob.exe --play eob1|eob2|eob3 --game=DIR`). [Quiver](https://quiverlauncher.com/) and
 [Decomp Buddy](https://decompbuddy.com/) install it from the release; `launcher/launcher.json` and
 `launcher/setup.ps1` are for [sp00nznet's recomp-launcher](https://github.com/sp00nznet/recomp-launcher); the
-`.recomp*.json` files list the three games on [recomp.board](https://recomp.fyi/).
+`.recomp.json` lists the trilogy on [recomp.board](https://recomp.fyi/).
 
 ## What is in this repository
 
