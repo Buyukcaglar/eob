@@ -1,4 +1,4 @@
-# Eye of the Beholder 64bit
+# Eye of the Beholder Trilogy 64bit
 
 *Eye of the Beholder* I, II and III (SSI / Westwood, 1991-1993, DOS) as one native 64-bit program: the original
 engines rebuilt from their binaries and run without an emulator, with a launcher, an automap, a party-transfer

@@ -1353,7 +1353,7 @@ static void draw_top(void)
     ui_fill(F, 0, 0, F->w, bh, C_BAR);
     ui_fill(F, 0, bh, F->w, (int)line(1), C_EDGE);
     ui_image_draw(F, icon_of(ASSET_ICON_LAUNCHER, U(36)), X(30), Y(12), 0, 1, 0);
-    x += text_mid(UI_SEMIBOLD, 17, x, Y(0), U(60), C_TEXT, "Eye of the Beholder") + U(6);
+    x += text_mid(UI_SEMIBOLD, 17, x, Y(0), U(60), C_TEXT, "Eye of the Beholder Trilogy") + U(6);
     text_mid(UI_REGULAR, 17, x, Y(0), U(60), C_GOLD, "64bit");
     x = X(336);
     for (i = 0; i < P_N; i++) {

@@ -18,6 +18,6 @@ const GameInfo *game_find(const char *id);  /* NULL for an unknown id; eob3pc is
 const char *game_caption(const char *id);   /* the launcher's caption for "launcher" or an unknown id */
 int game_icon(const char *id);              /* 1 (the launcher's) for "launcher" or an unknown id */
 
-#define LAUNCHER_CAPTION "Eye of the Beholder 64bit"
+#define LAUNCHER_CAPTION "Eye of the Beholder Trilogy 64bit"
 
 #endif

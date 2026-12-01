@@ -234,6 +234,14 @@ changed; public tree 4e7c035). Submitted the same day: RecompLauncher and PlayPo
 (neurocontrarian/recomp-board#445, which reads `.recomp.json`; the daily read adds `.recomp-2.json` and `-3`).
 sp00nznet's shared GitHub workflow is left out for good (owner): it runs their code with write access to releases.
 
+2026-12-01: **v1.0.1** on the owner's order: the project is named *Eye of the Beholder Trilogy 64bit* (the
+launcher's window and top bar, the About boxes, the executable's ProductName, the macOS bundle's display name, the
+Linux menu entry, `recomplauncher.json`, the `.recomp*.json` files, the README; EOB1's own window keeps "Eye of the
+Beholder 64bit", and the short name EOB64 of the packages, the bundle and the settings folders stays), and the
+program's icon is the owner's "Eye of the Beholder Trilogy Icon" (`src/platform/host/res/eob.ico`,
+`tools/port/make_icon.py`, replacing the three icons as one picture; the games' own icons stay). Windows and Linux
+x86-64 released first; the Mac builds the macOS package from the same tree and adds it to the release.
+
 ## 7. Order
 
 The owner's order is macOS first, Linux last. The work for both is the same POSIX code, and the only machine here

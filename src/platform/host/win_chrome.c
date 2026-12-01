@@ -158,7 +158,7 @@ static const wchar_t g_license[] =
     L"This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the "
     L"implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License "
     L"(below) for more details.\r\n\r\n"
-    L"The licence covers this port's own code (Eye of the Beholder 64bit: the platform layer, the front end and the "
+    L"The licence covers this port's own code (Eye of the Beholder Trilogy 64bit: the platform layer, the front end and the "
     L"tools). Eye of the Beholder, Eye of the Beholder II: The Legend of Darkmoon and Eye of the Beholder III: Assault "
     L"on Myth Drannor, their data and the code derived from their programs are the work of their rights holders and "
     L"not part of it; the game's files come from your own copy of the game.\r\n\r\n"

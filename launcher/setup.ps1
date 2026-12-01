@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # The setup sp00nznet's recomp-launcher runs (launcher/launcher.json): it puts the newest Windows build of
-# Eye of the Beholder 64bit beside this folder (the repository's root, where launcher.json's "play" finds eob.exe)
+# Eye of the Beholder Trilogy 64bit beside this folder (the repository's root, where launcher.json's "play" finds eob.exe)
 # and names the chosen game folder in eob.ini. No game files are downloaded or copied.
 #   powershell -NoProfile -ExecutionPolicy Bypass -File launcher\setup.ps1 [-Yes] [-Game DIR]
 param([switch]$Yes, [string]$Game)

@@ -385,7 +385,7 @@ int settings_save(const Settings *s)
     snprintf(tmp, sizeof tmp, "%s.new", path);
     if ((f = fopen(tmp, "w")) == NULL)
         return -1;
-    fprintf(f, "# Eye of the Beholder 64bit: the settings (docs/9b-phase7.md section 4.3)\n");
+    fprintf(f, "# Eye of the Beholder Trilogy 64bit: the settings (docs/9b-phase7.md section 4.3)\n");
     for (i = 0; i < sizeof secs / sizeof secs[0]; i++) {
         fprintf(f, "\n[%s]\n", secs[i]);
         write_section(f, secs[i], s);

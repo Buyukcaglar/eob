@@ -57,7 +57,7 @@ static const char about_main[] =
     "Public License as published by the Free Software Foundation, either version 3 of the License, or (at your "
     "option) any later version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; "
     "without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
-    "The licence covers this port's own code (Eye of the Beholder 64bit: the platform layer, the front end and the "
+    "The licence covers this port's own code (Eye of the Beholder Trilogy 64bit: the platform layer, the front end and the "
     "tools). Eye of the Beholder, Eye of the Beholder II: The Legend of Darkmoon and Eye of the Beholder III: "
     "Assault on Myth Drannor, their data and the code derived from their programs are the work of their rights "
     "holders and not part of it; the game's files come from your own copy of the game.";

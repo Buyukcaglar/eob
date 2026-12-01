@@ -478,7 +478,7 @@ static int midi_open(const char *name)
     }
     if (name[0] && !named)
         fprintf(stderr, "eob3: no MIDI device %s, the first one plays\n", name);
-    if (MIDIClientCreate(CFSTR("Eye of the Beholder 64bit"), NULL, NULL, &midi_client) != noErr ||
+    if (MIDIClientCreate(CFSTR("Eye of the Beholder Trilogy 64bit"), NULL, NULL, &midi_client) != noErr ||
         MIDIOutputPortCreate(midi_client, CFSTR("MIDI out"), &midi_port) != noErr) {
         midi_dest = 0;
         return 0;
@@ -542,7 +542,7 @@ static int midi_open(const char *name)
         midi_seq = NULL;
         return 0;
     }
-    snd_seq_set_client_name(midi_seq, "Eye of the Beholder 64bit");
+    snd_seq_set_client_name(midi_seq, "Eye of the Beholder Trilogy 64bit");
     midi_port = snd_seq_create_simple_port(midi_seq, "MIDI out", SND_SEQ_PORT_CAP_READ | SND_SEQ_PORT_CAP_SUBS_READ,
                                            SND_SEQ_PORT_TYPE_MIDI_GENERIC | SND_SEQ_PORT_TYPE_APPLICATION);
     if (midi_port < 0 || snd_midi_event_new(4096, &midi_coder) < 0)

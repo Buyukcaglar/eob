@@ -564,15 +564,15 @@ def link_program(pid, objs):
 
 
 # the native programs' version (the About box, VERSIONINFO) and the window's titles
-PORT_VERSION = (1, 0, 0)
-CAPTION_ALL = 'Eye of the Beholder 64bit'      # the games' own captions: src/frontend/games.c
+PORT_VERSION = (1, 0, 1)
+CAPTION_ALL = 'Eye of the Beholder Trilogy 64bit'      # the product's name (VERSIONINFO ProductName)
 PRODUCT_ALL = "Eye of the Beholder I-III"
 RESDIR = os.path.join(HOSTDIR, 'res')
 
 
 def build_resources(odir):
     """Windows: eob.res: the icons (src/platform/host/res/, the owner's artwork: 1 the executable's and the
-    launcher's, eob.ico, the three games' icons as one picture (make_collage.py); 11-13 EOB1-EOB3's windows,
+    launcher's, eob.ico, the owner's picture (make_icon.py); 11-13 EOB1-EOB3's windows,
     src/frontend/games.c), the licence texts the About box shows (win_chrome.c: RCDATA 2 the GPL, 3
     Nuked-OPL3's LGPL, 4 SDL's zlib licence, 5 Source Sans 3's SIL Open Font License) and the VERSIONINFO."""
     ver = '.'.join(map(str, PORT_VERSION))

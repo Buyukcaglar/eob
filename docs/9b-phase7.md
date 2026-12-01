@@ -190,7 +190,7 @@ Started 2026-11-19.
 `build/port/bin/eob.exe` (`eob.ini` beside it; saves in `build/port/bin/save/<game>/`). Each step: works, or what
 went wrong.
 
-1. **Launcher**: start `eob.exe` alone (a double click): no console window; the window "Eye of the Beholder 64bit"
+1. **Launcher**: start `eob.exe` alone (a double click): no console window; the window "Eye of the Beholder Trilogy 64bit"
    with the three games as cards, each with its title picture, its version and "Ready to play" (the folders of the
    old `eob1.ini`...`eob3.ini` taken over). Resize the window: the page grows with it and stays sharp.
 2. **Find games**: Find games in a folder... (or Folder... on one game): a folder with a game in it is

@@ -39,7 +39,7 @@ import native  # noqa: E402
 BIN = os.path.join(ROOT, 'build', 'port', 'bin')
 RES = os.path.join(ROOT, 'src', 'platform', 'host', 'res')
 PROGRAMS = ('eob1_start', 'eob1_intro', 'eob1_eob', 'eob2_start', 'eob3_chgen')
-NAME = 'Eye of the Beholder 64bit'
+NAME = 'Eye of the Beholder Trilogy 64bit'
 BUNDLE_ID = 'io.github.buyukcaglar.eob64'
 MANIFEST = os.path.join(HERE, 'recomplauncher.json')
 ARCH = {'x86_64': 'x64', 'amd64': 'x64', 'aarch64': 'arm64', 'arm64': 'arm64'}
@@ -90,7 +90,7 @@ Source and other systems: https://github.com/Buyukcaglar/eob
 
 DESKTOP = '''[Desktop Entry]
 Type=Application
-Name=Eye of the Beholder 64bit
+Name=Eye of the Beholder Trilogy 64bit
 Comment=Eye of the Beholder I-III with your own game files
 Exec=@DIR@/eob
 Icon=@DIR@/eob64.png
@@ -121,7 +121,7 @@ def third_party():
             sdl = p
     sep = '\n\n' + '-' * 60 + '\n\n'
     parts = [
-        'Third-party components of Eye of the Beholder 64bit\n\n'
+        'Third-party components of Eye of the Beholder Trilogy 64bit\n\n'
         'SDL 3 (https://libsdl.org), under the zlib licence.\n'
         'Nuked-OPL3, Copyright (C) 2013-2020 Nuke.YKT (https://github.com/nukeykt/Nuked-OPL3), under the GNU Lesser '
         'General Public License 2.1 or later.\n'

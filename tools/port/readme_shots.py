@@ -11,8 +11,8 @@ games     each game plays a replay's input in a window (the host's free mode, to
 launcher  the launcher on a settings directory as tools/frontend/launcher_ui.py builds it (its seeded saves), the pages
           chosen by their keys 1-4: DIR/launcher-<page>.png.
 DIR defaults to build/readme_shots/; the chosen pictures are copied to docs/images/ by hand. The window's rounded
-corners are made transparent. The README's pictures of v1.0.0: eob1-dungeon, eob2-refused, eob3-ghosts and the
-four launcher pages.
+corners are made transparent. The README's pictures: eob1-dungeon, eob2-refused, eob3-ghosts (v1.0.0) and the
+four launcher pages (v1.0.1).
 """
 import ctypes, ctypes.wintypes as wt, os, shutil, subprocess, sys, time
 
