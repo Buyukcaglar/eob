@@ -244,6 +244,15 @@ x86-64 released first; the Mac builds the macOS package from the same tree and a
 same day: `EOB64-v1.0.1-macOS-universal.zip` built on the Mac from 8109063 (§4.7), notarised and stapled
 (`eob1-intro` and `eob2-newparty` equal on arm64 and x86-64; Gatekeeper accepts the downloaded app).
 
+2026-12-01: **v1.0.2**, a fix release (player report: the game froze when a mage cast Fireball, at the castle's
+entrance in EOB2). Any Fireball crashed: its flying shape is `thrownItemShapes[9]`, which in the original runs on into
+`thrownLargeShapes[0]` (DGROUP e404 + 9 x 4 = e428); the native residue block laid the two arrays out apart, so the
+read found the padding's NULL and `drawFlyingObjects` faulted (`ovl01.c`). `ovl01.c` and `ovl06.c` now declare the
+13 entries `ovl13.c` already did, and `build.py` takes a pointer array's largest declared extent, so
+`thrownLargeShapes` is set inside it at the host's offset of index 9 (the only layout change in the five programs).
+Checked with replays from a level-7 party's save: Fireball, Melf's Acid Arrow, Lightning Bolt, Ice Storm, Magic
+Missile and Haste cast and draw; without the fix the Fireball replay ends in an access violation.
+
 ## 7. Order
 
 The owner's order is macOS first, Linux last. The work for both is the same POSIX code, and the only machine here

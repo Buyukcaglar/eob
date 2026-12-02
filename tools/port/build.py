@@ -330,6 +330,11 @@ def pointer_labels(pid):
                 ids = re.findall(r'[A-Za-z_]\w*', body)
                 ptr = '*' in body or any(i in ptr_types for i in ids)
                 dims = re.findall(r'\[\s*(\w*)\s*\]', body)
+                # the largest extent any declaration gives (EOB2's thrownItemShapes[13] in ovl13 runs on into
+                # thrownLargeShapes, where ovl01 indexes it with a spell's type 9: Fireball; ovl01/ovl06 say [9])
+                old = elems.get(name, (0, 0, 0, None))[3]
+                if name in names and ptr and '*' in body and old is not None and (count_of(dims) or 0) > old:
+                    elems[name] = (4, 8, [0], count_of(dims))
                 if name in names and ptr and elems.get(name, (0, 0, 0, None))[3] is None:
                     if '*' in body:
                         elems[name] = (4, 8, [0], count_of(dims) or COUNTS.get((pid, name)))
@@ -564,7 +569,7 @@ def link_program(pid, objs):
 
 
 # the native programs' version (the About box, VERSIONINFO) and the window's titles
-PORT_VERSION = (1, 0, 1)
+PORT_VERSION = (1, 0, 2)
 CAPTION_ALL = 'Eye of the Beholder Trilogy 64bit'      # the product's name (VERSIONINFO ProductName)
 PRODUCT_ALL = "Eye of the Beholder I-III"
 RESDIR = os.path.join(HOSTDIR, 'res')
