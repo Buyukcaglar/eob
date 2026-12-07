@@ -1063,6 +1063,35 @@ static void seed_levels_tmp(const PcConfig *cfg)
         fclose(src);
 }
 
+/* EOB1's saveGame (and the camp menu's Save, and the title's Load) first opens EOBDATA.SAV to read it, which asks
+   for "the disk containing EOBDATA.SAV" without end when it is missing: the CD ships one in the game's directory,
+   GOG only in __support/save (laid over the game by its DOSBox), other copies none (GitHub issue #2). Played in the
+   window without one, the host puts an empty one in the save directory: the save writes it whole, a load of it
+   says "Unable to load your saved game!", and the launcher lists no slot for an empty file. */
+static void seed_eobdata_sav(const PcConfig *cfg)
+{
+    static const char *const names[2] = {"EOBDATA.SAV", "eobdata.sav"};
+    const char *dirs[2] = {cfg->savedir, cfg->gamedir};
+    char path[1200];
+    FILE *f;
+    int i, j;
+    if (!cfg->savedir)
+        return;
+    for (i = 0; i < 2; i++)
+        for (j = 0; j < 2; j++) {
+            if (!dirs[i])
+                continue;
+            snprintf(path, sizeof path, "%s/%s", dirs[i], names[j]);
+            if ((f = fopen(path, "rb")) != NULL) {
+                fclose(f);
+                return;
+            }
+        }
+    snprintf(path, sizeof path, "%s/EOBDATA.SAV", cfg->savedir);
+    if ((f = fopen(path, "wb")) != NULL)
+        fclose(f);
+}
+
 static int host_main(int argc, char **argv)
 {
     PcConfig cfg;
@@ -1194,6 +1223,8 @@ static int host_main(int argc, char **argv)
             default_prefs(&cfg);
         if (cfg.mode == PC_INTERACTIVE && !nevents)
             seed_levels_tmp(&cfg);
+        if (cfg.mode == PC_INTERACTIVE && !nevents && !strcmp(GAME_ID, "eob1"))
+            seed_eobdata_sav(&cfg);
     }
     pc_init(&cfg);
 #ifdef WITH_AUTOMAP

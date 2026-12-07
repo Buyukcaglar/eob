@@ -253,6 +253,15 @@ read found the padding's NULL and `drawFlyingObjects` faulted (`ovl01.c`). `ovl0
 Checked with replays from a level-7 party's save: Fireball, Melf's Acid Arrow, Lightning Bolt, Ice Storm, Magic
 Missile and Haste cast and draw; without the fix the Fireball replay ends in an access violation.
 
+2026-12-07: **v1.0.2's packages rebuilt** (player report, public issue #2: EOB1 could not save on Linux; an empty
+`EOBDATA.SAV` in the save folder made it work). EOB1's `saveGame`, the camp menu's Save and the title's Load first
+open `EOBDATA.SAV` to read it, and ask for "the disk containing EOBDATA.SAV" without end when it is missing: the CD
+ships one in the game's directory, GOG only in `__support/save` (laid over the game by its DOSBox), so every GOG copy
+was hit, on every system. Played in the window without one, the host now writes an empty `EOBDATA.SAV` into the save
+directory (`seed_eobdata_sav`, as `seed_levels_tmp`): the save writes it whole, a load of it says "Unable to load your
+saved game!", and the launcher lists no slot for an empty file. Built from v1.0.2's commit with this fix only (the
+version stays 1.0.2); the port suite's 20 replays equal on Windows.
+
 ## 7. Order
 
 The owner's order is macOS first, Linux last. The work for both is the same POSIX code, and the only machine here
