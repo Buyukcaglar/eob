@@ -53,12 +53,14 @@
 #endif
 #include "../pc/pc.h"
 #include "rules.h"
+#include "maxstats.h"
 #include "../../inspect/inspect.h"
 #define WITH_AUTOMAP 1
 #include "../../automap/automap.h"
 #ifndef PORT_HEADLESS_ONLY
 #include "../../automap/am_sdl.h"
 #include "present.h"
+#include "allattack.h"
 #include "keymap.h"
 #include "winstate.h"
 #endif
@@ -105,6 +107,10 @@ static void frame_rgb(uint8_t *rgb)
     int i;
     if (!video_picture(idx, pal))
         memset(idx, 0, sizeof idx), memset(pal, 0, sizeof pal);
+#ifndef PORT_HEADLESS_ONLY
+    else
+        aa_overlay(idx, pal);           /* ALL ATTACK's button (only on with EOB_ALL_ATTACK_TURN headless) */
+#endif
     for (i = 0; i < 320 * 200; i++)
         memcpy(rgb + i * 3, pal[idx[i]], 3);
 }
@@ -250,6 +256,8 @@ static void pump(void)
                player's keys first (keymap.c) */
             int to = keymap_apply(e.key.scancode);
             uint8_t sc;
+            if (to == SDL_SCANCODE_SPACE && aa_space(e.type == SDL_EVENT_KEY_DOWN, e.key.repeat))
+                continue;                   /* ALL ATTACK (allattack.c) */
             if (to == KEYMAP_QUICKSAVE) {
                 if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat)
                     quicksave_wanted = 1;
@@ -266,7 +274,7 @@ static void pump(void)
             present_mouse(ren, fx, fy, 320, 200, &x, &y);
             if (b & SDL_BUTTON_LMASK) buttons |= 1;
             if (b & SDL_BUTTON_RMASK) buttons |= 2;
-            pc_mouse(x, y, buttons);
+            pc_mouse(x, y, aa_mouse(x, y, buttons));
         }
     }
 }
@@ -275,14 +283,23 @@ static void opl_render_to(uint64_t t)
 {
     static int16_t buf[2 * 4096];
     uint64_t want;
-    if (!audio)
+    if (!audio || t <= opl_last)
         return;
+    if (SDL_GetAudioStreamQueued(audio) == 0) {     /* the device ran dry (or the start): a cushion of 40 ms */
+        static const int16_t quiet[2 * RATE / 25];
+        SDL_PutAudioStreamData(audio, quiet, (int)sizeof quiet);
+    }
     want = (t - opl_last) * RATE / PIT_HZ;
     while (want > 0) {
         uint32_t n = want > 4096 ? 4096 : (uint32_t)want;
         OPL3_GenerateStream(&opl, buf, n);
-        if (SDL_GetAudioStreamQueued(audio) < RATE * 4 / 2)
-            SDL_PutAudioStreamData(audio, buf, (int)(n * 4));
+        {   /* at most a quarter of a second ahead of the device (its clock and the wall clock part slowly): only
+               what would go beyond is left out, not the whole piece */
+            int room = RATE * 4 / 4 - SDL_GetAudioStreamQueued(audio);
+            int bytes = (int)(n * 4) < room ? (int)(n * 4) : room & ~3;
+            if (bytes > 0)
+                SDL_PutAudioStreamData(audio, buf, bytes);
+        }
         want -= n;
         opl_last += (uint64_t)n * PIT_HZ / RATE;
     }
@@ -399,6 +416,9 @@ static void on_vsync(void)
     SDL_FRect game_dst = { 0, 0, 320, 200 };
 #endif
     pump();
+    /* the music made up to now at each picture too, not only at the OPL's writes: a held note writes nothing, and
+       the device would run dry until the next write (heard as a stutter: EOB2's character generator) */
+    opl_render_to(pc_now());
 #ifdef WITH_AUTOMAP
     if (automap_on && am_is_open())
         automap_screen();
@@ -420,6 +440,8 @@ static void on_vsync(void)
         static uint8_t idx[320 * 200], rgb[256][3];
         uint32_t pal[256];
         int i, shown = video_picture(idx, rgb);     /* VGA, EGA, CGA, Tandy (src/platform/pc/video.c) */
+        if (shown)
+            aa_overlay(idx, rgb);           /* EOB1/EOB2's ALL ATTACK button (allattack.c) */
         for (i = 0; i < 256; i++)
             pal[i] = 0xFF000000u | (uint32_t)rgb[i][0] << 16 | (uint32_t)rgb[i][1] << 8 | rgb[i][2];
         present_palette(pal);
@@ -503,6 +525,7 @@ static void sdl_init(void)
     present_set(gset.scale_mode, gset.filter);
     present_set_flash(gset.no_flash);
     keymap_init(&gset);
+    aa_init(GAME_ID, gset.all_attack && !nevents_any());
     SDL_HideCursor();
     spec.format = SDL_AUDIO_S16;
     spec.channels = 2;
@@ -667,7 +690,11 @@ static void on_tick(uint32_t t)
             for (i = 0; i < e->ncodes; i++)
                 pc_key(e->codes[i]);
         else if (e->kind == 'm')
+#ifndef PORT_HEADLESS_ONLY
+            pc_mouse(e->a, e->b, aa_mouse(e->a, e->b, e->c));   /* as played (ALL ATTACK off in the replays) */
+#else
             pc_mouse(e->a, e->b, e->c);
+#endif
         else if (e->kind == 'M') {
             sample();
             if (hashes_out)
@@ -823,6 +850,12 @@ static int ega_planes;                  /* --ega-planes: the EGA's reads are the
 
 static void on_hook(int id)
 {
+    if (id >= 2 && id <= 4)             /* the character generator (maxstats.c) */
+        ms_hook(id, game_call, (const PcRule *)lib_symbol(PC_RULES));
+#ifndef PORT_HEADLESS_ONLY
+    if (id == 1)                        /* ALL ATTACK (allattack.c): its attack, at this safe point */
+        aa_turn(game_call, (const PcRule *)lib_symbol(PC_RULES));
+#endif
     if (id == 1 && quicksave_turn > 0 && --quicksave_turn == 0)
         quicksave_wanted = 1;
     if (id == 1 && quicksave_wanted) {
@@ -1184,6 +1217,7 @@ static int host_main(int argc, char **argv)
     if (cfg.mode == PC_INTERACTIVE && !nevents && !gset.mouse)
         cfg.mouse = 0;                  /* the settings' mouse (eob.ini mouse=0) */
     pc_on_hook = on_hook;               /* the quick-save (docs/9c-phase8.md section 4.6) */
+    ms_init(cfg.mode == PC_INTERACTIVE && !nevents && gset.max_stats);    /* new characters at their best */
     /* the EGA's reads of the screen: the card's when played (or --ega-planes: the checks against DOSBox-X), the
        plain bytes the oracle has in its scripted and checked runs (src/platform/pc/video.c) */
     pc_video.card_reads = ega_planes || (cfg.mode == PC_INTERACTIVE && !nevents);

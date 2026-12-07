@@ -377,7 +377,7 @@ static void do_transfer(int row);
 /* the settings' rows of a game (docs/9b-phase7.md section 4.3, docs/9c-phase8.md) */
 enum {
     S_GRAPHICS, S_SOUND, S_MUSIC, S_MOUSE, S_SCALE, S_SCALEMODE, S_FILTER, S_FULL, S_SPEED, S_PANEL, S_CONTRAST,
-    S_FLASH, S_DEBUG, S_RULE_LEVELS, S_RULE_ITEMS, S_RULE_NPCS, S_RULE_SPELLS, S_PATCH, S_KEYS, S_FOLDER, S_SAVES, S_N
+    S_FLASH, S_ALLATTACK, S_MAXSTATS, S_DEBUG, S_RULE_LEVELS, S_RULE_ITEMS, S_RULE_NPCS, S_RULE_SPELLS, S_PATCH, S_KEYS, S_FOLDER, S_SAVES, S_N
 };
 static const char *const rule_names[4] = {"levels", "items", "npcs", "spellnames"};
 enum { CAP_NONE, CAP_FROM, CAP_TO, CAP_QUICK };
@@ -390,6 +390,8 @@ static int setting_rows(int game, int *out)
     int n = 0, r;
     for (r = 0; r < S_N; r++) {
         if (r == S_MUSIC && game != 2)
+            continue;
+        if (r == S_ALLATTACK && game != 0 && game != 1)      /* EOB3 has its own */
             continue;
         if ((r >= S_RULE_LEVELS && r <= S_PATCH) && game != 0)
             continue;
@@ -505,6 +507,8 @@ static void change_setting(int i, int dir)
     case S_PANEL: g->automap_panel = !g->automap_panel; break;
     case S_CONTRAST: g->high_contrast = !g->high_contrast; break;
     case S_FLASH: g->no_flash = !g->no_flash; break;
+    case S_ALLATTACK: g->all_attack = !g->all_attack; break;
+    case S_MAXSTATS: g->max_stats = !g->max_stats; break;
     case S_DEBUG: g->automap_debug = !g->automap_debug; break;
     case S_RULE_LEVELS: case S_RULE_ITEMS: case S_RULE_NPCS: case S_RULE_SPELLS:
         toggle_rule(g, row - S_RULE_LEVELS);
@@ -1064,6 +1068,12 @@ static void setting_text(int row, const GameSettings *g, char *val, size_t cap)
     case S_PANEL: snprintf(val, cap, "%s", g->automap_panel ? "On (in a window wider than 4:3)" : "Off"); break;
     case S_CONTRAST: snprintf(val, cap, "%s", g->high_contrast ? "High contrast" : "Normal"); break;
     case S_FLASH: snprintf(val, cap, "%s", g->no_flash ? "Softened" : "As the original"); break;
+    case S_ALLATTACK:
+        snprintf(val, cap, "%s", g->all_attack ? "On (button under the arrows, Space)" : "Off (the original)");
+        break;
+    case S_MAXSTATS:
+        snprintf(val, cap, "%s", g->max_stats ? "On (best for race and class)" : "Off (rolled, the original)");
+        break;
     case S_DEBUG: snprintf(val, cap, "%s", g->automap_debug ? "On (F2 in the map)" : "Off"); break;
     case S_RULE_LEVELS: case S_RULE_ITEMS: case S_RULE_NPCS: case S_RULE_SPELLS:
         snprintf(val, cap, "%s", has_rule(g, rule_names[row - S_RULE_LEVELS]) ? "On (from the Unofficial Patch)" :
@@ -1096,6 +1106,8 @@ static int setting_kind(int row, const GameSettings *g)
     case S_FULL: return g->fullscreen ? K_ON : K_OFF;
     case S_PANEL: return g->automap_panel ? K_ON : K_OFF;
     case S_CONTRAST: return g->high_contrast ? K_ON : K_OFF;
+    case S_ALLATTACK: return g->all_attack ? K_ON : K_OFF;
+    case S_MAXSTATS: return g->max_stats ? K_ON : K_OFF;
     case S_DEBUG: return g->automap_debug ? K_ON : K_OFF;
     case S_RULE_LEVELS: case S_RULE_ITEMS: case S_RULE_NPCS: case S_RULE_SPELLS:
         return has_rule(g, rule_names[row - S_RULE_LEVELS]) ? K_ON : K_OFF;
@@ -1176,7 +1188,7 @@ static void draw_settings(void)
 {
     static const char *const labels[S_N] = {
         "Graphics", "Sound", "Music", "Mouse", "Window size", "Picture", "Filter", "Full screen", "Game speed",
-        "Automap side panel", "Automap colours", "Flashes", "Automap debug tools", "Rule: restored rooms",
+        "Automap side panel", "Automap colours", "Flashes", "All Attack", "New characters' stats", "Automap debug tools", "Rule: restored rooms",
         "Rule: fixed items", "Rule: NPC records", "Rule: spell names", "Patch folder", "Keys", "Game folder",
         "Save folder"};
     const GameSettings *g = gs(L.game);

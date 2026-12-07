@@ -108,6 +108,8 @@ void settings_defaults(GameSettings *g, const char *id)
     snprintf(g->filter, sizeof g->filter, "sharp");
     snprintf(g->music, sizeof g->music, "opl");
     g->speed = 100;
+    g->all_attack = 1;
+    g->max_stats = 1;
 }
 
 /* ---- the file: its lines as read, so that unknown keys and comments survive a save -------------------------- */
@@ -175,6 +177,10 @@ static void apply(GameSettings *g, const char *k, const char *v)
         g->high_contrast = atoi(v) != 0;
     else if (!strcmp(k, "no_flash"))
         g->no_flash = atoi(v) != 0;
+    else if (!strcmp(k, "all_attack"))
+        g->all_attack = atoi(v) != 0;
+    else if (!strcmp(k, "max_stats"))
+        g->max_stats = atoi(v) != 0;
     else if (!strncmp(k, "key.", 4) && k[4] && v[0])
         settings_set_key(g, k + 4, v);
 }
@@ -304,6 +310,7 @@ static int known_key(const char *k)
     static const char *const keys[] = {"game", "save", "graphics", "sound", "mouse", "scale", "fullscreen",
                                        "automap_panel", "automap_debug", "last", "scale_mode", "filter", "rules",
                                        "patch", "music", "midi_device", "speed", "high_contrast", "no_flash",
+                                       "all_attack", "max_stats",
                                        "window"};
     size_t i;
     if (!strncmp(k, "key.", 4))
@@ -358,6 +365,9 @@ static void write_section(FILE *f, const char *sec, const Settings *s)
                     g->automap_panel, g->automap_debug);
             fprintf(f, "scale_mode=%s\nfilter=%s\nspeed=%d\nhigh_contrast=%d\nno_flash=%d\n", g->scale_mode,
                     g->filter, g->speed, g->high_contrast, g->no_flash);
+            fprintf(f, "max_stats=%d\n", g->max_stats);
+            if (i <= 1)                 /* EOB1 and EOB2 (EOB3 has its own ALL ATTACK) */
+                fprintf(f, "all_attack=%d\n", g->all_attack);
             if (i == 0) {
                 fprintf(f, "rules=%s\n", g->rules);
                 if (g->patch[0])

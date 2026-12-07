@@ -251,7 +251,58 @@ read found the padding's NULL and `drawFlyingObjects` faulted (`ovl01.c`). `ovl0
 13 entries `ovl13.c` already did, and `build.py` takes a pointer array's largest declared extent, so
 `thrownLargeShapes` is set inside it at the host's offset of index 9 (the only layout change in the five programs).
 Checked with replays from a level-7 party's save: Fireball, Melf's Acid Arrow, Lightning Bolt, Ice Storm, Magic
-Missile and Haste cast and draw; without the fix the Fireball replay ends in an access violation.
+Missile and Haste cast and draw; without the fix the Fireball replay ends in an access violation. Released
+2026-12-03 for Windows and Linux. Known since at least v1.0.1 (the v1.0.1 binaries give the same): the inspector's
+view of `eob1-ega` differs at mark `loaded`, after the oracle's last sync event (the level's loading, section 4.3 of
+docs/9c-phase8.md), with every state digest equal; the host check's inspect step reports it.
+
+2026-12-02, owner's request: **ALL ATTACK** for EOB1 and EOB2, as EOB3 has it, each with a launcher option
+(Settings, "All Attack", on by default; `eob.ini` `[eob1]`/`[eob2]` `all_attack`). `src/platform/host/allattack.c`:
+a button in the play screen's style in the stone under the arrows, and Space where the game has no use for it (not
+with a spell book open), make every party member use the weapons in their hands through the game's own
+`gui_processWeaponSlotClickRight` at the dungeon's input (`sched.tsv` call rows, `hooks.tsv` id 1); shields, books
+and symbols are skipped, the back rows' close weapons left out (no reach), an empty hand fights with the fist. The
+games differ only in the party record (EOB1 0F3h bytes, the hands at 77h; EOB2 159h, at 0DDh), by which the host
+tells them apart, and in the play screen's colours. The button is drawn into the window's picture, never into the
+game's memory: states, saves and replays are unchanged. `EOB_ALL_ATTACK_TURN=N` presses it at the N-th turn of a
+headless run (the button then also in `--frames`); checked with `eob1-combat` (Ann's two hands, Bob's thrown dagger)
+and `eob2-combat`.
+
+2026-12-03, owner's request: **new characters at their best** in all three games, a launcher option for each
+(Settings, "New characters' stats", on by default; `eob.ini` `max_stats` in `[eob1]`, `[eob2]`, `[eob3]`).
+`src/platform/host/maxstats.c`: each character generator (EOB1's EOB.EXE, EOB2's START.EXE, EOB3's CHGEN.EXE) lets
+the player raise a rolled character's stats in Modify within its race's and class's limits; with the option a roll
+comes out at those limits: strength (18/00 where the race and class allow the percentile), intelligence, wisdom,
+dexterity, constitution and charisma at the game's own `chargenMaxStats` (just set by `setStatLimits`), the armour
+class the game's for that dexterity (10 + `getDexArmorClassModifier`), the hit points the most Modify allows (EOB1's
+`maxHitpoints`, EOB2's and EOB3's `getCharacterMaxHp`). Safe points (`hooks.tsv`, new for EOB3): id 2 at
+`generateStats`' start marks a roll, id 4 at `statsAndFacesMenu`'s start (only a new character's first roll leads
+there) writes the stats before they are shown, id 3 at `printStats` ends the mark, so that Reroll rolls the dice as
+the original does (owner, 2026-12-03) and Modify works as before. Off in replays and checks; `EOB_MAX_STATS=1|0` sets it for a run. Checked with
+`eob1-newparty`, `eob2-newparty` (STR 18/00, the others 18, AC 6, HP 42 and 98 for level-3 and level-7 fighters) and
+`eob3-chgen` (the elf's DEX 19 and CON 17, the dwarf's CON 19 and CHA 16, the non-warriors' STR 18).
+
+2026-12-03, owner's reports. **The music stuttered** (EOB2's character generator): the host made the OPL's samples
+only at the chip's writes, so a held note left the device without samples until the next write, which then made the
+whole gap at once and lost what went beyond the queue's half second. Now the samples are also made up to the
+virtual time at every picture (`on_vsync`), an empty queue gets 40 ms of silence as a cushion, and the queue is held
+to a quarter of a second by leaving out only what goes beyond. Measured on a real-time run of `eob2-newparty`
+(SDL's disk audio driver): before, the queue ran dry and overflowed every second; after, neither. **The pointer
+behind the ALL ATTACK button**: the game draws its pointer into its picture, the button was drawn over it; the
+host keeps the stone under the button while the pointer is away, and with the pointer near, the pixels that differ
+from that stone (the pointer, a carried item) stay above the button. The scripted runs' mouse goes through the
+button's handler too (off in the replays), so `--frames` checks can show it.
+
+2026-12-03, owner's report: **EOB2's rocks on the forest floor were drawn as lockpicks** (and showed as rocks once
+picked up). The floor's and the air's item shapes are `largeItemShapes[dscItemShapeMap[icon]]`; the map's 15 and up
+run on into `smallItemShapes` (DGROUP de20 + 60 = de5c; ScummVM's `_smallItemShapes[i - 15]`), as with Fireball's
+`thrownItemShapes` in v1.0.2. The native residue block put `smallItemShapes` one pointer further (16-byte padding
+after 15), so every small item was drawn as the one before it: some 300 items over the 16 levels (rocks, daggers,
+rings, potions, scrolls, wands, the Eye and Hilt of Talon), on the floor, in niches and in flight. `ovl01.c` now
+declares `largeItemShapes[41]`, and build.py sets `smallItemShapes` inside it at index 15. Checked: the other
+pointer tables of the five programs are declared as far as the code indexes them; EOB1's `largeItemShapes[15][4]`
+(480 bytes) runs into its `smallItemShapes` without padding, and its map's largest index (37) stays inside;
+a forest replay's frame shows the rock (lockpicks without the fix); the EOB2 replays EQUAL.
 
 2026-12-07: **v1.0.2's packages rebuilt** (player report, public issue #2: EOB1 could not save on Linux; an empty
 `EOBDATA.SAV` in the save folder made it work). EOB1's `saveGame`, the camp menu's Save and the title's Load first
@@ -260,7 +311,31 @@ ships one in the game's directory, GOG only in `__support/save` (laid over the g
 was hit, on every system. Played in the window without one, the host now writes an empty `EOBDATA.SAV` into the save
 directory (`seed_eobdata_sav`, as `seed_levels_tmp`): the save writes it whole, a load of it says "Unable to load your
 saved game!", and the launcher lists no slot for an empty file. Built from v1.0.2's commit with this fix only (the
-version stays 1.0.2); the port suite's 20 replays equal on Windows.
+version stays 1.0.2); the port suite's 20 replays equal on Windows. Added the same day:
+`EOB64-v1.0.2-macOS-universal.zip` built on the Mac from fa3da17 (§4.7), notarised and stapled (`eob1-intro` and
+`eob2-newparty` equal on arm64; Gatekeeper accepts the app).
+
+2026-12-07: **v1.1.0** on the owner's order, from the Mac: the work since v1.0.2 on `main` (ALL ATTACK for EOB1 and
+EOB2, new characters at their race's and class's best, the music's stutter, Reroll, the pointer above the ALL ATTACK
+button, EOB2's small items drawn as themselves, EOB1's save without an EOBDATA.SAV). `PORT_VERSION` 1.1.0. Open on
+the Windows side: the launcher goldens (`tests/golden/launcher/ui.hashes` carry the version of the top bar; the
+Mac cannot write them), the Windows and Linux packages, and the release's publication (the Mac made the public
+release as a draft with its own package).
+
+**Found by the Mac's first run of more replays than two, fixed: the variables' neighbours on macOS** (§4.4,
+§4.4a). `-fwritable-strings` makes the literals data, and clang writes each into `__DATA,__data` where its function
+stands, between the variables around it. EOB1's `giveDefaultItems` reads `classDefaultItemsList[-1]` for a class
+with fewer than four first items: in the original the end of `alignmentMenuMasks` (item 511, slot 0, which is taken:
+nothing happens); on macOS the literal "CHARGENB" (slot 66: a write far outside the inventory, and
+`duplicateItem` of item 20037). v1.0.0 to v1.0.2's macOS builds wrote into the party's memory there
+(`eob1-newparty` DIFFERS at the first state after the party's making); main's build crashed (`eob1-newparty`,
+`eob1-combat`, `eob1-camp`: SIGSEGV in `duplicateItem`). Now a macOS build's game files get `tools/port/macho_data.h`
+(`#pragma clang section data`): the variables lie in `__DATA,__gdata` in the original's order with their
+neighbours, the literals stay in `__data` (`native.py` `DATA_FLAGS`; no other system's build changes). The Linux
+check of the macOS way (`EOB_DATA_FLAGS=1`) did not show it: ELF's layout of the literals differs. Checked on the
+Mac (arm64), the oracle run here: the 20 EOB1 and EOB2 replays of `tests/replays/` that the native programs play EQUAL
+(all but `eob2-setup`, whose SETUP.EXE the port does not carry); `hostcheck.py`'s steps `status` and `unit` PASSED. EOB3 has no working copy on the
+Mac and is not checked there.
 
 ## 7. Order
 

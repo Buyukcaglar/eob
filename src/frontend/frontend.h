@@ -48,6 +48,8 @@ typedef struct GameSettings {
     int speed;                          /* the game's speed in percent, 50-200 */
     int high_contrast;                  /* 1: the automap's high-contrast colours */
     int no_flash;                       /* 1: the palette's flashes softened */
+    int all_attack;                     /* EOB1/2: the ALL ATTACK button and Space (1, default) */
+    int max_stats;                      /* new characters at their race's and class's best (1, default) */
     KeyRow keys[KEYS_MAX];              /* the player's keys (docs/9c-phase8.md E4) */
     int nkeys;
     char window[48];                    /* the game's window as it was left: x,y,w,h,max ("" never; winstate.c) */

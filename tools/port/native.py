@@ -25,6 +25,11 @@ TARGET = 'x86_64-pc-windows-msvc' if WIN else None
 # writable), so there the game's C is compiled with its literals as data and without `const`: nothing of it lands
 # in read-only memory. EOB_DATA_FLAGS=1 builds that way on another system (the check of the macOS way on Linux).
 DATA_FLAGS = ['-fwritable-strings', '-Dconst='] if MAC or os.environ.get('EOB_DATA_FLAGS') else []
+# A Mach-O's writable literals would lie between the variables, whose neighbours the games rely on: macho_data.h
+# gives the variables their own section (EOB1's first items read classDefaultItemsList[-1], the end of
+# alignmentMenuMasks: a literal there wrote into a far inventory slot or crashed, v1.0.0 to v1.0.2's macOS builds)
+if MAC:
+    DATA_FLAGS += ['-include', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'macho_data.h')]
 # the port's flags are clang's (-nostdlibinc): clang on Linux, where cc may be gcc; macOS' cc is clang
 DEFAULT_CC = 'cc' if MAC else 'clang'
 PIC = [] if WIN else ['-fPIC']

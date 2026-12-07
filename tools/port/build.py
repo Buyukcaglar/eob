@@ -569,7 +569,7 @@ def link_program(pid, objs):
 
 
 # the native programs' version (the About box, VERSIONINFO) and the window's titles
-PORT_VERSION = (1, 0, 2)
+PORT_VERSION = (1, 1, 0)
 CAPTION_ALL = 'Eye of the Beholder Trilogy 64bit'      # the product's name (VERSIONINFO ProductName)
 PRODUCT_ALL = "Eye of the Beholder I-III"
 RESDIR = os.path.join(HOSTDIR, 'res')
@@ -704,7 +704,8 @@ def build_eob():
     if not os.path.exists(os.path.join(native.STB, 'stb_truetype.h')):
         raise SystemExit('port: %s missing (tools/toolchain.lock: stb-truetype)' % native.STB)
     units += [(os.path.join(native.OPL, 'opl3.c'), ''), (os.path.join(insp, 'dispatch.c'), ''),
-              (os.path.join(HOSTDIR, 'present.c'), ''), (os.path.join(HOSTDIR, 'keymap.c'), ''),
+              (os.path.join(HOSTDIR, 'present.c'), ''), (os.path.join(HOSTDIR, 'allattack.c'), ''), (os.path.join(HOSTDIR, 'maxstats.c'), ''),
+              (os.path.join(HOSTDIR, 'keymap.c'), ''),
               (os.path.join(HOSTDIR, 'winstate.c'), ''),
               (os.path.join(HOSTDIR, 'rules.c'), '')]
     objs = [build_host_c(f, os.path.join(odir, pre + os.path.basename(os.path.dirname(f)) + '_' +
