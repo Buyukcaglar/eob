@@ -8,7 +8,8 @@ the three games (build/work/, by relative paths so that the screens are the same
 seeded with an EOB1 save (the CD's EOBDATA.SAV), an EOB2 save (the replays' seed EOBDATA0.SAV, build/seeds/) and
 EOB3's SAVEGAME\\ of the GOG copy, their times set to one fixed time. Then build/port/bin/eob runs the launcher on
 SCRIPT in that directory (`--settings-dir`, `--launcher-script`): the pages, a setting changed, a folder of an
-unsupported version chosen and the right one again, the saves backed up, a slot deleted, the two transfers, Play.
+unsupported version chosen and the right one again, the Keys page (the WASD template chosen, a key added in a copy
+of it, the copy renamed), the saves backed up, a slot deleted, the two transfers, Play.
 Every screen is a PNG in DIR/shots/, hashed (SHA-1) against tests/golden/launcher/ui.hashes (--update writes
 them); the files the actions must leave are checked: eob.ini's changed setting, the backup, the deleted slot and
 its copy, EOB2's EOBDATA.SAV and EOB3's TRANSFER.SAV equal to the saves they came from, Play's command."""
@@ -36,6 +37,42 @@ key up
 key up
 key up
 shot settings_folder_row
+key up
+key enter
+shot keys_original
+key right
+shot keys_wasd
+key down
+key down
+key down
+key down
+key down
+key down
+key down
+key enter
+key r
+key up
+shot keys_copy
+key down
+key down
+key down
+key down
+key enter
+key backspace
+key backspace
+key backspace
+key backspace
+key backspace
+key backspace
+key backspace
+key m
+key o
+key v
+key e
+shot keys_typing
+key enter
+shot keys_renamed
+key esc
 key esc
 key down
 key f
@@ -136,6 +173,12 @@ def main(argv):
         errors.append('eob.ini: [eob2] sound=off missing')
     if 'last=eob1' not in ini:
         errors.append('eob.ini: [launcher] last=eob1 missing')
+    # the key schemes (GitHub issue #3): WASD chosen, a key added (in a copy of the template), the copy renamed
+    eob1 = ini.split('[eob1]')[1].split('[eob2]')[0]
+    if 'keys=move' not in eob1:
+        errors.append('eob.ini: [eob1] keys=move missing')
+    if '[keys.1]\nname=move\nkey.W=Keypad 8\n' not in ini or 'key.R=Up\n' not in ini:
+        errors.append('eob.ini: [keys.1] (move: WASD\'s rows and R=Up) missing')
     d2 = os.path.join(cfg, 'save', 'eob2')
     if os.path.exists(os.path.join(d2, 'EOBDATA0.SAV')):
         errors.append('the deleted slot 0 is still there')

@@ -337,6 +337,8 @@ Mac (arm64), the oracle run here: the 20 EOB1 and EOB2 replays of `tests/replays
 (all but `eob2-setup`, whose SETUP.EXE the port does not carry); `hostcheck.py`'s steps `status` and `unit` PASSED. EOB3 has no working copy on the
 Mac and is not checked there.
 
+2026-12-08: **v1.1.0 released** (public repository, one commit and the tag `v1.1.0`) with the three packages: `EOB64-v1.1.0-macOS-universal.zip` from the Mac, `EOB64-v1.1.0-Windows-x64.zip` and `EOB64-v1.1.0-Linux-x64.tar.gz` built here from 81ad45f (Windows: hostcheck, every step but inspect's known `eob1-ega` difference at mark `loaded`; Linux: `port_vm.py --ref 81ad45f --steps sdl,build,port,package`, HOSTCHECK PASSED, the 22 replays equal).
+
 ## 7. Order
 
 The owner's order is macOS first, Linux last. The work for both is the same POSIX code, and the only machine here

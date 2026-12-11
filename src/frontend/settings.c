@@ -3,8 +3,10 @@
    folder when the executable's cannot hold it, data_directory, docs/9d-phase10.md section 4.3), replacing the
    originals' START, SETUP and SOUND. Sections [launcher], [eob1], [eob2], [eob3]; keys game, save, graphics, sound, mouse, scale,
    fullscreen, automap_panel, automap_debug; Phase 8's scale_mode, filter, speed, high_contrast, no_flash, EOB1's
-   rules and patch, EOB3's music and midi_device, and key.<host key> rows (docs/9c-phase8.md; tools/port/ini.py
-   reads and writes the same file). Keys this version
+   rules and patch, EOB3's music and midi_device, and keys=, the key scheme (docs/9c-phase8.md; GitHub issue #3);
+   sections [keys.N], the player's own key schemes: name= and key.<host key>=<game key> rows (tools/port/ini.py
+   reads and writes the same file). A game section's own key.<host key> rows (eob.ini before the schemes) become a
+   scheme of the player's at the load, which the game keeps using. Keys this version
    does not know are kept when the file is written again. The executables of Phases 4-6 kept one <game>.ini each
    (game=, save=, automap_debug=): a game without a section in eob.ini takes its old file's values. */
 #include <stdio.h>
@@ -181,6 +183,8 @@ static void apply(GameSettings *g, const char *k, const char *v)
         g->all_attack = atoi(v) != 0;
     else if (!strcmp(k, "max_stats"))
         g->max_stats = atoi(v) != 0;
+    else if (!strcmp(k, "keys"))
+        snprintf(g->scheme, sizeof g->scheme, "%s", v);
     else if (!strncmp(k, "key.", 4) && k[4] && v[0])
         settings_set_key(g, k + 4, v);
 }
@@ -192,27 +196,205 @@ static int same_name(const char *a, const char *b)
     return tolower((unsigned char)*a) == tolower((unsigned char)*b);
 }
 
-/* the player's key from (an SDL key name) gives the game's key to ("" removes the row) */
-void settings_set_key(GameSettings *g, const char *from, const char *to)
+/* in rows: the player's key from (an SDL key name) gives the game's key to ("" removes the row) */
+static void rows_set_key(KeyRow *keys, int *nkeys, const char *from, const char *to)
 {
     int i;
-    for (i = 0; i < g->nkeys; i++)
-        if (same_name(g->keys[i].from, from))
+    for (i = 0; i < *nkeys; i++)
+        if (same_name(keys[i].from, from))
             break;
     if (!to || !to[0]) {
-        if (i < g->nkeys) {
-            memmove(&g->keys[i], &g->keys[i + 1], (size_t)(g->nkeys - i - 1) * sizeof g->keys[0]);
-            g->nkeys--;
+        if (i < *nkeys) {
+            memmove(&keys[i], &keys[i + 1], (size_t)(*nkeys - i - 1) * sizeof keys[0]);
+            (*nkeys)--;
         }
         return;
     }
-    if (i == g->nkeys) {
-        if (g->nkeys == KEYS_MAX)
+    if (i == *nkeys) {
+        if (*nkeys == KEYS_MAX)
             return;
-        g->nkeys++;
+        (*nkeys)++;
     }
-    snprintf(g->keys[i].from, sizeof g->keys[i].from, "%s", from);
-    snprintf(g->keys[i].to, sizeof g->keys[i].to, "%s", to);
+    snprintf(keys[i].from, sizeof keys[i].from, "%s", from);
+    snprintf(keys[i].to, sizeof keys[i].to, "%s", to);
+}
+
+void settings_set_key(GameSettings *g, const char *from, const char *to)
+{
+    rows_set_key(g->keys, &g->nkeys, from, to);
+}
+
+/* ---- the key schemes (GitHub issue #3) ----------------------------------------------------------------------- */
+/* WASD: W and S forward and back, A and D the side steps, Q and E the turns, given to the games as the keypad's
+   8, 2, 4, 6, 7 and 9, the keys all three games move by (EOB3 takes no turn from the grey Home and Page Up). The
+   rows of the letters apply only while the game is at its dungeon's input (keymap.c), so names are still typed. */
+const KeyScheme scheme_templates[SCHEME_TEMPLATES] = {
+    {"Original", {{"", ""}}, 0},
+    {"WASD", {{"W", "Keypad 8"}, {"S", "Keypad 2"}, {"A", "Keypad 4"}, {"D", "Keypad 6"}, {"Q", "Keypad 7"},
+              {"E", "Keypad 9"}}, 6},
+};
+
+int settings_scheme_is_template(const KeyScheme *k)
+{
+    return k >= scheme_templates && k < scheme_templates + SCHEME_TEMPLATES;
+}
+
+KeyScheme *settings_user_scheme(Settings *s, const char *name)
+{
+    int i;
+    for (i = 0; name && name[0] && i < s->nschemes; i++)
+        if (same_name(s->schemes[i].name, name))
+            return &s->schemes[i];
+    return NULL;
+}
+
+const KeyScheme *settings_scheme(const Settings *s, const char *name)
+{
+    int i;
+    if (!name || !name[0])
+        return &scheme_templates[0];
+    for (i = 0; i < SCHEME_TEMPLATES; i++)
+        if (same_name(scheme_templates[i].name, name))
+            return &scheme_templates[i];
+    for (i = 0; i < s->nschemes; i++)
+        if (same_name(s->schemes[i].name, name))
+            return &s->schemes[i];
+    return &scheme_templates[0];
+}
+
+void settings_scheme_set_key(KeyScheme *k, const char *from, const char *to)
+{
+    rows_set_key(k->keys, &k->nkeys, from, to);
+}
+
+void settings_resolve(Settings *s)
+{
+    int i;
+    for (i = 0; i < GAME_N; i++) {
+        GameSettings *g = &s->g[i];
+        const KeyScheme *k = settings_scheme(s, g->scheme);
+        /* the scheme's own spelling; Original (and a scheme no longer there) is "" */
+        snprintf(g->scheme, sizeof g->scheme, "%s", k == &scheme_templates[0] ? "" : k->name);
+        memcpy(g->keys, k->keys, sizeof g->keys);
+        g->nkeys = k->nkeys;
+    }
+}
+
+/* the name taken by a template or a scheme of the player's other than except */
+static int name_taken(const Settings *s, const char *name, const KeyScheme *except)
+{
+    int i;
+    for (i = 0; i < SCHEME_TEMPLATES; i++)
+        if (same_name(scheme_templates[i].name, name))
+            return 1;
+    for (i = 0; i < s->nschemes; i++)
+        if (&s->schemes[i] != except && same_name(s->schemes[i].name, name))
+            return 1;
+    return 0;
+}
+
+/* base, or base 2, base 3, ...: the first name not taken, in out */
+static void unique_name(const Settings *s, const char *base, const KeyScheme *except, char *out)
+{
+    int n;
+    snprintf(out, SCHEME_NAME, "%s", base);
+    for (n = 2; name_taken(s, out, except) && n < 1000; n++)
+        snprintf(out, SCHEME_NAME, "%.*s %d", SCHEME_NAME - 6, base, n);
+}
+
+static KeyScheme *scheme_add(Settings *s, const char *base)
+{
+    KeyScheme *k;
+    char name[SCHEME_NAME];
+    if (s->nschemes == SCHEMES_MAX)
+        return NULL;
+    unique_name(s, base, NULL, name);
+    k = &s->schemes[s->nschemes++];
+    memset(k, 0, sizeof *k);
+    snprintf(k->name, sizeof k->name, "%s", name);
+    return k;
+}
+
+KeyScheme *settings_scheme_copy(Settings *s, const KeyScheme *base)
+{
+    char name[SCHEME_NAME + 8];
+    KeyRow keys[KEYS_MAX];
+    int nkeys = base->nkeys;
+    KeyScheme *k;
+    memcpy(keys, base->keys, sizeof keys);      /* base may move */
+    if (base == &scheme_templates[0])
+        snprintf(name, sizeof name, "My keys");
+    else if (settings_scheme_is_template(base))
+        snprintf(name, sizeof name, "My %s", base->name);
+    else
+        snprintf(name, sizeof name, "%.*s copy", SCHEME_NAME - 6, base->name);
+    name[SCHEME_NAME - 1] = 0;
+    if ((k = scheme_add(s, name)) == NULL)
+        return NULL;
+    memcpy(k->keys, keys, sizeof k->keys);
+    k->nkeys = nkeys;
+    return k;
+}
+
+int settings_scheme_rename(Settings *s, KeyScheme *k, const char *name)
+{
+    char n[SCHEME_NAME];
+    int i;
+    snprintf(n, sizeof n, "%s", name);
+    trim(n);
+    if (!n[0] || name_taken(s, n, k))
+        return -1;
+    for (i = 0; i < GAME_N; i++)
+        if (same_name(s->g[i].scheme, k->name))
+            snprintf(s->g[i].scheme, sizeof s->g[i].scheme, "%s", n);
+    snprintf(k->name, sizeof k->name, "%s", n);
+    return 0;
+}
+
+void settings_scheme_delete(Settings *s, KeyScheme *k)
+{
+    int i = (int)(k - s->schemes);
+    if (i < 0 || i >= s->nschemes)
+        return;
+    for (i = 0; i < GAME_N; i++)
+        if (same_name(s->g[i].scheme, k->name))
+            s->g[i].scheme[0] = 0;
+    i = (int)(k - s->schemes);
+    memmove(&s->schemes[i], &s->schemes[i + 1], (size_t)(s->nschemes - i - 1) * sizeof s->schemes[0]);
+    s->nschemes--;
+    settings_resolve(s);
+}
+
+/* after the load: names for the player's schemes without one (or with a taken one), the old files' game key rows
+   made schemes, the games' rows from their schemes */
+static void schemes_loaded(Settings *s)
+{
+    int i;
+    for (i = 0; i < s->nschemes; i++) {
+        KeyScheme *k = &s->schemes[i];
+        char name[SCHEME_NAME];
+        trim(k->name);
+        unique_name(s, k->name[0] ? k->name : "My keys", k, name);
+        snprintf(k->name, sizeof k->name, "%s", name);
+    }
+    for (i = 0; i < GAME_N; i++) {
+        GameSettings *g = &s->g[i];
+        char base[SCHEME_NAME];
+        KeyScheme *k;
+        size_t j;
+        if (!g->nkeys)
+            continue;
+        snprintf(base, sizeof base, "%s keys", game_info[i].id);
+        for (j = 0; j < 4 && base[j]; j++)
+            base[j] = (char)toupper((unsigned char)base[j]);
+        if ((k = scheme_add(s, base)) == NULL)
+            continue;
+        memcpy(k->keys, g->keys, sizeof k->keys);
+        k->nkeys = g->nkeys;
+        if (!g->scheme[0])
+            snprintf(g->scheme, sizeof g->scheme, "%s", k->name);
+    }
+    settings_resolve(s);
 }
 
 /* the old <game>.ini of Phases 4-6 */
@@ -241,6 +423,7 @@ void settings_load(Settings *s, const char *exe_dir)
 {
     char path[SET_PATH + 32], sec[16] = "";
     int seen[GAME_N] = {0}, i;
+    KeyScheme *scheme = NULL;           /* the [keys.N] section being read */
     FILE *f;
     memset(s, 0, sizeof *s);
     snprintf(s->exe_dir, sizeof s->exe_dir, "%s", exe_dir ? exe_dir : data_directory());
@@ -267,6 +450,11 @@ void settings_load(Settings *s, const char *exe_dir)
                 for (i = 0; i < GAME_N; i++)
                     if (!strcmp(sec, game_info[i].id))
                         seen[i] = 1;
+                scheme = NULL;
+                if (!strncmp(sec, "keys.", 5) && s->nschemes < SCHEMES_MAX) {
+                    scheme = &s->schemes[s->nschemes++];
+                    memset(scheme, 0, sizeof *scheme);
+                }
                 continue;
             }
             if ((eq = strchr(line, '=')) == NULL)
@@ -276,6 +464,18 @@ void settings_load(Settings *s, const char *exe_dir)
             trim(key);
             lower(key);
             trim(eq + 1);
+            if (scheme) {
+                if (!strcmp(key, "name"))
+                    snprintf(scheme->name, sizeof scheme->name, "%s", eq + 1);
+                else if (!strncmp(key, "key.", 4) && key[4] && eq[1]) {
+                    /* the key's name as written (the key was made small) */
+                    char from[64];
+                    snprintf(from, sizeof from, "%s", line + 4);
+                    trim(from);
+                    settings_scheme_set_key(scheme, from, eq + 1);
+                }
+                continue;
+            }
             if (!strcmp(sec, "launcher")) {
                 if (!strcmp(key, "last"))
                     snprintf(s->last, sizeof s->last, "%s", eq + 1);
@@ -296,6 +496,7 @@ void settings_load(Settings *s, const char *exe_dir)
     for (i = 0; i < GAME_N; i++)
         if (!seen[i])
             load_old(&s->g[i], s->exe_dir, game_info[i].id);
+    schemes_loaded(s);
 }
 
 GameSettings *settings_game(Settings *s, const char *id)
@@ -310,7 +511,7 @@ static int known_key(const char *k)
     static const char *const keys[] = {"game", "save", "graphics", "sound", "mouse", "scale", "fullscreen",
                                        "automap_panel", "automap_debug", "last", "scale_mode", "filter", "rules",
                                        "patch", "music", "midi_device", "speed", "high_contrast", "no_flash",
-                                       "all_attack", "max_stats",
+                                       "all_attack", "max_stats", "keys",
                                        "window"};
     size_t i;
     if (!strncmp(k, "key.", 4))
@@ -378,8 +579,7 @@ static void write_section(FILE *f, const char *sec, const Settings *s)
                 if (g->midi_device[0])
                     fprintf(f, "midi_device=%s\n", g->midi_device);
             }
-            for (j = 0; j < g->nkeys; j++)
-                fprintf(f, "key.%s=%s\n", g->keys[j].from, g->keys[j].to);
+            fprintf(f, "keys=%s\n", g->scheme[0] ? g->scheme : scheme_templates[0].name);
             if (g->window[0])
                 fprintf(f, "window=%s\n", g->window);
         }
@@ -399,6 +599,13 @@ int settings_save(const Settings *s)
     for (i = 0; i < sizeof secs / sizeof secs[0]; i++) {
         fprintf(f, "\n[%s]\n", secs[i]);
         write_section(f, secs[i], s);
+    }
+    for (i = 0; i < (size_t)s->nschemes; i++) {    /* the player's key schemes */
+        const KeyScheme *k = &s->schemes[i];
+        int j;
+        fprintf(f, "\n[keys.%d]\nname=%s\n", (int)i + 1, k->name);
+        for (j = 0; j < k->nkeys; j++)
+            fprintf(f, "key.%s=%s\n", k->keys[j].from, k->keys[j].to);
     }
     if (fclose(f))
         return -1;

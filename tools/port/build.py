@@ -569,7 +569,7 @@ def link_program(pid, objs):
 
 
 # the native programs' version (the About box, VERSIONINFO) and the window's titles
-PORT_VERSION = (1, 1, 0)
+PORT_VERSION = (1, 2, 0)
 CAPTION_ALL = 'Eye of the Beholder Trilogy 64bit'      # the product's name (VERSIONINFO ProductName)
 PRODUCT_ALL = "Eye of the Beholder I-III"
 RESDIR = os.path.join(HOSTDIR, 'res')

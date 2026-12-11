@@ -28,6 +28,16 @@ void detect_describe(const DetResult *r, char *out, size_t cap);
 typedef struct KeyRow {                 /* key.<from>=<to>: SDL key names; to "quicksave" is the host's action */
     char from[24], to[24];
 } KeyRow;
+/* a key scheme (GitHub issue #3): a named set of key rows. Two templates are built in, Original (the games' own
+   keys) and WASD; the player's own schemes are eob.ini's [keys.N] sections (name=, key.<from>=<to> rows), shared by
+   the three games, each of which chooses one (keys=<name>) */
+#define SCHEME_NAME 24
+#define SCHEMES_MAX 16
+typedef struct KeyScheme {
+    char name[SCHEME_NAME];
+    KeyRow keys[KEYS_MAX];
+    int nkeys;
+} KeyScheme;
 typedef struct GameSettings {
     char game[SET_PATH];                /* the game's folder ("" not known yet) */
     char save[SET_PATH];                /* the saves' folder: relative to the executable's; "" save/<game> */
@@ -50,7 +60,10 @@ typedef struct GameSettings {
     int no_flash;                       /* 1: the palette's flashes softened */
     int all_attack;                     /* EOB1/2: the ALL ATTACK button and Space (1, default) */
     int max_stats;                      /* new characters at their race's and class's best (1, default) */
-    KeyRow keys[KEYS_MAX];              /* the player's keys (docs/9c-phase8.md E4) */
+    char scheme[SCHEME_NAME];           /* keys=: the key scheme's name ("" Original) */
+    KeyRow keys[KEYS_MAX];              /* the player's keys (docs/9c-phase8.md E4): the scheme's rows, as
+                                           settings_load and settings_resolve put them (old eob.ini files: the
+                                           section's own key rows, made a scheme at the load) */
     int nkeys;
     char window[48];                    /* the game's window as it was left: x,y,w,h,max ("" never; winstate.c) */
 } GameSettings;
@@ -60,6 +73,8 @@ typedef struct Settings {
     char last[8];                       /* the game the launcher had chosen last */
     int launcher_scale;                 /* the launcher's first window size in halves of 640x400, 2-6 */
     char launcher_window[48];           /* the launcher's window as it was left (as GameSettings.window) */
+    KeyScheme schemes[SCHEMES_MAX];     /* the player's own key schemes */
+    int nschemes;
     char exe_dir[SET_PATH];
 } Settings;
 
@@ -73,6 +88,21 @@ void settings_load(Settings *s, const char *exe_dir);
 int settings_save(const Settings *s);               /* 0: written */
 GameSettings *settings_game(Settings *s, const char *id);   /* eob3pc is eob3; NULL for an unknown id */
 void settings_set_key(GameSettings *g, const char *from, const char *to);
+/* ---- the key schemes ---- */
+#define SCHEME_TEMPLATES 2
+extern const KeyScheme scheme_templates[SCHEME_TEMPLATES];  /* Original, WASD */
+/* a scheme by its name (case ignored): a template or the player's; "" and unknown names are Original */
+const KeyScheme *settings_scheme(const Settings *s, const char *name);
+int settings_scheme_is_template(const KeyScheme *k);
+KeyScheme *settings_user_scheme(Settings *s, const char *name);     /* NULL: no such scheme of the player's */
+void settings_scheme_set_key(KeyScheme *k, const char *from, const char *to);   /* "" to: the row removed */
+/* the games' key rows from their schemes again (after a scheme was changed) */
+void settings_resolve(Settings *s);
+/* a new scheme of the player's, a copy of base (any scheme), named "<base>'s copy"-like and unique; NULL: full */
+KeyScheme *settings_scheme_copy(Settings *s, const KeyScheme *base);
+/* 0: renamed (the games that use it follow); -1: the name is empty, taken or a template's */
+int settings_scheme_rename(Settings *s, KeyScheme *k, const char *name);
+void settings_scheme_delete(Settings *s, KeyScheme *k);    /* its games go back to Original */
 /* a folder of the settings as a path: relative ones are the executable's */
 void settings_path(const Settings *s, const char *dir, char *out, size_t cap);
 /* the saves' folder of a game: save= or save/<game>, beside the executable */

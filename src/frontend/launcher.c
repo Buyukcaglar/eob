@@ -81,6 +81,8 @@ static struct {
     int keys;                           /* the Settings page shows the game's keys (docs/9c-phase8.md E4) */
     int capture;                        /* waiting for a key: CAP_ */
     char cap_from[24];                  /* the player's key of the row being made */
+    char cap_name[SCHEME_NAME];         /* the key scheme's name being typed (CAP_NAME) */
+    int del_scheme;                     /* Delete this scheme chosen once on this row: +1 */
     int top;                            /* the first row shown (the settings and the saves scroll) */
     float s;                            /* pixels per layout unit */
     int ox, oy;                         /* where the 960x600 units start in the frame */
@@ -380,7 +382,7 @@ enum {
     S_FLASH, S_ALLATTACK, S_MAXSTATS, S_DEBUG, S_RULE_LEVELS, S_RULE_ITEMS, S_RULE_NPCS, S_RULE_SPELLS, S_PATCH, S_KEYS, S_FOLDER, S_SAVES, S_N
 };
 static const char *const rule_names[4] = {"levels", "items", "npcs", "spellnames"};
-enum { CAP_NONE, CAP_FROM, CAP_TO, CAP_QUICK };
+enum { CAP_NONE, CAP_FROM, CAP_TO, CAP_QUICK, CAP_NAME };
 #define SHOWN 12                        /* settings rows on the page at once */
 #define SAVES_SHOWN 6                   /* save slots on the page at once */
 
@@ -543,10 +545,37 @@ static void change_setting(int i, int dir)
     say(C_DIM, "Saved in eob.ini; the game uses it the next time it starts.", NULL);
 }
 
-/* the Keys page: its rows are the game's key rows, then "Add a key", then the quick-save key */
+/* the Keys page (docs/9c-phase8.md E4, the key schemes of GitHub issue #3): the game's key scheme (a template,
+   Original or WASD, or one of the player's, shared by the three games), its rows, Add a key, the quick-save key,
+   New scheme, and for a scheme of the player's Rename and Delete. A template is not changed: a change to it is made
+   in a copy, which the game then uses. */
+enum { KR_SCHEME, KR_KEY, KR_ADD, KR_QUICK, KR_NEW, KR_RENAME, KR_DELETE, KR_NONE };
+
+static const KeyScheme *cur_scheme(void)
+{
+    return settings_scheme(&L.set, gs(L.game)->scheme);
+}
+
 static int key_rows(void)
 {
-    return gs(L.game)->nkeys + 2;
+    const KeyScheme *k = cur_scheme();
+    return 1 + k->nkeys + (settings_scheme_is_template(k) ? 3 : 5);
+}
+
+/* what row is; *index: the scheme's row of a KR_KEY */
+static int key_row_kind(int row, int *index)
+{
+    static const int tail[] = {KR_ADD, KR_QUICK, KR_NEW, KR_RENAME, KR_DELETE};
+    const KeyScheme *k = cur_scheme();
+    if (row == 0)
+        return KR_SCHEME;
+    if (--row < k->nkeys) {
+        if (index)
+            *index = row;
+        return KR_KEY;
+    }
+    row -= k->nkeys;
+    return row < (settings_scheme_is_template(k) ? 3 : 5) ? tail[row] : KR_NONE;
 }
 
 static const char *quick_key(const GameSettings *g)
@@ -558,29 +587,173 @@ static const char *quick_key(const GameSettings *g)
     return "F12";
 }
 
-static void key_row_action(int row)
+/* the scheme saved and its games' rows made again */
+static void keys_changed(const char *fmt, const char *a)
+{
+    L.msg[0] = 0;
+    settings_resolve(&L.set);
+    save_settings();                    /* says why when eob.ini cannot be written */
+    if (!L.msg[0])
+        say(C_OK, fmt, a);
+}
+
+/* the game's scheme to be changed: the player's own, or a copy of the template the game uses, which it then uses */
+static KeyScheme *editable_scheme(void)
 {
     GameSettings *g = gs(L.game);
-    if (row < g->nkeys) {
-        say(C_DIM, "Del removes this key.", NULL);
-        return;
+    const KeyScheme *k = cur_scheme();
+    KeyScheme *c;
+    if (!settings_scheme_is_template(k))
+        return settings_user_scheme(&L.set, k->name);
+    if ((c = settings_scheme_copy(&L.set, k)) == NULL) {
+        say(C_BAD, "There are as many key schemes as there can be: delete one first.", NULL);
+        return NULL;
     }
-    if (row == g->nkeys) {
+    snprintf(g->scheme, sizeof g->scheme, "%s", c->name);
+    return c;
+}
+
+/* the next (dir 1) or the previous scheme for the game: the templates, then the player's */
+static void cycle_scheme(int dir)
+{
+    GameSettings *g = gs(L.game);
+    const KeyScheme *k = cur_scheme();
+    int n = SCHEME_TEMPLATES + L.set.nschemes, i;
+    i = settings_scheme_is_template(k) ? (int)(k - scheme_templates) :
+        SCHEME_TEMPLATES + (int)(k - L.set.schemes);
+    i = (i + dir + n) % n;
+    k = i < SCHEME_TEMPLATES ? &scheme_templates[i] : &L.set.schemes[i - SCHEME_TEMPLATES];
+    snprintf(g->scheme, sizeof g->scheme, "%s", i == 0 ? "" : k->name);
+    keys_changed("Keys: %s. Saved in eob.ini; the game uses it the next time it starts.", k->name);
+}
+
+static void key_row_action(int row)
+{
+    const KeyScheme *k = cur_scheme();
+    char text[SCHEME_NAME + 64];
+    KeyScheme *c;
+    int kind = key_row_kind(row, NULL);
+    if (kind != KR_DELETE)
+        L.del_scheme = 0;
+    switch (kind) {
+    case KR_SCHEME:
+        cycle_scheme(1);
+        return;
+    case KR_KEY:
+        say(C_DIM, settings_scheme_is_template(k) ? "Del removes this key (in a copy of the template, which this "
+            "game then uses)." : "Del removes this key.", NULL);
+        return;
+    case KR_ADD:
         L.capture = CAP_FROM;
         say(C_GOLD, "Press the key you want to use (Esc: cancel).", NULL);
-    } else {
+        return;
+    case KR_QUICK:
         L.capture = CAP_QUICK;
         say(C_GOLD, "Press the key for the quick-save (Esc: cancel).", NULL);
+        return;
+    case KR_NEW:
+        snprintf(text, sizeof text, "%s", k->name);
+        if ((c = settings_scheme_copy(&L.set, k)) == NULL) {
+            say(C_BAD, "There are as many key schemes as there can be: delete one first.", NULL);
+            return;
+        }
+        snprintf(gs(L.game)->scheme, sizeof gs(L.game)->scheme, "%s", c->name);
+        keys_changed("New key scheme %s, used by this game; Rename gives it your name.", c->name);
+        return;
+    case KR_RENAME:
+        snprintf(L.cap_name, sizeof L.cap_name, "%s", k->name);
+        L.capture = CAP_NAME;
+        say(C_GOLD, "Type the scheme's name, then Enter (Esc: cancel).", NULL);
+        return;
+    case KR_DELETE:
+        if (L.del_scheme != row + 1) {
+            L.del_scheme = row + 1;
+            say(C_GOLD, "Choose Delete again to delete %s (the games that use it go back to Original).", k->name);
+            return;
+        }
+        L.del_scheme = 0;
+        snprintf(text, sizeof text, "%s", k->name);
+        if ((c = settings_user_scheme(&L.set, text)) != NULL)
+            settings_scheme_delete(&L.set, c);
+        L.row = 0;
+        keys_changed("Deleted %s.", text);
+        return;
+    default:
+        return;
+    }
+}
+
+/* Del on the Keys page: the key's row removed */
+static void key_row_delete(int row)
+{
+    const KeyScheme *k = cur_scheme();
+    KeyScheme *e;
+    char from[24];
+    int i;
+    if (key_row_kind(row, &i) != KR_KEY)
+        return;
+    snprintf(from, sizeof from, "%s", k->keys[i].from);
+    L.msg[0] = 0;
+    if ((e = editable_scheme()) == NULL)
+        return;
+    settings_scheme_set_key(e, from, "");
+    if (settings_scheme_is_template(k)) {
+        snprintf(L.cap_name, sizeof L.cap_name, "%s", e->name);
+        keys_changed("Removed, in %s (a copy of the template), which this game now uses.", L.cap_name);
+    } else
+        keys_changed("Removed.%s", "");
+    if (L.row >= key_rows())
+        L.row = key_rows() - 1;
+}
+
+/* a key typed into the scheme's name */
+static void name_typed(SDL_Keycode k, int shift)
+{
+    size_t n = strlen(L.cap_name);
+    if (k == SDLK_ESCAPE) {
+        L.capture = CAP_NONE;
+        say(C_DIM, "Nothing changed.", NULL);
+    } else if (k == SDLK_RETURN || k == SDLK_KP_ENTER) {
+        KeyScheme *s = settings_user_scheme(&L.set, cur_scheme()->name);
+        L.capture = CAP_NONE;
+        if (!s)
+            return;
+        if (settings_scheme_rename(&L.set, s, L.cap_name)) {
+            say(C_BAD, "The name is empty or another scheme's.", NULL);
+            return;
+        }
+        keys_changed("Renamed: %s.", s->name);
+    } else if (k == SDLK_BACKSPACE) {
+        if (n)
+            L.cap_name[n - 1] = 0;
+    } else if (k >= 0x20 && k < 0x7F && n + 1 < sizeof L.cap_name) {
+        static const char shifted[] = ")!@#$%^&*(";
+        char c = (char)k;
+        if (shift && c >= 'a' && c <= 'z')
+            c = (char)toupper((unsigned char)c);
+        else if (shift && c >= '0' && c <= '9')
+            c = shifted[c - '0'];
+        else if (c == '[' || c == ']' || c == '=')
+            return;                     /* eob.ini's own signs */
+        L.cap_name[n] = c;
+        L.cap_name[n + 1] = 0;
     }
 }
 
 /* a key pressed while the Keys page waits for one */
-static void key_captured(SDL_Keycode k)
+static void key_captured(SDL_Keycode k, int shift)
 {
-    GameSettings *g = gs(L.game);
-    SDL_Scancode sc = SDL_GetScancodeFromKey(k, NULL);
-    const char *name = SDL_GetScancodeName(sc);
+    SDL_Scancode sc;
+    const char *name;
+    const KeyScheme *cur;
+    KeyScheme *e;
     int i;
+    if (L.capture == CAP_NAME) {
+        name_typed(k, shift);
+        return;
+    }
+    sc = SDL_GetScancodeFromKey(k, NULL);
+    name = SDL_GetScancodeName(sc);
     if (k == SDLK_ESCAPE || !name || !name[0]) {
         L.capture = CAP_NONE;
         say(C_DIM, "Nothing changed.", NULL);
@@ -592,17 +765,26 @@ static void key_captured(SDL_Keycode k)
         say(C_GOLD, "Now press the game's key it stands for (Esc: cancel).", NULL);
         return;
     }
+    cur = cur_scheme();
+    L.msg[0] = 0;
+    if ((e = editable_scheme()) == NULL) {
+        L.capture = CAP_NONE;
+        return;
+    }
     if (L.capture == CAP_TO)
-        settings_set_key(g, L.cap_from, name);
+        settings_scheme_set_key(e, L.cap_from, name);
     else {
-        for (i = 0; i < g->nkeys; i++)
-            if (!SDL_strcasecmp(g->keys[i].to, "quicksave"))
-                settings_set_key(g, g->keys[i].from, "");
-        settings_set_key(g, name, "quicksave");
+        for (i = e->nkeys - 1; i >= 0; i--)
+            if (!SDL_strcasecmp(e->keys[i].to, "quicksave"))
+                settings_scheme_set_key(e, e->keys[i].from, "");
+        settings_scheme_set_key(e, name, "quicksave");
     }
     L.capture = CAP_NONE;
-    save_settings();
-    say(C_OK, "Saved in eob.ini; the game uses it the next time it starts.", NULL);
+    if (settings_scheme_is_template(cur)) {
+        snprintf(L.cap_name, sizeof L.cap_name, "%s", e->name);
+        keys_changed("Saved in %s (a copy of the template), which this game now uses.", L.cap_name);
+    } else
+        keys_changed("Saved in eob.ini; the game uses it the next time it starts.%s", "");
 }
 
 static int rows_of_page(void)
@@ -626,6 +808,7 @@ static void set_page(int p)
     L.keys = 0;
     L.top = 0;
     L.capture = CAP_NONE;
+    L.del_scheme = 0;
     if (L.page == P_SAVES || L.page == P_TRANSFER)
         load_slots();
 }
@@ -633,6 +816,7 @@ static void set_page(int p)
 static void set_game(int i)
 {
     L.game = (i + GAME_N) % GAME_N;
+    L.del_scheme = 0;
     if (L.page == P_GAMES)
         L.row = L.game;
     else if (L.page == P_SETTINGS) {
@@ -707,9 +891,11 @@ static void key(SDL_Keycode k, int shift)
     if (L.pick)
         return;
     if (L.capture) {
-        key_captured(k);
+        key_captured(k, shift);
         return;
     }
+    if (L.keys && k != SDLK_RETURN && k != SDLK_SPACE)
+        L.del_scheme = 0;
     if (k != SDLK_DELETE)
         L.confirm = 0;
     switch (k) {
@@ -759,14 +945,12 @@ static void key(SDL_Keycode k, int shift)
         break;
     case P_SETTINGS:
         if (L.keys) {
-            GameSettings *g = gs(L.game);
-            if (k == SDLK_RETURN || k == SDLK_SPACE)
+            if (L.row == 0 && (k == SDLK_LEFT || k == SDLK_RIGHT))
+                cycle_scheme(k == SDLK_LEFT ? -1 : 1);
+            else if (k == SDLK_RETURN || k == SDLK_SPACE)
                 key_row_action(L.row);
-            else if (k == SDLK_DELETE && L.row < g->nkeys) {
-                settings_set_key(g, g->keys[L.row].from, "");
-                save_settings();
-                say(C_OK, "Removed.", NULL);
-            }
+            else if (k == SDLK_DELETE)
+                key_row_delete(L.row);
         } else if (k == SDLK_LEFT)
             change_setting(L.row, -1);
         else if (k == SDLK_RIGHT || k == SDLK_RETURN || k == SDLK_SPACE)
@@ -1081,8 +1265,7 @@ static void setting_text(int row, const GameSettings *g, char *val, size_t cap)
         break;
     case S_PATCH: snprintf(val, cap, "%s", g->patch[0] ? g->patch : "(not chosen)"); break;
     case S_KEYS:
-        snprintf(val, cap, "%d changed; quick-save %s", g->nkeys - (strcmp(quick_key(g), "F12") ? 1 : 0),
-                 quick_key(g));
+        snprintf(val, cap, "%s; quick-save %s", settings_scheme(&L.set, g->scheme)->name, quick_key(g));
         break;
     case S_FOLDER: snprintf(val, cap, "%s", g->game[0] ? g->game : "(not chosen)"); break;
     default:
@@ -1184,6 +1367,21 @@ static void rows_panel(int n, int shown_rows)
     rows_scroll = n > shown_rows;
 }
 
+/* what a game key does in the dungeon of all three games, for the Keys page's rows; NULL: nothing to say */
+static const char *game_key_does(const char *key)
+{
+    static const struct { const char *key, *does; } keys[] = {
+        {"Keypad 8", "forward"}, {"Up", "forward"}, {"Keypad 2", "back"}, {"Down", "back"},
+        {"Keypad 4", "step left"}, {"Left", "step left"}, {"Keypad 6", "step right"}, {"Right", "step right"},
+        {"Keypad 7", "turn left"}, {"Home", "turn left (EOB1, EOB2)"}, {"Keypad 9", "turn right"},
+        {"PageUp", "turn right (EOB1, EOB2)"}};
+    size_t i;
+    for (i = 0; i < sizeof keys / sizeof keys[0]; i++)
+        if (!SDL_strcasecmp(keys[i].key, key))
+            return keys[i].does;
+    return NULL;
+}
+
 static void draw_settings(void)
 {
     static const char *const labels[S_N] = {
@@ -1196,24 +1394,57 @@ static void draw_settings(void)
     int rows[S_N], n, i;
     sidebar();
     if (L.keys) {
+        const KeyScheme *k = cur_scheme();
+        int tmpl = settings_scheme_is_template(k), j;
         n = key_rows();
         scroll(n, SHOWN);
         rows_panel(n, SHOWN);
         for (i = L.top; i < n && i < L.top + SHOWN; i++) {
-            if (i < g->nkeys) {
-                char label[64];
-                snprintf(label, sizeof label, "%s", g->keys[i].from);
-                snprintf(val, sizeof val, "\xE2\x86\x92  %s", !SDL_strcasecmp(g->keys[i].to, "quicksave") ?
-                         "Quick-save" : g->keys[i].to);
-                draw_row(i, i - L.top, label, val, K_PLAIN);
-            } else if (i == g->nkeys)
-                draw_row(i, i - L.top, "Add a key\xE2\x80\xA6", L.capture == CAP_FROM ? "press the key you want to use" :
-                         L.capture == CAP_TO ? "now the game's key" : "", K_OPEN);
-            else
+            switch (key_row_kind(i, &j)) {
+            case KR_SCHEME:
+                snprintf(val, sizeof val, "%s%s", k->name, tmpl ? " (template)" : "");
+                draw_row(i, i - L.top, "Key scheme", val, K_CYCLE);
+                break;
+            case KR_KEY: {
+                const char *what = !SDL_strcasecmp(k->keys[j].to, "quicksave") ? "Quick-save" : k->keys[j].to;
+                const char *does = game_key_does(k->keys[j].to);
+                snprintf(val, sizeof val, "\xE2\x86\x92  %s%s%s%s", what, does ? "  (" : "", does ? does : "",
+                         does ? ")" : "");
+                draw_row(i, i - L.top, k->keys[j].from, val, K_PLAIN);
+                break;
+            }
+            case KR_ADD:
+                draw_row(i, i - L.top, "Add a key\xE2\x80\xA6", L.capture == CAP_FROM ?
+                         "press the key you want to use" : L.capture == CAP_TO ? "now the game's key" : "", K_OPEN);
+                break;
+            case KR_QUICK:
                 draw_row(i, i - L.top, "Quick-save", L.capture == CAP_QUICK ? "press a key" : quick_key(g), K_OPEN);
+                break;
+            case KR_NEW:
+                snprintf(val, sizeof val, "a copy of %s", k->name);
+                draw_row(i, i - L.top, "New scheme\xE2\x80\xA6", val, K_OPEN);
+                break;
+            case KR_RENAME:
+                if (L.capture == CAP_NAME)
+                    snprintf(val, sizeof val, "%s_", L.cap_name);
+                else
+                    snprintf(val, sizeof val, "%s", k->name);
+                draw_row(i, i - L.top, "Rename\xE2\x80\xA6", val, K_OPEN);
+                break;
+            case KR_DELETE:
+                draw_row(i, i - L.top, "Delete this scheme", L.del_scheme == i + 1 ? "choose again to delete" : "",
+                         K_OPEN);
+                break;
+            default:
+                break;
+            }
         }
-        text(UI_REGULAR, 12, X(PANEL_X + 4), Y(518), C_DIM,
-             "Keys: your key \xE2\x86\x92 the game's key.   Enter: change   Del: remove   Esc: back to the settings");
+        text(UI_REGULAR, 12, X(PANEL_X + 4), Y(514), C_DIM,
+             "Your key \xE2\x86\x92 the game's key.   Enter: change   \xE2\x86\x90 \xE2\x86\x92: the scheme   "
+             "Del: remove   Esc: back");
+        text(UI_REGULAR, 12, X(PANEL_X + 4), Y(532), C_FAINT,
+             "The three games share the schemes; each chooses its own. Letter keys move only in the dungeon, so "
+             "names can still be typed.");
         return;
     }
     n = setting_rows(L.game, rows);
@@ -1452,7 +1683,7 @@ static SDL_Keycode key_named(const char *n)
         {"up", SDLK_UP}, {"down", SDLK_DOWN}, {"left", SDLK_LEFT}, {"right", SDLK_RIGHT}, {"enter", SDLK_RETURN},
         {"esc", SDLK_ESCAPE}, {"tab", SDLK_TAB}, {"delete", SDLK_DELETE}, {"pgup", SDLK_PAGEUP},
         {"pgdn", SDLK_PAGEDOWN}, {"space", SDLK_SPACE}, {"f1", SDLK_F1}, {"f2", SDLK_F2}, {"f3", SDLK_F3},
-        {"f4", SDLK_F4}};
+        {"f4", SDLK_F4}, {"backspace", SDLK_BACKSPACE}};
     size_t i;
     for (i = 0; i < sizeof names / sizeof names[0]; i++)
         if (!strcmp(n, names[i].name))

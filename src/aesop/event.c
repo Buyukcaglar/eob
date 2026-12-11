@@ -174,6 +174,21 @@ static void ev_remove(int32_t type, int32_t parameter, int32_t owner)
     }
 }
 
+/* the parameters of the notification requests of an event type (-1: any), at most max of them; their number */
+int ev_requests(int32_t type, int32_t *out, int max)
+{
+    int n = 0;
+    int32_t i;
+    if (type < 0 || type >= NUM_EVTYPES)
+        return 0;
+    for (i = nr_first[type]; i != -1; i = nr[i].next) {
+        if (n < max)
+            out[n] = nr[i].parameter;
+        n++;
+    }
+    return n;
+}
+
 void ev_add(int32_t type, int32_t parameter, int32_t owner)
 {
     q[q_head].type = type;

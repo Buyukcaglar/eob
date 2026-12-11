@@ -227,6 +227,13 @@ static int tab_taken;                   /* the automap took Tab's press: its rel
 #endif
 
 static int quicksave_wanted;            /* the quick-save key was pressed (docs/9c-phase8.md E5) */
+static uint64_t play_turn;              /* SDL_GetTicks at the dungeon's input (hooks.tsv id 1) last */
+
+/* the game is at its dungeon's input: the typing keys' rows of the key scheme apply (keymap.c) */
+static int in_play(void)
+{
+    return play_turn && SDL_GetTicks() - play_turn < 1000;
+}
 
 static void pump(void)
 {
@@ -254,7 +261,7 @@ static void pump(void)
         else if (e.type == SDL_EVENT_KEY_DOWN || e.type == SDL_EVENT_KEY_UP) {
             /* a held key repeats its make code, as the keyboard's typematic does (CHGEN's +/- step on); the
                player's keys first (keymap.c) */
-            int to = keymap_apply(e.key.scancode);
+            int to = keymap_event(e.key.scancode, e.type == SDL_EVENT_KEY_DOWN, in_play());
             uint8_t sc;
             if (to == SDL_SCANCODE_SPACE && aa_space(e.type == SDL_EVENT_KEY_DOWN, e.key.repeat))
                 continue;                   /* ALL ATTACK (allattack.c) */
@@ -853,8 +860,10 @@ static void on_hook(int id)
     if (id >= 2 && id <= 4)             /* the character generator (maxstats.c) */
         ms_hook(id, game_call, (const PcRule *)lib_symbol(PC_RULES));
 #ifndef PORT_HEADLESS_ONLY
-    if (id == 1)                        /* ALL ATTACK (allattack.c): its attack, at this safe point */
+    if (id == 1) {                      /* ALL ATTACK (allattack.c): its attack, at this safe point */
+        play_turn = SDL_GetTicks();     /* the key scheme's typing keys apply (keymap.c) */
         aa_turn(game_call, (const PcRule *)lib_symbol(PC_RULES));
+    }
 #endif
     if (id == 1 && quicksave_turn > 0 && --quicksave_turn == 0)
         quicksave_wanted = 1;

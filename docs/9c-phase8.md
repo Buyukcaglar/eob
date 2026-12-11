@@ -142,6 +142,28 @@ game key `quicksave` is the quick-save), applied in the host before the PC's key
 queue (EOB3) (`src/platform/host/keymap.c`); the automap's own keys (Tab, the panel's) are kept apart. The launcher's
 Settings page lists and changes them.
 
+**Key schemes** (GitHub issue #3, "Modern controls?", 2026-12-11). The rows belong to a named scheme, which each game
+chooses with `keys=<name>` in its section:
+
+* two templates are built in (`settings.c` `scheme_templates`): **Original**, no rows (the games' own keys), and
+  **WASD**: `W`, `S`, `A`, `D`, `Q`, `E` as the keypad's 8, 2, 4, 6, 7, 9 (forward, back, the side steps, the
+  turns). The keypad's keys are the ones all three games move by: EOB1's and EOB2's arrow buttons take the keypad
+  and the grey keys alike (`buttonDefs` 50-55; the host gives both the same make code, `scancode_of`); EOB3's
+  dungeon waits for the keypad's 7, 8, 9, 4, 6, 1, 2, 3, 5 and the grey arrows, but not for the grey Home or Page Up
+  (its notification requests, measured on `eob3-camp`, 2026-12-11);
+* the player's own schemes are sections `[keys.N]` with `name=` and the `key.<host>=<game>` rows; the three games
+  share them. A template is never changed: the launcher's change to one makes a copy (`My WASD`, `My keys` for
+  Original), which the game then uses; New scheme copies the scheme shown, Rename and Delete act on the player's
+  (a deleted scheme's games go back to Original). An older `eob.ini`'s rows in a game's section become a scheme
+  `EOB1 keys` (`EOB2 keys`, ...) at the load, which that game keeps using;
+* **typing**: a row of a key that types text (letters, digits, punctuation, Space) applies only while the game is at
+  its dungeon's input, so that the characters' names and the saves' titles can still be typed with W: EOB1 and EOB2,
+  the dungeon's input hook (`hooks.tsv` id 1, `processInput`) less than a second ago; EOB3, the VM waits for the
+  keypad's 8 and for no key whatever (a text, the camp and the menus wait for any key: `ev_requests`). A key's
+  release (and its repeats) gives the game what its press gave (`keymap_event`), so no key is left down in the game.
+  WASD's letters are those of the games' keyboard-only mode (`mouse=0` in EOB1 and EOB2: E, S, D, C move the
+  highlight), which keeps Original.
+
 ### 4.6 Quick-save (E5)
 
 The host does not save the process: it asks the game to save, with the game's own function, at a point where the
@@ -213,7 +235,7 @@ Started 2026-11-19.
 | E1 | met: `src/platform/host/rules.c`; `tools/port/rules_check.py`: eob1-newparty with each rule, none and all four, each taking its members (levels LEVEL1-4.MAZ and LEVEL9.MAZ, items ITEM.DAT, npcs npcPresets, spellnames the two spell lists) and nothing else; the suites with no rule unchanged |
 | E2 | met: the drivers in C (`derived/port/eob1/{ega,cga,tga}/`, `eob2/xga/`); `eob1-ega`, `eob1-cga`, `eob1-tga`, `eob2-ega` in the port suite, equal (eob2-ega with the one known off-screen difference of §4.3, pinned); frames against DOSBox-X (§4.3) |
 | E3 | met: `src/platform/host/present.c`; `tests/host/test_phase8.c` (via `tests/unit/test_frontend.py`): fit, integer, aspect, fill, sharp, smooth, scanlines on SDL's software renderer |
-| E4 | met: `src/platform/host/keymap.c`, rows `key.<host>=<game>`; `test_phase8.c`: the parse, F12 freed when another key quick-saves, removal; the launcher's Keys rows |
+| E4 | met: `src/platform/host/keymap.c`, rows `key.<host>=<game>`; `test_phase8.c`: the parse, F12 freed when another key quick-saves, removal; the launcher's Keys rows. Key schemes (issue #3, 2026-12-11): `test_phase8.c` `key_schemes` (the templates, `[keys.N]`, an old file's rows made a scheme, the typing keys outside the dungeon, a release as its press, copy, rename, delete, saved and read back); `launcher_ui.py` screens `keys_*` (WASD chosen, a key added in its copy, the copy renamed; eob.ini checked) |
 | E5 | met for EOB1 and EOB2: `tools/port/quicksave_check.py` (quick-save, the game's own load of it, saved again: equal; EOB1 EOBDATA.SAV, EOB2 EOBDATA5.SAV); EOB3: slot 11's files written in a scripted run (`--quicksave`), its load through the game's menu in the owner's test |
 | E6 | met: `src/aesop/music.c` `music_midi`, `music_gm`; `tools/aesop/midi_check.py`: the four cut-scenes' songs as mt32 and gm (notes, programs, controllers; GM: programs through mt32_gm, the rest equal; the same on a second run) |
 | E7 | met: `speed=`, `no_flash`, `high_contrast`, launcher scale; `test_phase8.c`: the ini's parse and clamping, no_flash's limited rise |

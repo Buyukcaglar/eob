@@ -311,6 +311,23 @@ void chrome_import(void);
 
 static int quicksave_wanted;            /* the quick-save key was pressed (docs/9c-phase8.md E5) */
 
+/* the game is at its dungeon's input, where the key scheme's typing keys apply (keymap.c): the VM's programs wait
+   for the keypad's 8 (a step forward) and for no key whatever. A text being typed (a save's title, the camp's
+   menus, the main menu) waits for any key (measured on the eob3-camp replay, 2026-12-11). */
+#define NR_KEYS 128
+static int in_play(void)
+{
+    int32_t want[NR_KEYS];
+    int n = ev_requests(SYS_KEYDOWN, want, NR_KEYS), i, step = 0;
+    for (i = 0; i < n && i < NR_KEYS; i++) {
+        if (want[i] == -1)
+            return 0;
+        if (want[i] == 0x4800)
+            step = 1;
+    }
+    return step && n <= NR_KEYS;
+}
+
 static void pump(void)
 {
     SDL_Event e;
@@ -332,7 +349,7 @@ static void pump(void)
             last_present = 0;
         } else if (e.type == SDL_EVENT_KEY_DOWN) {
             /* the player's keys first (keymap.c) */
-            int to = keymap_apply(e.key.scancode);
+            int to = keymap_event(e.key.scancode, 1, in_play());
             uint32_t k;
             if (to == KEYMAP_QUICKSAVE) {
                 if (!e.key.repeat)
@@ -346,7 +363,9 @@ static void pump(void)
             k = bios_key(&e.key);
             if (k)
                 input_key(k);
-        } else if (e.type == SDL_EVENT_MOUSE_MOTION || e.type == SDL_EVENT_MOUSE_BUTTON_DOWN ||
+        } else if (e.type == SDL_EVENT_KEY_UP)
+            keymap_event(e.key.scancode, 0, 0);     /* the VM has no releases; the press's pairing ends */
+        else if (e.type == SDL_EVENT_MOUSE_MOTION || e.type == SDL_EVENT_MOUSE_BUTTON_DOWN ||
                    e.type == SDL_EVENT_MOUSE_BUTTON_UP) {
             float fx, fy;
             SDL_MouseButtonFlags b = SDL_GetMouseState(&fx, &fy);

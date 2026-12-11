@@ -46,8 +46,12 @@ but not played. Settings and saved games are kept beside the program (`eob.ini`,
 the program's folder cannot be written (on macOS always: `~/Library/Application Support/EOB64`); your game folders
 are only read.
 
-Keys the port adds: Alt+Enter for full screen, Tab for the automap; the others are listed, and can be changed, on the
-launcher's Settings page. A Linux ARM64 build is in preparation.
+Keys the port adds: Alt+Enter for full screen, Tab for the automap, F12 for a quick-save; the others are listed, and
+can be changed, on the launcher's Settings page under Keys. There each game chooses a key scheme: **Original** (the
+games' own keys: the arrows and the keypad) or **WASD** (W and S forward and back, A and D step aside, Q and E turn),
+or one of your own: a change to a template makes your copy of it, which you can rename; the three games share your
+schemes. The letters of WASD move the party only in the dungeon, so names and save titles are still typed with
+them. A Linux ARM64 build is in preparation.
 
 ### Game launchers
 

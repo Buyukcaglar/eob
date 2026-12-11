@@ -141,6 +141,7 @@ void     ev_add(int32_t type, int32_t parameter, int32_t owner);
 int      ev_find(int32_t type, int32_t parameter);     /* queue slot or -1 */
 void     ev_set_parameter(int slot, int32_t parameter);
 void     ev_cancel_entity(int32_t client);
+int      ev_requests(int32_t type, int32_t *out, int max);    /* the requests' parameters (-1 any); count */
 /* The interrupt-time sources of INTRFACE (timer at 60 Hz, mouse, keyboard): the host calls these at sync
    points (aesop_sync). */
 void     input_timer(void);
