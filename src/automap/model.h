@@ -55,12 +55,13 @@ typedef struct AmCell {
 
 typedef struct AmLevel {
     int game, level, sub;               /* game 1, 2, 3 */
-    char maze[16], wallset[16];
+    char maze[16], wallset[16], palette[16]; /* palette: optional EOB2 override; empty uses the wall set */
     AmCell c[AM_W * AM_H];
     /* the wall types: flags (wllWallFlags), special type, whether a decoration is mapped to it */
     uint8_t wflags[256];
     int8_t wspecial[256];
     uint8_t wdecor[256];
+    uint8_t wvmp[256];                  /* raw wall type -> view set, owned by this level (including browsing) */
 } AmLevel;
 
 /* EOB1/EOB2 (eob12.c): the level from the game's files in dir; 0 on success. sub: EOB2's sub-level (0). */
@@ -73,6 +74,9 @@ typedef struct Am3Live {
 } Am3Live;
 int am_load_eob3(AmLevel *lv, const char *dir, int level, const Am3Live *live, int nlive);
 void am3_free(void);
+/* Shared, read-only resource cache. ord >= 0 selects an ordinal; otherwise name selects its ROED entry.
+   A returned pointer/name lasts until a different directory is opened or am3_free is called. */
+const uint8_t *am3_resource(const char *dir, int ord, const char *name, uint32_t *size, const char **res_name);
 /* EOB3 from any objects (the game's): the map (dungeon.lvlmap's bytes), then each feature object */
 typedef struct Am3Object {
     const char *name;                   /* the class */

@@ -174,8 +174,15 @@ static uint8_t *read_all(const char *path, uint32_t *n)
     long len;
     if (!f)
         return NULL;
-    fseek(f, 0, SEEK_END);
+    if (fseek(f, 0, SEEK_END)) {
+        fclose(f);
+        return NULL;
+    }
     len = ftell(f);
+    if (len <= 0 || len > 128L * 1024 * 1024) {
+        fclose(f);
+        return NULL;
+    }
     fseek(f, 0, SEEK_SET);
     b = len > 0 ? (uint8_t *)malloc((size_t)len) : NULL;
     if (b && fread(b, 1, (size_t)len, f) != (size_t)len) {
@@ -193,7 +200,9 @@ static int res_open(Res *r, const char *path)
     memset(r, 0, sizeof *r);
     if (!(r->d = read_all(path, &r->n)) || r->n < 28)
         return -1;
-    for (blk = r32(r->d + 24); blk && blk + 132 + 512 <= r->n; blk = r32(r->d + blk), k++) {
+    for (blk = r32(r->d + 24); blk; blk = r32(r->d + blk), k++) {
+        if (r->n < 644 || blk > r->n - 644 || k >= 512)
+            return -1;                  /* bounded directory traversal, including corrupt cycles */
         uint32_t *o = (uint32_t *)realloc(r->off, (k + 1) * 128 * sizeof *o);
         uint32_t *s = (uint32_t *)realloc(r->size, (k + 1) * 128 * sizeof *s);
         if (!o || !s) {
@@ -207,15 +216,13 @@ static int res_open(Res *r, const char *path)
         for (i = 0; i < 128; i++) {
             uint32_t e = r32(r->d + blk + 132 + 4 * i);
             r->off[k * 128 + i] = r->size[k * 128 + i] = 0;
-            if (!r->d[blk + 4 + i] && e && e + 12 <= r->n) {
+            if (!r->d[blk + 4 + i] && e && e <= r->n - 12) {
                 r->off[k * 128 + i] = e + 12;
                 r->size[k * 128 + i] = r32(r->d + e + 8);
-                if (e + 12 + r->size[k * 128 + i] > r->n)
-                    r->size[k * 128 + i] = r->n - e - 12;
+                if (r->size[k * 128 + i] > r->n - e - 12)
+                    r->off[k * 128 + i] = r->size[k * 128 + i] = 0;
             }
         }
-        if (k > 4096)
-            break;
     }
     r->count = k * 128;
     return 0;
@@ -240,14 +247,16 @@ static const char *dict(const Res *r, uint32_t o, const char *key)
     n = r16(b);
     for (i = 0; i < n && 2 + 4 * i + 4 <= size; i++) {
         uint32_t p = r32(b + 2 + 4 * i);
-        while (p && p + 2 <= size) {
+        while (p && p <= size - 2) {
             uint32_t ln = r16(b + p), ln2;
             const char *tag;
-            if (!ln || p + 2 + ln + 2 > size)
+            if (!ln || ln > size - p - 2 || size - p - 2 - ln < 2)
                 break;
             tag = (const char *)b + p + 2;
             p += 2 + ln;
             ln2 = r16(b + p);
+            if (ln2 > size - p - 2 || !ln2 || !memchr(b + p + 2, 0, ln2))
+                break;
             if (kl < ln && !strncmp(tag, key, kl) && tag[kl] == 0)
                 return (const char *)b + p + 2;
             p += 2 + ln2;
@@ -266,14 +275,17 @@ static const char *name_of(const Res *r, uint32_t ord)
     n = r16(b);
     for (i = 0; i < n && 2 + 4 * i + 4 <= size; i++) {
         uint32_t p = r32(b + 2 + 4 * i);
-        while (p && p + 2 <= size) {
+        while (p && p <= size - 2) {
             uint32_t ln = r16(b + p), ln2;
             const char *tag;
-            if (!ln || p + 2 + ln + 2 > size)
+            if (!ln || ln > size - p - 2 || size - p - 2 - ln < 2)
                 break;
             tag = (const char *)b + p + 2;
             p += 2 + ln;
             ln2 = r16(b + p);
+            if (ln2 > size - p - 2 || !ln2 || !memchr(tag, 0, ln) ||
+                !memchr(b + p + 2, 0, ln2))
+                break;
             if (strtoul((const char *)b + p + 2, NULL, 10) == ord && ln2 && ((const char *)b)[p + 2] >= '0' &&
                 ((const char *)b)[p + 2] <= '9')
                 return tag;
@@ -431,7 +443,7 @@ void am3_free(void)
 
 static int open_res(const char *dir)
 {
-    char path[600];
+    char path[700];
     if (strcmp(dir, res_dir)) {
         am3_free();
         snprintf(path, sizeof path, "%s/EYE.RES", dir);
@@ -442,6 +454,24 @@ static int open_res(const char *dir)
         snprintf(res_dir, sizeof res_dir, "%s", dir);
     }
     return 0;
+}
+
+const uint8_t *am3_resource(const char *dir, int ord, const char *name, uint32_t *size, const char **res_name)
+{
+    long o = ord;
+    if (size)
+        *size = 0;
+    if (res_name)
+        *res_name = NULL;
+    if (!dir || !*dir || strlen(dir) >= sizeof res_dir || !size || open_res(dir))
+        return NULL;
+    if (o < 0)
+        o = name ? ordinal(&res, name) : -1;
+    if (o < 0 || (unsigned long)o >= res.count)
+        return NULL;
+    if (res_name)
+        *res_name = name_of(&res, (uint32_t)o);
+    return res_get(&res, (uint32_t)o, size);
 }
 
 static int load_start(const char *dir, int level)

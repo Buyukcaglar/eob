@@ -17,7 +17,7 @@ Steps, in order (each a tool of the repository, run with the same Python):
             (EOB_SDL_CONSOLE=1: without window systems, enough for the checks)
   build     tools/port/build.py: the program libraries and the one executable build/port/bin/eob
   status    tools/port/status.py --check: the residue table
-  unit      the unit tests that need no DOS tool chain: test_port, test_frontend, test_automap, test_inspect
+  unit      the unit tests that need no DOS tool chain: test_port, test_frontend, test_automap*, test_inspect
   port      tools/port/check.py --reuse: every replay of suite `port` and EOB3's CHGEN replays against the oracle's
             schedules and digests
   aesop     tools/aesop/check.py --suite --reuse: the AESOP VM against the oracle's VM traces
@@ -41,7 +41,8 @@ ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 PY = [sys.executable, '-I']
 T = lambda *p: os.path.join(ROOT, 'tools', *p)
 
-UNIT = ('test_port.py', 'test_frontend.py', 'test_automap.py', 'test_inspect.py')
+UNIT = ('test_port.py', 'test_frontend.py', 'test_automap.py', 'test_automap_materials.py', 'test_automap_oblique.py',
+        'test_automap_interaction.py', 'test_inspect.py')
 
 
 def steps(jobs, replays):

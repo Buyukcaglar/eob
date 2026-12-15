@@ -145,6 +145,11 @@ variant (block tops from the picture's top band, the face squeezed onto the sout
 The owner withdrew the style the same day: the automap has the plain style only, T is unused, and
 `<save>/automap/settings.txt` is no longer written or read.
 
+A separate oblique renderer was implemented on `codex/pseudo-3d-automap` on 2026-12-03 after a new visual study.
+It uses upright texture planes and source-ground sampling, keeps plain mode, and restores T as the view toggle;
+Q/E rotate by 90 degrees and F1 shows controls. Presentation preferences use `automap/view.cfg` separately
+from exploration. See [the implementation and study](9e-automap-perspective-study.md).
+
 ### 4.6 Debug tools
 
 Off unless enabled in the settings. Teleport and level change go through the game's own routines (EOB1/EOB2: the

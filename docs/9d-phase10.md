@@ -354,6 +354,10 @@ END. Off in replays and checks; `EOB_NO_COPY_PROTECTION=1|0` sets it for a run o
 `checkPassword` from the dungeon in `eob1-combat` and `eob2-combat` (off: the question; on: play goes on), and message 313
 after `eob3-combat` on GOG's and the retail `EYE.RES` (off: the dialog; on: no native call).
 
+2026-12-15: **v1.3.0 released** on the owner's order (public repository, one commit and the tag `v1.3.0`): Disable Copy Protection. `EOB64-v1.3.0-Windows-x64.zip` and `EOB64-v1.3.0-Linux-x64.tar.gz` built here from f772fb7 (Windows: hostcheck, every step but inspect's known `eob1-ega` difference at mark `loaded`; Linux: `port_vm.py --ref f772fb7 --steps sdl,build,port,package`, HOSTCHECK PASSED). Replaced the same day, see below.
+
+2026-12-15: **v1.3.0's packages replaced** on the owner's order, the version kept: the automap's rotatable oblique view (`9e-automap-perspective-study.md`) merged into `main`. Both packages built here from f29c3bb (Windows: hostcheck, every step but inspect's known `eob1-ega` difference at mark `loaded`, and the EOB1, EOB2 and EOB3 replays equal with `EOB_AUTOMAP_TEST=5`; Linux: `port_vm.py --ref f29c3bb --steps sdl,build,unit,port,levels,automap,package`, HOSTCHECK PASSED, the plain view's scripted screens equal to Windows'). The public tag `v1.3.0` moved to the new commit. Not merged: `exp/eob2-imagegen`, the parked HD experiment. Open: the macOS package, built on the Mac from f29c3bb and added to the release (v1.2.0 has none either).
+
 ## 7. Order
 
 The owner's order is macOS first, Linux last. The work for both is the same POSIX code, and the only machine here

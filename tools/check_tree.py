@@ -36,7 +36,7 @@ BINARY_LIMIT = 4096
 ALLOW = {'src/platform/host/res/eob1.ico', 'src/platform/host/res/eob2.ico', 'src/platform/host/res/eob3.ico',
          'src/platform/host/res/eob.ico'}   # the program's own (tools/port/make_icon.py)
 # The README's screenshots of the games and the launcher in their windows (owner, 2026-11-30; tools/port/readme_shots.py)
-ALLOW |= {'docs/images/%s.png' % n for n in ('eob1', 'eob2', 'eob3', 'launcher-games', 'launcher-settings',
+ALLOW |= {'docs/images/%s.png' % n for n in ('eob1', 'eob2', 'eob3', 'automap-eob1', 'automap-eob2', 'launcher-games', 'launcher-settings',
                                               'launcher-saves', 'launcher-transfer')}
 
 

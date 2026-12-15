@@ -16,6 +16,8 @@
 #include "draw.h"
 #include "model.h"
 #include "wwfile.h"
+#include "materials.h"
+#include "oblique.h"
 #include "../inspect/inspect.h"
 
 #define NKEY 40                         /* levels: EOB1/EOB3 the level, EOB2 level * 2 + sub */
@@ -34,9 +36,11 @@ static Note notes[MAXNOTES];
 static int nnotes;
 
 static int open_, reveal, peek;
+static int oblique, rotation, help_open;
+static int remembered_wallset[NKEY];
 static int layers = L_ITEMS | L_NOTES | L_BUTTONS;     /* section 8 D6: monsters and illusionary walls off */
-static int zoom = 0;                    /* 0: the map fits; else pixels a square */
-static int pan_x, pan_y;                /* zoomed in: the square at the middle of the screen */
+static int zoom = 0;                    /* 0: automatic fit; else pixels a square, with an explicit centre */
+static double pan_x, pan_y;             /* world centre minus .5; retain fractions through zoom steps */
 static int browse = -1;                 /* the level shown (a key), -1: the party's */
 static int mouse_x = -1, mouse_y = -1;
 static int editing;                     /* a note being typed */
@@ -226,6 +230,42 @@ static void make_dir(const char *path)
 #endif
 }
 
+/* Presentation preferences are independent of exploration and the game's saves. */
+static void load_view(void)
+{
+    char path[700], name[16];
+    int style, turn;
+    FILE *f;
+    oblique = rotation = 0;
+    if (!savedir[0])
+        return;
+    snprintf(path, sizeof path, "%s/automap/view.cfg", savedir);
+    if (!(f = fopen(path, "r")))
+        return;
+    if (fscanf(f, "EOBMAPVIEW 1 %15s %d %d", name, &style, &turn) == 3 &&
+        !strcmp(name, game == 1 ? "eob1" : game == 2 ? "eob2" : "eob3") &&
+        style >= 0 && style <= 1 && turn >= 0 && turn < 4) {
+        oblique = style;
+        rotation = turn;
+    }
+    fclose(f);
+}
+
+static void save_view(void)
+{
+    char path[700], dir[700];
+    FILE *f;
+    if (!savedir[0])
+        return;
+    snprintf(dir, sizeof dir, "%s/automap", savedir);
+    make_dir(dir);
+    snprintf(path, sizeof path, "%s/view.cfg", dir);
+    if (!(f = fopen(path, "w")))
+        return;
+    fprintf(f, "EOBMAPVIEW 1 %s %d %d\n", game == 1 ? "eob1" : game == 2 ? "eob2" : "eob3", oblique, rotation);
+    fclose(f);
+}
+
 static void forget(void)
 {
     memset(seen, 0, sizeof seen);
@@ -368,6 +408,16 @@ void am_init(const char *g, const char *gd, const char *sd)
     game = !strcmp(g, "eob1") ? 1 : !strcmp(g, "eob2") ? 2 : !strcmp(g, "eob3") ? 3 : 0;
     snprintf(gamedir, sizeof gamedir, "%s", gd ? gd : ".");
     snprintf(savedir, sizeof savedir, "%s", sd ? sd : "");
+    am_materials_reset();
+    memset(remembered_wallset, 0, sizeof remembered_wallset);
+    base_key = shown_key = now_key = -1;
+    base_ok = shown_ok = live_ok = 0;
+    memset(&now, 0, sizeof now);
+    memset(&before, 0, sizeof before);
+    zoom = pan_x = pan_y = 0;
+    open_ = help_open = 0;
+    mouse_x = mouse_y = -1;
+    load_view();
     forget();
 }
 
@@ -382,6 +432,8 @@ void am_update(void)
     else
         memset(&now, 0, sizeof now);
     now_key = now.valid ? key_of(now.level, now.sub) : -1;
+    if (game == 3 && now.valid && now_key >= 0 && now.wallset > 0)
+        remembered_wallset[now_key] = now.wallset;
     start = now.valid && !before.valid;
     jump = now.valid && before.valid && (now.level != before.level || now.sub != before.sub ||
                                          abs(now.x - before.x) + abs(now.y - before.y) > 1);
@@ -422,6 +474,7 @@ void am_set_open(int o)
 {
     open_ = o != 0;
     editing = 0;
+    help_open = 0;
     if (!open_)
         browse = -1;
 }
@@ -476,9 +529,41 @@ void am_set_contrast(int on)
 
 typedef struct {
     int ox, oy, s;                      /* the square (0,0)'s corner and the square's size */
+    double fx, fy;                      /* full-map origin before pixel rounding, for stable zoom anchors */
     int key;
     const AmLevel *lv;
+    int projected;
+    AmOblique projection;
+    uint8_t visibility[AM_W * AM_H], floors[AM_W * AM_H];
+    const AmMaterials *materials;
 } Layout;
+
+static int pixel_round(double x) { return (int)(x >= 0 ? x + 0.5 : x - 0.5); }
+
+static void map_point(const Layout *L, double x, double y, double z, int *px, int *py)
+{
+    double sx, sy;
+    am_oblique_project(&L->projection, x, y, z, &sx, &sy);
+    *px = pixel_round(sx);
+    *py = pixel_round(sy);
+}
+
+static void prepare_projection(Layout *L)
+{
+    int i;
+    L->projected = 1;
+    L->projection.rotation = rotation;
+    /* Keep material identity for forest wall heights even when contrast mode suppresses texture pixels. */
+    L->materials = am_materials_get(gamedir, L->lv, game == 3 && L->key >= 0 ? remembered_wallset[L->key] : 0);
+    for (i = 0; i < AM_W * AM_H; i++) {
+        const AmCell *c = &L->lv->c[i];
+        int sb = reveal || peek ? 0xFF : seen[L->key][i];
+        int illusion_known = c->kind == AM_ILLUSION && ((sb & VISITED) || (layers & L_ILLUSION) || reveal);
+        L->visibility[i] = (uint8_t)sb;
+        L->floors[i] = (uint8_t)((sb & SEEN) && c->kind != AM_SOLID &&
+                                 (c->kind != AM_ILLUSION || illusion_known));
+    }
+}
 
 static int cell_visible(int key, int cell)
 {
@@ -571,10 +656,30 @@ static void draw_cell(AmFrame *f, const Layout *L, int x, int y)
         dr_fill(f, px + s - (s / 4 > 2 ? s / 4 : 2), py, s / 4 > 2 ? s / 4 : 2, s / 4 > 2 ? s / 4 : 2, C_NOTE);
 }
 
+static void projected_party_shape(const Layout *L, int points[6])
+{
+    double a, b, u, v, vx, vy, length;
+    am_oblique_project(&L->projection, now.x + .5, now.y + .5, .03, &a, &b);
+    am_oblique_project(&L->projection, now.x + .5 + DX[now.dir & 3] * .4,
+                       now.y + .5 + DY[now.dir & 3] * .4, .03, &u, &v);
+    vx = u - a; vy = v - b;
+    length = (vx < 0 ? -vx : vx) + (vy < 0 ? -vy : vy);
+    if (length > 0 && length < 5) { vx *= 5 / length; vy *= 5 / length; }
+    points[0] = pixel_round(a + vx); points[1] = pixel_round(b + vy);
+    points[2] = pixel_round(a - vx * .7 - vy * .65); points[3] = pixel_round(b - vy * .7 + vx * .65);
+    points[4] = pixel_round(a - vx * .7 + vy * .65); points[5] = pixel_round(b - vy * .7 - vx * .65);
+}
+
 static void draw_party(AmFrame *f, const Layout *L)
 {
     int px = L->ox + now.x * L->s, py = L->oy + now.y * L->s, s = L->s, m = s / 6;
     int cx = px + s / 2, cy = py + s / 2;
+    if (L->projected) {
+        int points[6];
+        projected_party_shape(L, points);
+        dr_triangle(f, points[0], points[1], points[2], points[3], points[4], points[5], C_PARTY);
+        return;
+    }
     switch (now.dir & 3) {
     case 0: dr_triangle(f, cx, py + m, px + m, py + s - m, px + s - m, py + s - m, C_PARTY); break;
     case 1: dr_triangle(f, px + s - m, cy, px + m, py + m, px + m, py + s - m, C_PARTY); break;
@@ -612,8 +717,13 @@ static void draw_things(AmFrame *f, const Layout *L)
             if (items[i].x < 0 || items[i].y < 0 || items[i].x >= AM_W || items[i].y >= AM_H ||
                 !cell_visible(L->key, cell))
                 continue;
-            dr_fill(f, L->ox + items[i].x * s + s / 4 - r / 2, L->oy + items[i].y * s + s * 3 / 4 - r / 2, r + 1, r + 1,
-                    C_ITEM);
+            if (L->projected) {
+                int px, py;
+                map_point(L, items[i].x + .25, items[i].y + .75, .03, &px, &py);
+                dr_fill(f, px - r / 2, py - r / 2, r + 1, r + 1, C_ITEM);
+            } else
+                dr_fill(f, L->ox + items[i].x * s + s / 4 - r / 2, L->oy + items[i].y * s + s * 3 / 4 - r / 2, r + 1, r + 1,
+                        C_ITEM);
         }
     if (layers & L_MONSTERS)
         for (i = 0; i < nmons; i++) {
@@ -621,7 +731,12 @@ static void draw_things(AmFrame *f, const Layout *L)
             if (mons[i].x < 0 || mons[i].y < 0 || mons[i].x >= AM_W || mons[i].y >= AM_H ||
                 !cell_visible(L->key, cell))
                 continue;
-            dr_disc(f, L->ox + mons[i].x * s + s * 3 / 4, L->oy + mons[i].y * s + s / 4, r + 1, C_MONSTER);
+            if (L->projected) {
+                int px, py;
+                map_point(L, mons[i].x + .75, mons[i].y + .25, .03, &px, &py);
+                dr_disc(f, px, py, r + 1, C_MONSTER);
+            } else
+                dr_disc(f, L->ox + mons[i].x * s + s * 3 / 4, L->oy + mons[i].y * s + s / 4, r + 1, C_MONSTER);
         }
 }
 
@@ -640,22 +755,210 @@ static void level_name(int key, const AmLevel *lv, char *out, size_t cap)
 static void layout_full(AmFrame *f, Layout *L)
 {
     int avail_w = f->w - 8, avail_h = f->h - 2 * 14 - 8, fit = avail_w < avail_h ? avail_w / AM_W : avail_h / AM_H;
+    L->projected = 0;
+    if (oblique) {
+        int i, any = 0;
+        double xmin = AM_W, xmax = 0, ymin = AM_H, ymax = 0;
+        double minx = 1e9, miny = 1e9, maxx = -1e9, maxy = -1e9, scale;
+        prepare_projection(L);
+        L->projection.ox = L->projection.oy = 0;
+        L->projection.s = 1;
+        /* Fit discovered cells only; unknown geometry cannot affect the fitted silhouette. */
+        for (i = 0; i < AM_W * AM_H; i++)
+            if (L->visibility[i] & SEEN) {
+                double x = i % AM_W, y = i / AM_W;
+                /* Reveal uses the whole model, but unconnected solid rock contributes no map content. */
+                if (reveal || peek) {
+                    int d, relevant = L->floors[i];
+                    for (d = 0; !relevant && d < 4; d++) {
+                        int nx = (int)x + DX[d], ny = (int)y + DY[d];
+                        if (nx >= 0 && ny >= 0 && nx < AM_W && ny < AM_H && L->floors[ny * AM_W + nx])
+                            relevant = 1;
+                    }
+                    if (!relevant) continue;
+                }
+                if (x < xmin) xmin = x; if (x + 1 > xmax) xmax = x + 1;
+                if (y < ymin) ymin = y; if (y + 1 > ymax) ymax = y + 1;
+                any = 1;
+            }
+        if (!any) { xmin = ymin = 0; xmax = AM_W; ymax = AM_H; }
+        if (xmax - xmin < 8) { double middle = (xmax + xmin) / 2; xmin = middle - 4; xmax = middle + 4; }
+        if (ymax - ymin < 8) { double middle = (ymax + ymin) / 2; ymin = middle - 4; ymax = middle + 4; }
+        for (i = 0; i < 4; i++) {
+            double x, y;
+            am_oblique_project(&L->projection, i & 1 ? xmax : xmin, i & 2 ? ymax : ymin, 0, &x, &y);
+            if (x < minx) minx = x; if (x > maxx) maxx = x;
+            if (y - .8 < miny) miny = y - .8; if (y > maxy) maxy = y;
+        }
+        scale = (avail_w - 8) / (maxx - minx);
+        if (scale > (avail_h - 8) / (maxy - miny)) scale = (avail_h - 8) / (maxy - miny);
+        if (scale > 64) scale = 64;
+        if (scale < 2) scale = 2;
+        L->s = zoom ? zoom : (int)scale;
+        L->projection.s = L->s;
+        if (zoom) {
+            double x, y;
+            am_oblique_project(&L->projection, pan_x + .5, pan_y + .5, 0, &x, &y);
+            L->projection.ox = f->w / 2.0 - x;
+            L->projection.oy = f->h / 2.0 - y;
+        } else {
+            L->projection.ox = f->w / 2.0 - L->s * (minx + maxx) / 2;
+            L->projection.oy = f->h / 2.0 - L->s * (miny + maxy) / 2;
+        }
+        L->fx = L->projection.ox; L->fy = L->projection.oy;
+        L->ox = pixel_round(L->fx); L->oy = pixel_round(L->fy);
+        return;
+    }
     if (fit < 2)
         fit = 2;
     L->s = zoom ? zoom : fit;
-    if (L->s * AM_W <= avail_w)
+    if (!zoom) {
         L->ox = (f->w - L->s * AM_W) / 2;
-    else
-        L->ox = f->w / 2 - pan_x * L->s - L->s / 2;
-    if (L->s * AM_H <= avail_h)
         L->oy = 14 + 4 + (avail_h - L->s * AM_H) / 2;
-    else
-        L->oy = 14 + 4 + avail_h / 2 - pan_y * L->s - L->s / 2;
+        L->fx = L->ox; L->fy = L->oy;
+    } else {
+        /* Both axes keep the same world centre even when just one exceeds the viewport. */
+        L->fx = f->w / 2.0 - (pan_x + .5) * L->s;
+        L->fy = f->h / 2.0 - (pan_y + .5) * L->s;
+        L->ox = pixel_round(L->fx); L->oy = pixel_round(L->fy);
+    }
+}
+
+static int hit_rect(int x, int y, int w, int h)
+{
+    return mouse_x >= x && mouse_y >= y && mouse_x < x + w && mouse_y < y + h;
+}
+
+static int hit_disc(int x, int y, int r)
+{
+    int dx = mouse_x - x, dy = mouse_y - y;
+    return dx * dx + dy * dy <= r * r + r;
+}
+
+static int hit_triangle(int ax, int ay, int bx, int by, int cx, int cy)
+{
+    long area = (long)(bx - ax) * (cy - ay) - (long)(cx - ax) * (by - ay);
+    long a = (long)(bx - ax) * (mouse_y - ay) - (long)(by - ay) * (mouse_x - ax);
+    long b = (long)(cx - bx) * (mouse_y - by) - (long)(cy - by) * (mouse_x - bx);
+    long c = (long)(ax - cx) * (mouse_y - cy) - (long)(ay - cy) * (mouse_x - cx);
+    return area && ((a >= 0 && b >= 0 && c >= 0) || (a <= 0 && b <= 0 && c <= 0));
+}
+
+static int hit_line(int x0, int y0, int x1, int y1)
+{
+    int dx = abs(x1 - x0), sx = x0 < x1 ? 1 : -1;
+    int dy = -abs(y1 - y0), sy = y0 < y1 ? 1 : -1, e = dx + dy;
+    if (mouse_x < (x0 < x1 ? x0 : x1) || mouse_x > (x0 > x1 ? x0 : x1) ||
+        mouse_y < (y0 < y1 ? y0 : y1) || mouse_y > (y0 > y1 ? y0 : y1)) return 0;
+    for (;;) {
+        int e2;
+        if (mouse_x == x0 && mouse_y == y0) return 1;
+        if (x0 == x1 && y0 == y1) return 0;
+        e2 = 2 * e;
+        if (e2 >= dy) { e += dy; x0 += sx; }
+        if (e2 <= dx) { e += dx; y0 += sy; }
+    }
+}
+
+static uint32_t projected_face_mark_color(const Layout *L, int x, int y, int d)
+{
+    int cell = y * AM_W + x, nx = x + DX[d], ny = y + DY[d], fc = L->lv->c[cell].face[d];
+    if (!(layers & L_BUTTONS) || !(L->visibility[cell] & SEEN) ||
+        !(L->visibility[cell] & (FACE_N << d)) || nx < 0 || ny < 0 || nx >= AM_W || ny >= AM_H ||
+        !L->floors[ny * AM_W + nx]) return 0;
+    /* The original art already depicts noninteractive decoration. A generic square obscures it,
+       especially on EOB3 forest faces; high contrast keeps the semantic mark without that art. */
+    return fc == AM_F_BUTTON ? C_BUTTON : fc == AM_F_LEVER ? C_LEVER : fc == AM_F_NICHE ? C_NICHE :
+           fc == AM_F_DECOR && colors == contrast_colors ? C_DECOR : 0;
+}
+
+static void projected_door_shape(const Layout *L, int x, int y, const AmCell *c, int points[8])
+{
+    int across = c->face[0] == AM_F_DOOR || c->face[2] == AM_F_DOOR;
+    double x0 = x + (across ? .05 : .5), y0 = y + (across ? .5 : .05);
+    double x1 = x + (across ? .95 : .5), y1 = y + (across ? .5 : .95), z = c->open ? .04 : .26;
+    map_point(L, x0, y0, .01, &points[0], &points[1]); map_point(L, x1, y1, .01, &points[2], &points[3]);
+    map_point(L, x1, y1, z, &points[4], &points[5]); map_point(L, x0, y0, z, &points[6], &points[7]);
+}
+
+/* Foreground symbols win over the terrain they cover, in the reverse of their draw order. */
+static int projected_overlay_pick(const Layout *L)
+{
+    int i, px, py, r = L->s / 6 > 1 ? L->s / 6 : 1, radius = L->s / 6 > 2 ? L->s / 6 : 2;
+    if (L->key == now_key) {
+        if (now.valid) {
+            int p[6];
+            projected_party_shape(L, p);
+            if (hit_triangle(p[0], p[1], p[2], p[3], p[4], p[5])) return now.y * AM_W + now.x;
+        }
+        if (layers & L_MONSTERS)
+            for (i = nmons - 1; i >= 0; i--) {
+                int x = mons[i].x, y = mons[i].y;
+                if (x < 0 || y < 0 || x >= AM_W || y >= AM_H || !cell_visible(L->key, y * AM_W + x)) continue;
+                map_point(L, x + .75, y + .25, .03, &px, &py);
+                if (hit_disc(px, py, r + 1)) return y * AM_W + x;
+            }
+        if (layers & L_ITEMS)
+            for (i = nitems - 1; i >= 0; i--) {
+                int x = items[i].x, y = items[i].y;
+                if (x < 0 || y < 0 || x >= AM_W || y >= AM_H || !cell_visible(L->key, y * AM_W + x)) continue;
+                map_point(L, x + .25, y + .75, .03, &px, &py);
+                if (hit_rect(px - r / 2, py - r / 2, r + 1, r + 1)) return y * AM_W + x;
+            }
+    }
+    for (i = AM_W * AM_H - 1; i >= 0; i--) {
+        const AmCell *c = &L->lv->c[i];
+        int x = i % AM_W, y = i / AM_W, sb = L->visibility[i], d;
+        if (!(sb & SEEN)) continue;
+        map_point(L, x + .5, y + .5, .03, &px, &py);
+        if ((layers & L_NOTES) && note_at(L->key, i) >= 0 &&
+            hit_rect(px + radius, py - radius * 2, radius + 1, radius + 1)) return i;
+        if (L->floors[i]) {
+            if (c->feat & AM_PIT) {
+                if (hit_disc(px, py, radius + 1)) return i;
+            } else if (c->feat & AM_STAIRS) {
+                int j, up = c->to_level >= 0 && c->to_level < L->lv->level;
+                for (j = 0; j < 3; j++) {
+                    int w = (j + 1) * radius / 2 + 1, yy = py + (up ? j - 1 : 1 - j) * 2;
+                    if (hit_rect(px - w, yy, w * 2 + 1, 1)) return i;
+                }
+            } else if ((c->feat & AM_TELEPORT) && ((sb & VISITED) || reveal)) {
+                if (hit_rect(px - radius, py - radius, radius * 2 + 1, 1) ||
+                    hit_rect(px - radius, py + radius, radius * 2 + 1, 1) ||
+                    hit_rect(px - radius, py - radius, 1, radius * 2 + 1) ||
+                    hit_rect(px + radius, py - radius, 1, radius * 2 + 1)) return i;
+            } else if ((c->feat & AM_PLATE) && ((sb & VISITED) || reveal) &&
+                       hit_rect(px - radius / 2, py - radius / 2, radius + 1, radius + 1)) return i;
+            if (c->kind == AM_DOOR) {
+                int p[8];
+                projected_door_shape(L, x, y, c, p);
+                if (hit_triangle(p[0], p[1], p[2], p[3], p[4], p[5]) ||
+                    hit_triangle(p[0], p[1], p[4], p[5], p[6], p[7]) ||
+                    hit_line(p[6], p[7], p[4], p[5])) return i;
+            }
+        }
+        if (layers & L_BUTTONS)
+            for (d = 3; d >= 0; d--) {
+                if (!projected_face_mark_color(L, x, y, d)) continue;
+                map_point(L, x + .5 + DX[d] * .48, y + .5 + DY[d] * .48, .1, &px, &py);
+                if (hit_rect(px - radius / 2, py - radius / 2, radius + 1, radius + 1)) return i;
+            }
+    }
+    return -1;
 }
 
 static int hovered(const Layout *L)
 {
     int x, y;
+    if (L->projected) {
+        int face, overlay;
+        if (mouse_x < 0 || mouse_y < 14 || mouse_y >= last_h - 14)
+            return -1;
+        overlay = projected_overlay_pick(L);
+        if (overlay >= 0) return overlay;
+        return am_oblique_pick(&L->projection, L->lv, L->visibility, L->floors, L->materials,
+                               colors == contrast_colors, mouse_x, mouse_y, &face);
+    }
     if (mouse_x < 0 || mouse_x < L->ox || mouse_y < L->oy)
         return -1;
     x = (mouse_x - L->ox) / L->s;
@@ -742,15 +1045,163 @@ static void tooltip(AmFrame *f, const Layout *L, int cell)
         dr_text(f, x + 4, y + 4 + i * 9, 1, C_TEXT, lines[i]);
 }
 
+static void projected_line(AmFrame *f, const Layout *L, double x0, double y0, double z0,
+                           double x1, double y1, double z1, uint32_t color)
+{
+    int ax, ay, bx, by;
+    map_point(L, x0, y0, z0, &ax, &ay);
+    map_point(L, x1, y1, z1, &bx, &by);
+    dr_line(f, ax, ay, bx, by, color);
+}
+
+static int navigation_face_open(const Layout *L, int cell, int direction)
+{
+    const AmCell *c = &L->lv->c[cell];
+    int sb = L->visibility[cell];
+    if (!(sb & SEEN) || !(sb & (FACE_N << direction))) return 0;
+    switch (c->face[direction]) {
+    case AM_F_OPEN: return 1;
+    case AM_F_DOOR: return c->open;
+    case AM_F_ILLUSION: return L->floors[cell] && (sb & VISITED);
+    default: return 0;
+    }
+}
+
+/* This cue locates one known open step, not a route or a promise that a tile has no hidden trigger. */
+static int projected_ahead_cell(const Layout *L)
+{
+    int d = now.dir & 3, x = now.x + DX[d], y = now.y + DY[d], from, to;
+    const AmCell *c;
+    if (!L->projected || !now.valid || L->key != now_key ||
+        now.x < 0 || now.y < 0 || now.x >= AM_W || now.y >= AM_H ||
+        x < 0 || y < 0 || x >= AM_W || y >= AM_H) return -1;
+    from = now.y * AM_W + now.x; to = y * AM_W + x;
+    c = &L->lv->c[to];
+    if (!L->floors[from] || !L->floors[to] || !passable(c) ||
+        (c->feat & AM_PIT) || ((c->feat & AM_DAMAGE) && (L->visibility[to] & VISITED)) ||
+        !navigation_face_open(L, from, d) || !navigation_face_open(L, to, (d + 2) & 3)) return -1;
+    return to;
+}
+
+static uint32_t navigation_color(int ahead)
+{
+    return colors == contrast_colors ? (ahead ? C_EDGE : C_PARTY) :
+           ahead ? 0xFFB5A374u : 0xFFD6BC68u;
+}
+
+static void navigation_outline(AmFrame *f, const Layout *L, int cell, double inset, uint32_t color)
+{
+    double x0 = cell % AM_W + inset, y0 = cell / AM_W + inset;
+    double x1 = cell % AM_W + 1 - inset, y1 = cell / AM_W + 1 - inset;
+    projected_line(f, L, x0, y0, 0, x1, y0, 0, color);
+    projected_line(f, L, x1, y0, 0, x1, y1, 0, color);
+    projected_line(f, L, x1, y1, 0, x0, y1, 0, color);
+    projected_line(f, L, x0, y1, 0, x0, y0, 0, color);
+}
+
+static void draw_navigation_cues(AmFrame *f, const Layout *L)
+{
+    int cell, ahead, d = now.dir & 3;
+    if (!L->projected || L->s < 12 || !now.valid || L->key != now_key ||
+        now.x < 0 || now.y < 0 || now.x >= AM_W || now.y >= AM_H) return;
+    cell = now.y * AM_W + now.x;
+    if (!(L->visibility[cell] & SEEN) || !L->floors[cell]) return;
+    navigation_outline(f, L, cell, .10, navigation_color(0));
+    ahead = projected_ahead_cell(L);
+    if (ahead < 0) return;
+    navigation_outline(f, L, ahead, .22, navigation_color(1));
+    if (L->s >= 24) {
+        double x = ahead % AM_W + .5, y = ahead / AM_W + .5;
+        int fx = DX[d], fy = DY[d], rx = DX[(d + 1) & 3], ry = DY[(d + 1) & 3];
+        projected_line(f, L, x - fx * .06 + rx * .10, y - fy * .06 + ry * .10, 0,
+                       x + fx * .10, y + fy * .10, 0, navigation_color(1));
+        projected_line(f, L, x - fx * .06 - rx * .10, y - fy * .06 - ry * .10, 0,
+                       x + fx * .10, y + fy * .10, 0, navigation_color(1));
+    }
+}
+
+static void draw_projected_marks(AmFrame *f, const Layout *L)
+{
+    int i, size = L->s, radius = size / 6 > 2 ? size / 6 : 2;
+    for (i = 0; i < AM_W * AM_H; i++) {
+        const AmCell *c = &L->lv->c[i];
+        int sb = L->visibility[i], x = i % AM_W, y = i / AM_W, px, py, d;
+        if (!(sb & SEEN)) continue;
+        map_point(L, x + .5, y + .5, .03, &px, &py);
+        if (layers & L_BUTTONS)
+            for (d = 0; d < 4; d++) {
+                uint32_t col = projected_face_mark_color(L, x, y, d);
+                int ax, ay;
+                if (!col) continue;
+                map_point(L, x + .5 + DX[d] * .48, y + .5 + DY[d] * .48, .1, &ax, &ay);
+                dr_fill(f, ax - radius / 2, ay - radius / 2, radius + 1, radius + 1, col);
+            }
+        if (L->floors[i]) {
+            if (c->kind == AM_ILLUSION) {
+                projected_line(f, L, x + .05, y + .05, .02, x + .95, y + .05, .02, C_ILL);
+                projected_line(f, L, x + .95, y + .05, .02, x + .95, y + .95, .02, C_ILL);
+                projected_line(f, L, x + .95, y + .95, .02, x + .05, y + .95, .02, C_ILL);
+                projected_line(f, L, x + .05, y + .95, .02, x + .05, y + .05, .02, C_ILL);
+            }
+            if (c->kind == AM_DOOR) {
+                int p[8];
+                uint32_t col = c->open ? C_DOOR_OP : C_DOOR;
+                projected_door_shape(L, x, y, c, p);
+                dr_triangle(f, p[0], p[1], p[2], p[3], p[4], p[5], col);
+                dr_triangle(f, p[0], p[1], p[4], p[5], p[6], p[7], col);
+                dr_line(f, p[6], p[7], p[4], p[5], col);
+            }
+            if (c->feat & AM_PIT)
+                dr_disc(f, px, py, radius + 1, C_PIT);
+            else if (c->feat & AM_STAIRS) {
+                int j, up = c->to_level >= 0 && c->to_level < L->lv->level;
+                for (j = 0; j < 3; j++) {
+                    int w = (j + 1) * radius / 2 + 1, yy = py + (up ? j - 1 : 1 - j) * 2;
+                    dr_line(f, px - w, yy, px + w, yy, C_STAIRS);
+                }
+            } else if ((c->feat & AM_TELEPORT) && ((sb & VISITED) || reveal))
+                dr_frame(f, px - radius, py - radius, radius * 2 + 1, radius * 2 + 1, 1, C_TELE);
+            else if ((c->feat & AM_PLATE) && ((sb & VISITED) || reveal))
+                dr_fill(f, px - radius / 2, py - radius / 2, radius + 1, radius + 1, C_PLATE);
+        }
+        if ((layers & L_NOTES) && note_at(L->key, i) >= 0)
+            dr_fill(f, px + radius, py - radius * 2, radius + 1, radius + 1, C_NOTE);
+    }
+}
+
 static void draw_level(AmFrame *f, const Layout *L)
 {
     int x, y;
-    for (y = 0; y < AM_H; y++)
-        for (x = 0; x < AM_W; x++)
-            draw_cell(f, L, x, y);
+    if (L->projected) {
+        am_oblique_draw_ground(f, &L->projection, L->lv, L->visibility, L->floors, L->materials,
+                               colors == contrast_colors);
+        draw_navigation_cues(f, L);
+        am_oblique_draw_walls(f, &L->projection, L->lv, L->visibility, L->floors, L->materials,
+                              colors == contrast_colors);
+        draw_projected_marks(f, L);
+    } else
+        for (y = 0; y < AM_H; y++)
+            for (x = 0; x < AM_W; x++)
+                draw_cell(f, L, x, y);
     draw_things(f, L);
     if (L->key == now_key && now.valid)
         draw_party(f, L);
+}
+
+static void draw_help(AmFrame *f)
+{
+    static const char *const lines[] = {
+        "Automap controls", "T: plain / oblique", "Q / E: rotate oblique left / right",
+        "PgUp / PgDn / wheel: zoom", "Arrows: pan    Home: party",
+        "[ / ]: browse visited levels", "M / I / N: monsters / items / notes",
+        "W / B: illusion walls / buttons", "A: add or edit note under mouse",
+        "Z: peek    Ctrl+M: export PNG", "Tab / Esc: close map", "F1 / Esc: close help"
+    };
+    int i, w = f->w < 350 ? f->w - 16 : 334, h = 156, x = (f->w - w) / 2, y = (f->h - h) / 2;
+    dr_blend(f, x, y, w, h, 0xFF000000u, 240);
+    dr_frame(f, x, y, w, h, 1, C_DIM);
+    for (i = 0; i < (int)(sizeof lines / sizeof lines[0]); i++)
+        dr_text(f, x + 8, y + 8 + i * 12, 1, i ? C_TEXT : C_NOTE, lines[i]);
 }
 
 /* ---- the debug tools (A7, section 4.6): the inspector's writes, by the game's rules -------------------------- */
@@ -878,20 +1329,36 @@ void am_draw(AmFrame *f)
     draw_level(f, &L);
     cell = hovered(&L);
     level_name(L.key, L.lv, name, sizeof name);
-    if (cell >= 0)
-        snprintf(top, sizeof top, "%s   %d,%d%s", name, cell % AM_W, cell / AM_W, peek ? "   PEEK" : "");
+    if (cell >= 0 && L.key == now_key && f->w >= 600)
+        snprintf(top, sizeof top, "%s   Party %d,%d   Hover %d,%d%s", name, now.x, now.y,
+                 cell % AM_W, cell / AM_W, peek ? "   PEEK" : "");
     else if (L.key == now_key)
-        snprintf(top, sizeof top, "%s   party %d,%d%s", name, now.x, now.y, peek ? "   PEEK" : "");
+        snprintf(top, sizeof top, "%s   Party %d,%d%s", name, now.x, now.y, peek ? "   PEEK" : "");
+    else if (cell >= 0)
+        snprintf(top, sizeof top, "%s   Hover %d,%d%s", name, cell % AM_W, cell / AM_W, peek ? "   PEEK" : "");
     else
         snprintf(top, sizeof top, "%s%s", name, peek ? "   PEEK" : "");
     dr_fill(f, 0, 0, f->w, 14, 0xFF000000u);
     dr_text(f, 4, 3, 1, C_TEXT, top);
+    {
+        char controls[48];
+        int w, right = debug_used ? DR_TEXT_W("[debug]", 1) + 8 : 0;
+        if (oblique)
+            snprintf(controls, sizeof controls, "Q< %3d E>  T Plain  F1", rotation * 90);
+        else
+            snprintf(controls, sizeof controls, "T Oblique  F1");
+        w = DR_TEXT_W(controls, 1) + 8;
+        dr_fill(f, f->w - w - right, 0, w, 14, 0xFF000000u);
+        dr_text(f, f->w - w - right + 4, 3, 1, C_NOTE, controls);
+    }
     if (debug_used)
         dr_text(f, f->w - 4 - DR_TEXT_W("[debug]", 1), 3, 1, C_NOTE, "[debug]");
     snprintf(bottom, sizeof bottom, "Tab close  M monsters%s  I items%s  W walls%s  B buttons%s  N notes%s  A note  "
              "PgUp/PgDn zoom  [ ] levels  Z peek  Ctrl+M PNG",
              layers & L_MONSTERS ? "*" : "", layers & L_ITEMS ? "*" : "", layers & L_ILLUSION ? "*" : "",
              layers & L_BUTTONS ? "*" : "", layers & L_NOTES ? "*" : "");
+    if (oblique)
+        snprintf(bottom, sizeof bottom, "Tab close  T plain  Q/E rotate  PgUp/PgDn zoom  Arrows pan  A note  [ ] levels  F1 help");
     dr_fill(f, 0, f->h - 14, f->w, 14, 0xFF000000u);
     if (editing) {
         char e[120];
@@ -901,10 +1368,12 @@ void am_draw(AmFrame *f)
         dr_text(f, 4, f->h - 11, 1, C_NOTE, message);
     else
         dr_text(f, 4, f->h - 11, 1, C_DIM, bottom);
-    if (cell >= 0 && !editing && !debug_open)
+    if (cell >= 0 && !editing && !debug_open && !help_open)
         tooltip(f, &L, cell);
     if (debug_open)
         draw_debug(f);
+    if (help_open)
+        draw_help(f);
 }
 
 void am_draw_panel(AmFrame *f)
@@ -925,6 +1394,16 @@ void am_draw_panel(AmFrame *f)
     L.s = s;
     L.ox = f->w / 2 - now.x * s - s / 2;
     L.oy = f->h / 2 - now.y * s - s / 2;
+    L.projected = 0;
+    if (oblique) {
+        double x, y;
+        prepare_projection(&L);
+        L.projection.s = L.s;
+        L.projection.ox = L.projection.oy = 0;
+        am_oblique_project(&L.projection, now.x + .5, now.y + .5, 0, &x, &y);
+        L.projection.ox = f->w / 2.0 - x;
+        L.projection.oy = f->h / 2.0 - y;
+    }
     draw_level(f, &L);
 }
 
@@ -934,6 +1413,27 @@ int am_export_png(const char *path)
     AmFrame f;
     Layout L;
     char name[64];
+    if (oblique) {
+        /* Textures need more resolution than the legacy eight-pixel plain-map export. */
+        uint32_t *picture = (uint32_t *)malloc(1024u * 768u * sizeof *picture);
+        int old_zoom = zoom, rc;
+        if (!picture) return -1;
+        f.px = picture; f.w = f.pitch = 1024; f.h = 768;
+        L.lv = level_shown(&L.key);
+        if (!L.lv) { free(picture); return -1; }
+        dr_fill(&f, 0, 0, f.w, f.h, C_BG);
+        read_things();
+        zoom = 0;
+        layout_full(&f, &L);
+        zoom = old_zoom;
+        draw_level(&f, &L);
+        level_name(L.key, L.lv, name, sizeof name);
+        dr_fill(&f, 0, 0, f.w, 14, 0xFF000000u);
+        dr_text(&f, 8, 3, 1, C_TEXT, name);
+        rc = dr_write_png(path, f.px, f.w, f.h, f.pitch);
+        free(picture);
+        return rc;
+    }
     f.px = px;
     f.w = AM_W * 8 + 16;
     f.h = AM_H * 8 + 30;
@@ -946,6 +1446,7 @@ int am_export_png(const char *path)
     L.s = 8;
     L.ox = 8;
     L.oy = 22;
+    L.projected = 0;
     draw_level(&f, &L);
     level_name(L.key, L.lv, name, sizeof name);
     dr_text(&f, 8, 6, 1, C_TEXT, name);
@@ -1000,6 +1501,8 @@ int am_script(const char *path, const char *outdir)
         if (!strcmp(a, "size") && n == 3) {
             w = atoi(b);
             h = atoi(c);
+            last_w = w;
+            last_h = h;
         } else if (!strcmp(a, "key") && n >= 2) {
             int mods = strstr(line, " ctrl") ? AMM_CTRL : 0, k;
             mods |= strstr(line, " shift") ? AMM_SHIFT : 0;
@@ -1018,7 +1521,12 @@ int am_script(const char *path, const char *outdir)
             L.lv = level_shown(&L.key);
             if (L.lv && now.valid) {
                 layout_full(&g, &L);
-                am_mouse(L.ox + now.x * L.s + L.s / 2, L.oy + now.y * L.s + L.s / 2, 0, 0);
+                if (L.projected) {
+                    int px, py;
+                    map_point(&L, now.x + .5, now.y + .5, 0, &px, &py);
+                    am_mouse(px, py, 0, 0);
+                } else
+                    am_mouse(L.ox + now.x * L.s + L.s / 2, L.oy + now.y * L.s + L.s / 2, 0, 0);
             }
         } else if (!strcmp(a, "mouse") && (!strcmp(b, "cell") || !strcmp(b, "ahead"))) {
             Layout L;                   /* over square X Y of the level shown, or the one before the party */
@@ -1034,9 +1542,35 @@ int am_script(const char *path, const char *outdir)
             L.lv = level_shown(&L.key);
             if (L.lv && cx >= 0 && cy >= 0) {
                 layout_full(&g, &L);
-                am_mouse(L.ox + cx * L.s + L.s / 2, L.oy + cy * L.s + L.s / 2, 0, 0);
+                if (L.projected) {
+                    int px, py;
+                    map_point(&L, cx + .5, cy + .5, 0, &px, &py);
+                    am_mouse(px, py, 0, 0);
+                } else
+                    am_mouse(L.ox + cx * L.s + L.s / 2, L.oy + cy * L.s + L.s / 2, 0, 0);
             }
-        } else if (!strcmp(a, "mouse") && n == 3)
+        } else if (!strcmp(a, "mapstate") && n >= 2) {
+            char out[700];
+            FILE *o;
+            Layout L;
+            AmFrame g;
+            int cell = -1, level, sub, i;
+            snprintf(out, sizeof out, "%s/%s.txt", outdir, b);
+            if (!(o = fopen(out, "wb"))) { rc = -1; continue; }
+            g.w = w; g.h = h;
+            L.lv = level_shown(&L.key);
+            if (L.lv) { layout_full(&g, &L); cell = hovered(&L); }
+            level_of(L.key, &level, &sub);
+            fprintf(o, "style %s\nrotation %d\nlevel %d %d\nparty %d %d %d\nhover %d %d\n",
+                    oblique ? "oblique" : "plain", rotation, level, sub, now.x, now.y, now.dir,
+                    cell < 0 ? -1 : cell % AM_W, cell < 0 ? -1 : cell / AM_W);
+            for (i = 0; i < nnotes; i++)
+                if (notes[i].key == L.key)
+                    fprintf(o, "note %d %d %s\n", notes[i].cell % AM_W, notes[i].cell / AM_W, notes[i].text);
+            fclose(o);
+        } else if (!strcmp(a, "contrast") && n == 2)
+            am_set_contrast(atoi(b));
+        else if (!strcmp(a, "mouse") && n == 3)
             am_mouse(atoi(b), atoi(c), 0, 0);
         else if (!strcmp(a, "debug") && n == 2)
             am_set_debug(atoi(b));
@@ -1121,6 +1655,88 @@ static void set_note(int key, int cell, const char *text)
     snprintf(notes[i].text, sizeof notes[i].text, "%s", text);
 }
 
+static int layout_current(Layout *L)
+{
+    AmFrame f;
+    L->lv = level_shown(&L->key);
+    if (!L->lv) return 0;
+    f.w = last_w; f.h = last_h;
+    layout_full(&f, L);
+    return 1;
+}
+
+/* Inverse of the continuous floor transform, before the plain renderer rounds its origin. */
+static void layout_world(const Layout *L, double sx, double sy, double *x, double *y)
+{
+    if (L->projected)
+        am_oblique_unproject(&L->projection, sx, sy, x, y);
+    else {
+        *x = (sx - L->fx) / L->s;
+        *y = (sy - L->fy) / L->s;
+    }
+}
+
+static void begin_pan(void)
+{
+    Layout L;
+    if (!zoom && layout_current(&L)) {
+        layout_world(&L, last_w / 2.0, last_h / 2.0, &pan_x, &pan_y);
+        pan_x -= .5; pan_y -= .5;
+        zoom = L.s;
+    }
+}
+
+static void pan_step(int dx, int dy)
+{
+    int x = dx, y = dy;
+    begin_pan();
+    if (oblique)
+        switch (rotation & 3) {
+        case 1: x = dy; y = -dx; break;
+        case 2: x = -dx; y = -dy; break;
+        case 3: x = -dy; y = dx; break;
+        }
+    pan_x += x; pan_y += y;
+}
+
+static int fit_size(void)
+{
+    Layout L;
+    AmFrame f;
+    int old = zoom, size = 12;
+    L.lv = level_shown(&L.key);
+    if (L.lv) {
+        f.w = last_w; f.h = last_h; zoom = 0;
+        layout_full(&f, &L);
+        size = L.s;
+        zoom = old;
+    }
+    return size;
+}
+
+static void change_zoom(int direction, double anchor_x, double anchor_y)
+{
+    Layout L;
+    double world_x, world_y, after_x, after_y;
+    int size, minimum, maximum, fit;
+    if (!layout_current(&L)) return;
+    fit = fit_size();
+    minimum = fit < L.s ? fit : L.s;
+    maximum = fit * 4 > 64 ? fit * 4 : 64;
+    if (maximum < L.s) maximum = L.s;
+    size = L.s + (direction > 0 ? 4 : -4);
+    if (size < minimum) size = minimum;
+    if (size > maximum) size = maximum;
+    if (size == L.s) return;            /* Limits must not change the centre or exit automatic fit. */
+    layout_world(&L, anchor_x, anchor_y, &world_x, &world_y);
+    zoom = size;
+    pan_x = world_x - .5; pan_y = world_y - .5;
+    layout_current(&L);
+    layout_world(&L, anchor_x, anchor_y, &after_x, &after_y);
+    pan_x += world_x - after_x; pan_y += world_y - after_y;
+    /* Reaching the fitted scale preserves the anchor too; only Home deliberately centres on the party. */
+}
+
 int am_key(int key, int mods)
 {
     if (!game)
@@ -1134,6 +1750,11 @@ int am_key(int key, int mods)
     }
     if (debug_open)
         return debug_key(key, mods);
+    if (help_open) {
+        if (key == AMK_F1 || key == AMK_ESC) help_open = 0;
+        else if (key == AMK_TAB) am_set_open(0);
+        return 1;
+    }
     if (key == AMK_F2 && debug_on && !editing) {
         debug_open = 1;
         return 1;
@@ -1154,6 +1775,19 @@ int am_key(int key, int mods)
         return 1;
     }
     switch (key) {
+    case AMK_F1:
+        help_open = 1;
+        break;
+    case 't':
+        oblique = !oblique;
+        save_view();
+        break;
+    case 'q': case 'e':
+        if (oblique) {
+            rotation = (rotation + (key == 'e' ? 1 : 3)) & 3;
+            save_view();
+        }
+        break;
     case AMK_TAB: case AMK_ESC:
         am_set_open(0);
         break;
@@ -1198,26 +1832,21 @@ int am_key(int key, int mods)
         break;
     }
     case AMK_PGUP:
-        zoom = zoom ? zoom + 4 : 16;
-        if (zoom > 64)
-            zoom = 64;
-        if (!pan_x && !pan_y) {
-            pan_x = now.valid ? now.x : 16;
-            pan_y = now.valid ? now.y : 16;
-        }
+        change_zoom(1, last_w / 2.0, last_h / 2.0);
         break;
     case AMK_PGDN:
-        zoom = zoom > 8 ? zoom - 4 : 0;
+        change_zoom(-1, last_w / 2.0, last_h / 2.0);
         break;
-    case AMK_LEFT: if (pan_x > 0) pan_x--; break;
-    case AMK_RIGHT: if (pan_x < AM_W - 1) pan_x++; break;
-    case AMK_UP: if (pan_y > 0) pan_y--; break;
-    case AMK_DOWN: if (pan_y < AM_H - 1) pan_y++; break;
+    case AMK_LEFT: pan_step(-1, 0); break;
+    case AMK_RIGHT: pan_step(1, 0); break;
+    case AMK_UP: pan_step(0, -1); break;
+    case AMK_DOWN: pan_step(0, 1); break;
     case '[': next_level(-1); break;
     case ']': next_level(1); break;
     case AMK_HOME:
         browse = -1;
         if (now.valid) {
+            begin_pan();
             pan_x = now.x;
             pan_y = now.y;
         }
@@ -1233,6 +1862,8 @@ void am_mouse(int x, int y, int buttons, int wheel)
     (void)buttons;
     mouse_x = x;
     mouse_y = y;
-    if (open_ && wheel)
-        am_key(wheel > 0 ? AMK_PGUP : AMK_PGDN, 0);
+    if (open_ && wheel && !editing && !debug_open && !help_open) {
+        int inside = x >= 0 && x < last_w && y >= 14 && y < last_h - 14;
+        change_zoom(wheel > 0 ? 1 : -1, inside ? x : last_w / 2.0, inside ? y : last_h / 2.0);
+    }
 }

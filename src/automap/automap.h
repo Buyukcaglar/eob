@@ -33,12 +33,15 @@ void am_file_event(const char *dos_name, int wrote);
 
 int am_is_open(void);                   /* the full map is shown (the host pauses the game, section 8 D2) */
 void am_set_open(int open);
-/* a key while the map is open (or Tab to open it): 1 when the automap took it, never to reach the game */
+/* a key while the map is open (or Tab to open it): 1 when the automap took it, never to reach the game.
+   T toggles plain/oblique; Q/E rotate oblique left/right by 90 degrees; F1 shows help.
+   PgUp/PgDn zoom around the viewport centre; the mouse wheel anchors to its pointer position.
+   The last style/rotation is stored in <savedir>/automap/view.cfg independently of exploration sidecars. */
 int am_key(int key, int mods);
 void am_mouse(int x, int y, int buttons, int wheel);    /* in am_draw's frame's pixels */
 void am_draw(AmFrame *f);               /* the full map */
 void am_draw_panel(AmFrame *f);         /* the side panel: the level around the party, live */
-int am_export_png(const char *path);    /* the level as shown, at 8 pixels a square; 0 on success */
+int am_export_png(const char *path);    /* plain: 8 pixels a square; oblique: fitted 1024x768; 0 on success */
 int am_shot_png(const char *path, int w, int h, int panel);   /* am_draw (or am_draw_panel) at w x h, as PNG */
 int am_has_map(void);                   /* a game runs and its level has a map (the side panel is worth showing) */
 
@@ -52,7 +55,8 @@ void am_set_debug(int on);
    "level L [SUB]" (that level shown, visited or not),
    "mouse cell X Y" or "mouse ahead" (over that square, or the one before the party), "debug 0|1" (am_set_debug), "file NAME 0|1" (am_file_event), "state NAME" (the party's
    square and the debug tools' fields to outdir/NAME.txt), "shot NAME"
-   (am_draw to outdir/NAME.png), "panel NAME" (am_draw_panel), "export NAME" (am_export_png); 0 on success */
+   (am_draw to outdir/NAME.png), "panel NAME" (am_draw_panel), "export NAME" (am_export_png),
+   "contrast 0|1", "mapstate NAME" (style, rotation, level, party, hovered square and notes); 0 on success */
 int am_script(const char *path, const char *outdir);
 
 #endif

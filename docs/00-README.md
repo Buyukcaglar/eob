@@ -68,6 +68,7 @@ small unpacker stubs, and the scripts in `tools/survey/`. Statements marked *(in
 | `9b-phase7.md` | Phase 7 in detail: one executable `eob` for the three games, the launcher, detection by hashes, `eob.ini`, the save manager, the party-transfer wizard, the shared Westwood core (`derived/*/ww/`); exit criteria U1–U8, status (planned and started 2026-11-19; U1–U7 met 2026-11-19, the owner's manual test U8 open) |
 | `9c-phase8.md` | Phase 8 in detail: game rules from the EOB1 Unofficial Patch, the original EGA/CGA/Tandy graphics drivers in C (a restart-time option), scale modes and filters, key remapping, quick-save, EOB3's MIDI music, accessibility; exit criteria E1–E9, status (planned and started 2026-11-19; E1–E8 met 2026-11-19, the owner's test E9 open) |
 | `9d-phase10.md` | Phase 10 in detail: the Linux and macOS ports (one POSIX path through SDL3, the checks on a machine without the oracle's tool chain, ARM64, the constant data the games write, packages), exit criteria X1–X9, status |
+| `9e-automap-perspective-study.md` | Rotatable oblique automap implementation, controls, original-game materials, validation and the preceding visual study; plain map retained |
 
 Data (`docs/data/`): `file_hashes.tsv` (size/MD5/SHA-1 of every game file per variant), `exe_fingerprints.txt`,
 `*_segments.txt` (FBOV/segment maps), `ww_functions.tsv` (EOB1's and EOB2's functions by name and text, `tools/dec/wwmap.py`), `eob1_EOB.EXE_diffs.txt`, `eob3_eye_res_index.tsv` / `eob3_eye_res_orphans.tsv` /

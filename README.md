@@ -23,6 +23,12 @@ The launcher: the games it found, each game's settings, the saved games and the 
 | **Saves** | **Transfer** |
 | ![The launcher's Saves page](docs/images/launcher-saves.png) | ![The launcher's Transfer page](docs/images/launcher-transfer.png) |
 
+The automap's oblique view (Tab, then T), drawn with the art of your own game files:
+
+| Eye of the Beholder | Eye of the Beholder II |
+|---|---|
+| ![The oblique automap of a level of Eye of the Beholder](docs/images/automap-eob1.png) | ![The oblique automap of the forest in Eye of the Beholder II](docs/images/automap-eob2.png) |
+
 ## Download
 
 The builds are under [Releases](../../releases), one file per system:
@@ -52,6 +58,11 @@ games' own keys: the arrows and the keypad) or **WASD** (W and S forward and bac
 or one of your own: a change to a template makes your copy of it, which you can rename; the three games share your
 schemes. The letters of WASD move the party only in the dungeon, so names and save titles are still typed with
 them. A Linux ARM64 build is in preparation.
+
+**The automap** (Tab) has two views, and T switches between them: the plain map, and an oblique one that shows the
+level from above at an angle, drawn with the wall and floor art of your own game files. Q and E turn the oblique view by
+90 degrees, the mouse wheel or PgUp and PgDn zoom, the arrow keys move the map, Home returns to the party, and F1 lists
+all the keys. The panel beside the game shows the view you chose last.
 
 During play the games ask for a word from their manual, as the originals did. If you do not have the manual at hand, turn on
 **Disable Copy Protection** for the game on the Settings page (off by default): the question is then left out.

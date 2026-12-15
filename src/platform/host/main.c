@@ -748,6 +748,15 @@ static void automap_frame(void)
     am_key('z', 0);
     am_mouse(320, 200, 0, 0);
     am_draw(&f);
+    /* Exercise both renderers and a reversible quarter-turn, regardless of the saved style. */
+    am_key('e', 0);
+    am_draw(&f);
+    am_key('q', 0);
+    am_key('t', 0);
+    am_key('e', 0);
+    am_draw(&f);
+    am_key('q', 0);
+    am_key('t', 0);
     am_key(AMK_PGUP, 0);
     am_draw(&f);
     am_key(AMK_PGDN, 0);

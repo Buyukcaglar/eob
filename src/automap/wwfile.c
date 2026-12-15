@@ -53,6 +53,118 @@ static uint8_t *read_cased(const char *dir, const char *name, uint32_t *size)
 static uint32_t rd32(const uint8_t *p) { return p[0] | p[1] << 8 | (uint32_t)p[2] << 16 | (uint32_t)p[3] << 24; }
 static uint16_t rd16(const uint8_t *p) { return (uint16_t)(p[0] | p[1] << 8); }
 
+/* The bounded material path leaves the general-purpose analysis reader below unchanged. */
+static FILE *open_cased(const char *dir, const char *name)
+{
+    char path[1100], v[64];
+    size_t i, n = strlen(name);
+    int k;
+    if (n >= sizeof v || strlen(dir) + n + 2 > sizeof path)
+        return NULL;
+    for (k = 0; k < 3; k++) {
+        FILE *f;
+        for (i = 0; i <= n; i++)
+            v[i] = k == 1 ? (char)toupper((unsigned char)name[i]) :
+                   k == 2 ? (char)tolower((unsigned char)name[i]) : name[i];
+        snprintf(path, sizeof path, "%s/%s", dir, v);
+        if ((f = fopen(path, "rb")) != NULL)
+            return f;
+    }
+    return NULL;
+}
+
+static uint8_t *read_member(FILE *f, uint32_t offset, uint32_t len, uint32_t *size, uint32_t limit)
+{
+    uint8_t *b;
+    if (len > limit || offset > 0x7FFFFFFFu || fseek(f, (long)offset, SEEK_SET))
+        return NULL;
+    b = (uint8_t *)malloc(len ? len : 1);
+    if (b && fread(b, 1, len, f) != len) {
+        free(b);
+        b = NULL;
+    }
+    if (b)
+        *size = len;
+    return b;
+}
+
+uint8_t *ww_read_limit(const char *dir, const char *name, uint32_t *size, uint32_t limit)
+{
+    FILE *f;
+    uint8_t *b;
+    int k;
+    if (!dir || !name || !size)
+        return NULL;
+    *size = 0;
+    if ((f = open_cased(dir, name)) != NULL) {
+        long len;
+        b = NULL;
+        if (!fseek(f, 0, SEEK_END) && (len = ftell(f)) >= 0 && (uint64_t)len <= limit)
+            b = read_member(f, 0, (uint32_t)len, size, limit);
+        fclose(f);
+        return b;
+    }
+    for (k = 1; k <= 6; k++) {
+        char pak[16];
+        long length;
+        uint32_t total, first = 0, entries;
+        snprintf(pak, sizeof pak, "EOBDATA%d.PAK", k);
+        if (!(f = open_cased(dir, pak)))
+            continue;
+        if (fseek(f, 0, SEEK_END) || (length = ftell(f)) < 4 || (uint64_t)length > 0x7FFFFFFFu ||
+            fseek(f, 0, SEEK_SET)) {
+            fclose(f);
+            continue;
+        }
+        total = (uint32_t)length;
+        for (entries = 0; entries < 4096; entries++) {
+            uint8_t word[4];
+            uint32_t off, next;
+            char member[64];
+            size_t len = 0;
+            int c = 0, match;
+            long pos;
+            if (fread(word, 1, 4, f) != 4)
+                break;
+            off = rd32(word);
+            if (!first)
+                first = off;
+            pos = ftell(f);
+            if (!off || off >= total || first > total || off < first || pos < 0 || (uint32_t)pos >= first)
+                break;
+            while (len + 1 < sizeof member && (uint32_t)pos < first) {
+                c = fgetc(f);
+                pos++;
+                if (c <= 0)
+                    break;
+                member[len++] = (char)c;
+            }
+            if (c != 0 || !len || (uint32_t)pos > first || first - (uint32_t)pos < 4)
+                break;
+            member[len] = 0;
+#ifdef _WIN32
+            match = !_stricmp(member, name);
+#else
+            match = !strcasecmp(member, name);
+#endif
+            if (!match)
+                continue;                           /* next record begins with its offset */
+            if (fread(word, 1, 4, f) != 4)
+                break;
+            next = rd32(word);
+            if (!next)
+                next = total;
+            if (next < off || next > total)
+                break;
+            b = read_member(f, off, next - off, size, limit);
+            fclose(f);
+            return b;
+        }
+        fclose(f);
+    }
+    return NULL;
+}
+
 uint8_t *ww_read(const char *dir, const char *name, uint32_t *size)
 {
     uint8_t *b = read_cased(dir, name, size);

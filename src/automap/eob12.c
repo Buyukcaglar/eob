@@ -340,15 +340,27 @@ static int parse_eob2(AmLevel *lv, const uint8_t *inf, uint32_t n, int sub, cons
         if (p + 2 > n)
             return -1;
         p += 2;
+        if (p >= n)
+            return -1;
         if (inf[p++] == 0xEC) {
+            if (n - p < 27)                                      /* two 13-byte names and palette marker */
+                return -1;
+            lv->palette[0] = 0;                                  /* a new wall set defaults to its own palette */
             memcpy(lv->maze, inf + p, 12);
             lv->maze[12] = 0;
             p += 13;
             memcpy(lv->wallset, inf + p, 12);
             lv->wallset[12] = 0;
             p += 13;
-            if ((int8_t)inf[p++] != -1)
-                p += 13;                                        /* a palette */
+            if (p >= n)
+                return -1;
+            if ((int8_t)inf[p++] != -1) {
+                if (p + 13 > n)
+                    return -1;
+                memcpy(lv->palette, inf + p, 12);
+                lv->palette[12] = 0;
+                p += 13;                                        /* an explicit palette, inherited by later sub-levels */
+            }
         }
         p += 13;                                                /* the sound file */
         for (k = 0; k < 2; k++) {                               /* the door types */
@@ -443,8 +455,6 @@ static void triggers(AmLevel *lv, const uint8_t *inf, uint32_t n, uint32_t table
 }
 
 /* ---- the squares ------------------------------------------------------------------------------------------ */
-static uint8_t vmp_now[256];
-
 static int face_of(const AmLevel *lv, int w)
 {
     uint8_t f = lv->wflags[w];
@@ -452,7 +462,7 @@ static int face_of(const AmLevel *lv, int w)
     if (f & 8)
         return AM_F_DOOR;
     if (f & 1)
-        return w && vmp_now[w] ? AM_F_ILLUSION : AM_F_OPEN;
+        return w && lv->wvmp[w] ? AM_F_ILLUSION : AM_F_OPEN;
     switch (s) {
     case 1: case 2: return AM_F_BUTTON;
     case 3: case 4: return AM_F_LEVER;
@@ -505,8 +515,8 @@ int am_load_eob12(AmLevel *lv, int game, const char *dir, int level, int sub)
     free(raw);
     if (!inf)
         return -1;
-    memset(vmp_now, 0, sizeof vmp_now);
-    rc = game == 1 ? parse_eob1(lv, inf, n, vmp_preset, vmp_now) : parse_eob2(lv, inf, n, sub, vmp_preset, vmp_now);
+    rc = game == 1 ? parse_eob1(lv, inf, n, vmp_preset, lv->wvmp) :
+                     parse_eob2(lv, inf, n, sub, vmp_preset, lv->wvmp);
     for (i = 0; i < AM_W * AM_H; i++) {
         lv->c[i].to_level = -1;
         lv->c[i].to_block = -1;

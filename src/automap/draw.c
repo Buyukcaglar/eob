@@ -13,6 +13,7 @@ void dr_fill(AmFrame *f, int x, int y, int w, int h, uint32_t c)
     if (y < 0) { h += y; y = 0; }
     if (x + w > f->w) w = f->w - x;
     if (y + h > f->h) h = f->h - y;
+    if (w <= 0 || h <= 0) return;
     for (j = 0; j < h; j++) {
         uint32_t *row = f->px + (size_t)(y + j) * f->pitch + x;
         for (i = 0; i < w; i++)
@@ -35,6 +36,7 @@ void dr_blend(AmFrame *f, int x, int y, int w, int h, uint32_t c, int alpha)
     if (y < 0) { h += y; y = 0; }
     if (x + w > f->w) w = f->w - x;
     if (y + h > f->h) h = f->h - y;
+    if (w <= 0 || h <= 0) return;
     for (j = 0; j < h; j++) {
         uint32_t *row = f->px + (size_t)(y + j) * f->pitch + x;
         for (i = 0; i < w; i++)
@@ -80,6 +82,8 @@ void dr_triangle(AmFrame *f, int x0, int y0, int x1, int y1, int x2, int y2, uin
     if (y1 > maxy) maxy = y1; if (y2 > maxy) maxy = y2;
     if (!area)
         return;
+    if (minx < 0) minx = 0; if (maxx >= f->w) maxx = f->w - 1;
+    if (miny < 0) miny = 0; if (maxy >= f->h) maxy = f->h - 1;
     for (y = miny; y <= maxy; y++)
         for (x = minx; x <= maxx; x++) {
             long w0 = (long)(x1 - x0) * (y - y0) - (long)(y1 - y0) * (x - x0);

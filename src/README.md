@@ -10,7 +10,7 @@ Modules (`docs/90-roadmap.md`, `docs/80-unified-engine.md`; the ones not yet wri
   their Windows chrome after the owner's Civ64 port (the OS theme, the system menu's About box), `host/sdl_chrome.c`
   the other systems' (window icon, About box on Ctrl+F1, through SDL3), `host/res/` their icons
 * `inspector/` — read-only game-state interface used by the automap and debug tools
-* `automap/` — native automap and notes (ASE/ASE3 feature set, own implementation)
+* `automap/` — native plain/rotatable oblique automap and notes; original game materials decoded in memory
 * `frontend/` — the one executable `eob` (`eob.c`: the launcher, `--play <game>`, `--detect`), the launcher
   (`launcher.c`; its drawing `ui.c`: round shapes, Source Sans 3 through stb_truetype, pictures; the games' title
   pictures from the player's own files `covers.c`), version detection by hashes (`detect.c`, `hashes.inc` from
