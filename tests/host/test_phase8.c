@@ -188,13 +188,15 @@ static void keys_and_settings(const char *dir)
         return;
     }
     fprintf(f, "[eob1]\nkey.W=Up\nkey.F5=quicksave\nspeed=150\nno_flash=1\nhigh_contrast=1\n"
-               "scale_mode=aspect\nfilter=scanlines\n[eob2]\nspeed=500\n");
+               "scale_mode=aspect\nfilter=scanlines\n[eob2]\nspeed=500\ndisable_copy_protection=1\n");
     fclose(f);
     settings_load(&st, dir);
     g = settings_game(&st, "eob1");
     check(g && g->speed == 150 && g->no_flash && g->high_contrast, "E7 speed=150, no_flash, high_contrast read");
     check(g && !strcmp(g->scale_mode, "aspect") && !strcmp(g->filter, "scanlines"), "E3 scale_mode, filter read");
     check(settings_game(&st, "eob2")->speed == 100, "E7 speed out of 50-200: 100");
+    check(g && !g->no_copy_protection && settings_game(&st, "eob2")->no_copy_protection &&
+          !settings_game(&st, "eob3")->no_copy_protection, "disable_copy_protection read, off by default");
     keymap_init(g);
     check(keymap_apply(SDL_SCANCODE_W) == SDL_SCANCODE_UP, "E4 key.W=Up: W is the game's Up");
     check(keymap_apply(SDL_SCANCODE_F5) == KEYMAP_QUICKSAVE, "E4 key.F5=quicksave: F5 quick-saves");

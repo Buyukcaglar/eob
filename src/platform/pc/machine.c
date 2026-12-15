@@ -916,11 +916,10 @@ int pc_inspect_write(const char *name, uint32_t off, const uint8_t *src, uint32_
 }
 
 /* the game's safe points (PcApi.hook): the host's (docs/9c-phase8.md section 4.6) */
-void (*pc_on_hook)(int id);
-static void api_hook(int id)
+int (*pc_on_hook)(int id);
+static int api_hook(int id)
 {
-    if (pc_on_hook)
-        pc_on_hook(id);
+    return pc_on_hook ? pc_on_hook(id) : 0;
 }
 
 void pc_program_ended(void)

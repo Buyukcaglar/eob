@@ -855,8 +855,15 @@ static void quicksave(void)
 static int quicksave_turn;              /* --quicksave N: at the dungeon's N-th turn (the checks) */
 static int ega_planes;                  /* --ega-planes: the EGA's reads are the card's in a scripted run */
 
-static void on_hook(int id)
+static int no_copy_protection;          /* eob.ini disable_copy_protection: the manual's word is not asked for */
+
+static int on_hook(int id)
 {
+    if (id == 5) {                      /* checkPassword: not 0 leaves it out, as after the right word */
+        if (no_copy_protection)
+            pc_log("copy protection: the question left out");
+        return no_copy_protection;
+    }
     if (id >= 2 && id <= 4)             /* the character generator (maxstats.c) */
         ms_hook(id, game_call, (const PcRule *)lib_symbol(PC_RULES));
 #ifndef PORT_HEADLESS_ONLY
@@ -871,6 +878,7 @@ static void on_hook(int id)
         quicksave_wanted = 0;
         quicksave();
     }
+    return 0;
 }
 
 static int run_program(const char *dos_path, const char *tail)
@@ -1227,6 +1235,11 @@ static int host_main(int argc, char **argv)
         cfg.mouse = 0;                  /* the settings' mouse (eob.ini mouse=0) */
     pc_on_hook = on_hook;               /* the quick-save (docs/9c-phase8.md section 4.6) */
     ms_init(cfg.mode == PC_INTERACTIVE && !nevents && gset.max_stats);    /* new characters at their best */
+    {                                   /* the manual's word; EOB_NO_COPY_PROTECTION=1|0 sets it for a check's run */
+        const char *t = getenv("EOB_NO_COPY_PROTECTION");
+        no_copy_protection = t && *t ? atoi(t) != 0 :
+                             cfg.mode == PC_INTERACTIVE && !nevents && gset.no_copy_protection;
+    }
     /* the EGA's reads of the screen: the card's when played (or --ega-planes: the checks against DOSBox-X), the
        plain bytes the oracle has in its scripted and checked runs (src/platform/pc/video.c) */
     pc_video.card_reads = ega_planes || (cfg.mode == PC_INTERACTIVE && !nevents);

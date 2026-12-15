@@ -172,7 +172,8 @@ game itself could. The quick-save key is F12 by default (a key row `key.F12 = qu
 * **The safe point**: `derived/port/<game>/hooks.tsv` names a function (EOB1 and EOB2: `processInput`, the dungeon's
   input, called once a turn of the main loop and only there: no menu, camp or dialogue is open), and
   `tools/port/build.py` has `lower16` put `rtl_hook(id)` at the start of its body. `rtl_hook` calls the host through
-  `PcApi.hook` (version 4); the host acts only while a quick-save is wanted.
+  `PcApi.hook` (version 4); the host acts only while a quick-save is wanted. A row's fourth column `skip` makes it
+  `if (rtl_skip(id)) return;` (version 6): the host's value leaves the function out (`checkPassword`, docs/9d-phase10.md).
 * **The game's functions**: `sched.tsv` rows of kind `call` (`saveGame`, `printWarning`) are exported by the program
   library as the table `dt_calls` (`pcapi.h` `PcCall`), generated as the state table is.
 * **EOB1**: `saveGame()` writes `EOBDATA.SAV`, the game's one save, as the camp's Save does; `printWarning` says

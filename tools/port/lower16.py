@@ -514,14 +514,16 @@ def lower_text(itext, ast, sync=(), name='?'):
 def add_hooks(text, hooks, src='?'):
     """rtl_hook(id) at the start of each named function's body (derived/port/<game>/hooks.tsv: the safe points where
     the host may call the game's own functions, docs/9c-phase8.md section 4.6). The definition is found by its
-    header line and the brace on the next."""
-    for func, hid in hooks:
+    header line and the brace on the next. A hook (function, id, 'skip') returns from the function (a void one) when the
+    host says so."""
+    for func, hid, *mode in hooks:
         m = re.search(r'^[^\n;(){}]*\b%s\s*\([^;{}]*\)\s*\n\{\n' % re.escape(func), text, re.M)
         if not m:
             raise SystemExit('lower16: %s: no definition of %s for its hook' % (src, func))
-        text = text[:m.end()] + '    rtl_hook(%d);\n' % hid + text[m.end():]
+        call = '    if (rtl_skip(%d))\n        return;\n' if mode == ['skip'] else '    rtl_hook(%d);\n'
+        text = text[:m.end()] + call % hid + text[m.end():]
     if hooks:
-        text = 'extern void rtl_hook(int);\n' + text
+        text = 'extern void rtl_hook(int);\nextern int rtl_skip(int);\n' + text
     return text
 
 

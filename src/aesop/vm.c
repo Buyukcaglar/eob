@@ -311,6 +311,23 @@ static void retail16(void)
     patch_class("camp", camp_at, camp_old, camp_new, 4);
 }
 
+/* The manual's word is not asked for (eob.ini disable_copy_protection): "camp"'s handler of message 313 (copy
+   protection dialog, docs/10-aesop.md section 4.3) begins LSB 0; BRT; LSB 5; SETB; BRF 0x3C3C; END, and the dialog
+   starts at 0x3C3C. The BRF becomes BRA 0x3C3B: always the handler's own early END. 1 when done. */
+int res_no_copy_protection(void)
+{
+    static const uint32_t at[5] = {0x3C37, 0x3C38, 0x3C39, 0x3C3A, 0x3C3B};
+    static const uint8_t old[5] = {0x07, 0x01, 0x3C, 0x3C, 0x56}, now[5] = {0x07, 0x02, 0x3B, 0x3C, 0x56};
+    int32_t num = ordinal_of("camp");
+    uint32_t size;
+    const uint8_t *d;
+    if (num < 0 || !ov_data || !ov_size)
+        return 0;
+    patch_class("camp", at, old, now, 5);
+    d = res_data((uint32_t)num, &size);
+    return d && size > at[4] && d[at[1]] == now[1] && d[at[2]] == now[2];
+}
+
 int res_open(const char *path)
 {
     FILE *f = fopen(path, "rb");

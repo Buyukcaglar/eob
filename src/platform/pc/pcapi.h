@@ -10,7 +10,7 @@
 #include <stddef.h>
 
 #define PC_MEM_SIZE 0x110000u           /* the real-mode arena: 1 MB and the 64 KB above it */
-#define PC_API_VERSION 5
+#define PC_API_VERSION 6
 
 typedef struct PcRegs {
     uint16_t ax, bx, cx, dx, si, di, cflag, flags;
@@ -104,8 +104,9 @@ typedef struct PcApi {
     void (*set_inspect_write)(int (*fn)(const char *name, uint32_t off, const uint8_t *src, uint32_t n));
     /* a safe point of the game's code, where the host may call the game's own functions (docs/9c-phase8.md section
        4.6; version 4): derived/port/<game>/hooks.tsv puts rtl_hook(id) at a function's start; 1: the dungeon's
-       input, once a turn of the main loop (processInput) */
-    void (*hook)(int id);
+       input, once a turn of the main loop (processInput). Version 6: the value returned, not 0, leaves the function
+       out where the row says `skip` (rtl_skip) */
+    int (*hook)(int id);
     /* the EGA's planes (docs/9c-phase8.md section 4.3; version 5): an EGA driver's load of a byte of video memory
        (the latches; it returns the value read: the plain byte, or the card's when played) and its store (after the
        plain byte is written) */

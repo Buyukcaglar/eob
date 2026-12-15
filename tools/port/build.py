@@ -155,10 +155,10 @@ def sync_names(game):
 
 
 def program_hooks(pid):
-    """[(function, id)]: the safe points of a program (derived/port/<game>/hooks.tsv, rows program<TAB>function<TAB>id;
-    docs/9c-phase8.md section 4.6), where lower16 puts rtl_hook(id) at the function's start."""
+    """[(function, id[, 'skip'])]: the safe points of a program (derived/port/<game>/hooks.tsv, rows program<TAB>function<TAB>id
+    [<TAB>skip]; docs/9c-phase8.md section 4.6), where lower16 puts rtl_hook(id) at the function's start."""
     game, prog = pid.split('/')
-    return [(f, int(i)) for p, f, i in read_tsv(os.path.join(PORT, game, 'hooks.tsv')) if p == prog]
+    return [(r[1], int(r[2])) + tuple(r[3:]) for r in read_tsv(os.path.join(PORT, game, 'hooks.tsv')) if r[0] == prog]
 
 
 def build_game_file(pid, module, src, inc, sync):
@@ -166,8 +166,8 @@ def build_game_file(pid, module, src, inc, sync):
     tag = pid.replace('/', '_')
     with open(src, encoding='utf-8') as fh:
         text = fh.read()
-    hooks = [(f, i) for f, i in program_hooks(pid)
-             if re.search(r'^[^\n;(){}]*\b%s\s*\([^;{}]*\)\s*\n\{\n' % re.escape(f), text, re.M)]
+    hooks = [h for h in program_hooks(pid)
+             if re.search(r'^[^\n;(){}]*\b%s\s*\([^;{}]*\)\s*\n\{\n' % re.escape(h[0]), text, re.M)]
     sdir = os.path.join(OUT, tag, 'src')
     odir = os.path.join(OUT, tag, 'obj')
     os.makedirs(sdir, exist_ok=True)
@@ -569,7 +569,7 @@ def link_program(pid, objs):
 
 
 # the native programs' version (the About box, VERSIONINFO) and the window's titles
-PORT_VERSION = (1, 2, 0)
+PORT_VERSION = (1, 3, 0)
 CAPTION_ALL = 'Eye of the Beholder Trilogy 64bit'      # the product's name (VERSIONINFO ProductName)
 PRODUCT_ALL = "Eye of the Beholder I-III"
 RESDIR = os.path.join(HOSTDIR, 'res')

@@ -53,6 +53,9 @@ or one of your own: a change to a template makes your copy of it, which you can 
 schemes. The letters of WASD move the party only in the dungeon, so names and save titles are still typed with
 them. A Linux ARM64 build is in preparation.
 
+During play the games ask for a word from their manual, as the originals did. If you do not have the manual at hand, turn on
+**Disable Copy Protection** for the game on the Settings page (off by default): the question is then left out.
+
 ### Game launchers
 
 The release suits the launchers that install ports from GitHub releases: each package's name carries the system

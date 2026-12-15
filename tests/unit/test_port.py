@@ -120,6 +120,14 @@ class TypeRewrite(unittest.TestCase):
         self.assertIn('"long int"', out)
 
 
+class Hooks(unittest.TestCase):
+    def test_hook_and_skip(self):
+        out = lower16.add_hooks('void f(void)\n{\n    a();\n}\n\nvoid g(void)\n{\n    b();\n}\n',
+                                [('f', 1), ('g', 5, 'skip')])
+        self.assertIn('void f(void)\n{\n    rtl_hook(1);\n    a();', out)
+        self.assertIn('void g(void)\n{\n    if (rtl_skip(5))\n        return;\n    b();', out)
+
+
 @unittest.skipUnless(have_clang(), 'clang is not installed')
 class Lowering(unittest.TestCase):
     def test_borland_results(self):

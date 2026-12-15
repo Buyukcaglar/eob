@@ -55,6 +55,7 @@ static inline uint32_t h_size(HRES h) { return rd32(h + 4); }
 #define RES_CRFD 3
 #define RES_MSGD 4
 int      res_open(const char *path);           /* 0 on success */
+int      res_no_copy_protection(void);         /* after res_open: the manual's word is not asked for; 1 when done */
 uint32_t res_count(void);                      /* number of ordinals */
 const uint8_t *res_data(uint32_t num, uint32_t *size);  /* the entry's bytes in the file, NULL if absent */
 HRES     res_handle(uint32_t num);             /* loaded into the arena on first use; 0 if absent */

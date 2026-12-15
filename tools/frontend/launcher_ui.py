@@ -7,7 +7,7 @@ Builds a settings directory under DIR (default build/frontend/launcher_ui): eob.
 the three games (build/work/, by relative paths so that the screens are the same on every machine), save folders
 seeded with an EOB1 save (the CD's EOBDATA.SAV), an EOB2 save (the replays' seed EOBDATA0.SAV, build/seeds/) and
 EOB3's SAVEGAME\\ of the GOG copy, their times set to one fixed time. Then build/port/bin/eob runs the launcher on
-SCRIPT in that directory (`--settings-dir`, `--launcher-script`): the pages, a setting changed, a folder of an
+SCRIPT in that directory (`--settings-dir`, `--launcher-script`): the pages, two settings changed, a folder of an
 unsupported version chosen and the right one again, the Keys page (the WASD template chosen, a key added in a copy
 of it, the copy renamed), the saves backed up, a slot deleted, the two transfers, Play.
 Every screen is a PNG in DIR/shots/, hashed (SHA-1) against tests/golden/launcher/ui.hashes (--update writes
@@ -31,6 +31,32 @@ shot settings_eob2
 key down
 key enter
 shot settings_sound_off
+key down
+key down
+key down
+key down
+key down
+key down
+key down
+key down
+key down
+key down
+key down
+key down
+key enter
+shot settings_copy_protection
+key up
+key up
+key up
+key up
+key up
+key up
+key up
+key up
+key up
+key up
+key up
+key up
 key pgup
 shot settings_eob1
 key up
@@ -171,6 +197,10 @@ def main(argv):
     ini = open(os.path.join(cfg, 'eob.ini'), encoding='utf-8').read()
     if '[eob2]' not in ini or 'sound=off' not in ini.split('[eob2]')[1].split('[eob3]')[0]:
         errors.append('eob.ini: [eob2] sound=off missing')
+    # Disable Copy Protection (GitHub issue #4): off by default, switched on for EOB2 alone
+    for n, v in (('eob1', 0), ('eob2', 1), ('eob3', 0)):
+        if 'disable_copy_protection=%d\n' % v not in ini.split('[%s]' % n)[1].split('\n[')[0] + '\n':
+            errors.append('eob.ini: [%s] disable_copy_protection=%d missing' % (n, v))
     if 'last=eob1' not in ini:
         errors.append('eob.ini: [launcher] last=eob1 missing')
     # the key schemes (GitHub issue #3): WASD chosen, a key added (in a copy of the template), the copy renamed

@@ -97,6 +97,12 @@ void rtl_hook(int16_t id)
     rtl_pc->hook(id);
 }
 
+/* a hook of kind `skip`: not 0 when the host wants the function left out */
+int16_t rtl_skip(int16_t id)
+{
+    return (int16_t)rtl_pc->hook(id);
+}
+
 EXPORT int dt_program_run(const PcApi *api, int argc, char **argv)
 {
     if (api->version != PC_API_VERSION)

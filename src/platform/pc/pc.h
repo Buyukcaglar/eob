@@ -138,7 +138,7 @@ extern void (*pc_on_file)(const char *name, int wrote);
    docs/9c-phase8.md section 4.2): *data (malloc'd) and *size replaced, the old freed */
 extern void (*pc_on_open)(const char *name, uint8_t **data, uint32_t *size);
 /* machine.c: a safe point of the game's code (PcApi.hook, docs/9c-phase8.md section 4.6) */
-extern void (*pc_on_hook)(int id);
+extern int (*pc_on_hook)(int id);
 void replay_before_event(uint64_t count);
 void replay_end(uint64_t count);
 void replay_opl(uint16_t port, uint8_t v);

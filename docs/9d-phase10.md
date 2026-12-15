@@ -339,6 +339,21 @@ Mac and is not checked there.
 
 2026-12-08: **v1.1.0 released** (public repository, one commit and the tag `v1.1.0`) with the three packages: `EOB64-v1.1.0-macOS-universal.zip` from the Mac, `EOB64-v1.1.0-Windows-x64.zip` and `EOB64-v1.1.0-Linux-x64.tar.gz` built here from 81ad45f (Windows: hostcheck, every step but inspect's known `eob1-ega` difference at mark `loaded`; Linux: `port_vm.py --ref 81ad45f --steps sdl,build,port,package`, HOSTCHECK PASSED, the 22 replays equal).
 
+2026-12-12: **v1.2.0 released** on the owner's order (public repository, one commit and the tag `v1.2.0`): the key schemes of public issue #3 (docs/9c-phase8.md section 4.5: the templates Original and WASD, the player's own schemes shared by the three games, the letters' rows only at the dungeon's input). `EOB64-v1.2.0-Windows-x64.zip` and `EOB64-v1.2.0-Linux-x64.tar.gz` built here from 9bbcdb1 (Windows: hostcheck, every step but inspect's known `eob1-ega` difference at mark `loaded`; Linux: `port_vm.py --ref 9bbcdb1 --steps sdl,build,port,package`, HOSTCHECK PASSED). Open: the macOS package, built on the Mac from 9bbcdb1 and added to the release.
+
+2026-12-15, public issue #4 (a player with GOG's copy: "why is the copy protection enabled?"): **Disable Copy
+Protection**, a launcher option for each game (Settings, off by default on the owner's order; `eob.ini`
+`disable_copy_protection` in `[eob1]`, `[eob2]`, `[eob3]`). The port is built from the CD's pristine code, so EOB1 and
+EOB2 ask for a word of the manual as the original does and end after three wrong answers, whatever copy the player
+has: GOG's crack is a byte of its executables (`01` section 2), which the port does not run. EOB3's crack is in
+`EYE.RES`, which it does read (`10` section 4.3), and the same byte is set for retail data: any wrong word passes there.
+With the option on the question is not asked at all. EOB1 and EOB2: `hooks.tsv` id 5 at `checkPassword`'s start, of the
+new kind `skip` (`rtl_skip`; `PcApi.hook` returns a value, version 6): the function returns at once, as after the right
+word. EOB3: `res_no_copy_protection` (`src/aesop/vm.c`) sends the `camp` class's handler of message 313 to its own early
+END. Off in replays and checks; `EOB_NO_COPY_PROTECTION=1|0` sets it for a run of EOB1 or EOB2. Checked by calling
+`checkPassword` from the dungeon in `eob1-combat` and `eob2-combat` (off: the question; on: play goes on), and message 313
+after `eob3-combat` on GOG's and the retail `EYE.RES` (off: the dialog; on: no native call).
+
 ## 7. Order
 
 The owner's order is macOS first, Linux last. The work for both is the same POSIX code, and the only machine here

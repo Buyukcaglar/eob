@@ -60,6 +60,7 @@ typedef struct GameSettings {
     int no_flash;                       /* 1: the palette's flashes softened */
     int all_attack;                     /* EOB1/2: the ALL ATTACK button and Space (1, default) */
     int max_stats;                      /* new characters at their race's and class's best (1, default) */
+    int no_copy_protection;             /* 1: the manual's word is not asked for (0, default: as the original) */
     char scheme[SCHEME_NAME];           /* keys=: the key scheme's name ("" Original) */
     KeyRow keys[KEYS_MAX];              /* the player's keys (docs/9c-phase8.md E4): the scheme's rows, as
                                            settings_load and settings_resolve put them (old eob.ini files: the

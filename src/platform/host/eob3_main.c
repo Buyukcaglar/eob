@@ -1325,6 +1325,8 @@ int aesop_main(int argc, char **argv)
         if (res_open(res))
             fail("EYE.RES could not be read.");
     }
+    if (!hev && gset.no_copy_protection && !res_no_copy_protection())
+        fprintf(stderr, "eob3: the copy protection could not be left out (another EYE.RES)\n");
 
 #ifdef _WIN32
     chrome_set_game(GAME_ID);
